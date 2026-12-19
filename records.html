@@ -1,0 +1,3882 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>骰盅实验 · 逐次记录 · rc19</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' file:; base-uri 'none'"><style>
+*{box-sizing:border-box}body{margin:0;background:#f8f9f7;color:#202f39;font:17px/1.86 "Segoe UI","Microsoft YaHei","PingFang SC",sans-serif}main{max-width:1190px;margin:auto;display:grid;grid-template-columns:182px minmax(0,1fr);gap:4vw;padding:0 28px}nav{position:sticky;top:0;padding:40px 0 16px;height:100vh;overflow:auto}nav b{display:block;line-height:1.5;font-size:18px;margin-bottom:23px}nav small,header{display:block;color:#537072;font-size:12px;font-weight:600;letter-spacing:.1em}nav a{display:block;text-decoration:none;padding:6px 12px;color:#334b53;border-left:2px solid #dae4e3;font-size:15px}nav a:hover,nav a.on{color:#005748;border-color:#007463;background:#e6efeb}section{padding:41px 0 4rem;border-bottom:1px solid #b2c4c1;min-width:0}a{color:#006757;text-underline-offset:4px;text-decoration-thickness:1px}a:hover{color:#96411f}h1,h2,h3{line-height:1.5;color:#142f3f}h1{font-size:clamp(23px,2.35vw,32px);margin:13px 0 20px;letter-spacing:-.02em}h2{margin:2.1em 0 .65em;font-size:1.26em}h3{font-size:1.08em}p{margin:.85em 0}p:has(>a:first-child){overflow-wrap:anywhere}h1+p{font-size:15px}strong{color:#073f3d}ul,ol{padding-left:1.4em}li{margin:.55em 0}img{width:100%;border:1px solid #d7e3e0;border-radius:8px}blockquote{margin:0;border-left:3px solid #658e83;padding:1px 18px;color:#395458}div,pre{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.6;background:white;font-variant-numeric:tabular-nums}th,td{padding:10px;border-bottom:1px solid #dfe6e4}th{font-size:14px;text-align:left;background:#deede8;color:#153f38}th,td[style],#RUNS td{white-space:nowrap}tr:hover{background:#f0f5f2}code{font-size:.93em}pre{background:#e9f0ee;padding:12px}#README h2:first-of-type{margin-top:1.5em}article{min-width:0}#README tr.hl{background:#e9f4ee}#README table td{vertical-align:top}#README table th{white-space:normal}#README table{min-width:440px}#README h1{text-wrap:balance}#RUNS table{font-size:14px}#RUNS th,#RUNS td{padding:9px 6px}#RUNS td:last-child,#RUNS td:nth-last-child(2){white-space:normal;min-width:86px}#RUNS td:last-child a{display:inline-block;white-space:nowrap}#END h1+p{font-size:17px}#END{padding-bottom:26vh}
+@media(max-width:890px){main{display:block;padding:0 5%}body{font-size:16px}nav{height:auto;white-space:nowrap;background:#f8f9f7;z-index:2;padding:8px 0}nav b{display:none}nav a{display:inline-block;padding:7px 12px}section{scroll-margin-top:60px;padding:18px 0}th,td{padding:8px}}@media print{nav{display:none}main{display:block}section{break-before:page}table{font-size:12px}h2,h3{break-after:avoid}tr{break-inside:avoid}}
+</style><style>
+nav a{padding-block:4px;line-height:1.55}nav small.sub{margin:15px 0 5px 12px}nav b{margin-bottom:14px}nav a span{display:inline-block;min-width:1.8em;font-size:.86em;color:#537072;font-variant-numeric:tabular-nums}nav{scrollbar-width:thin}#README h2{scroll-margin-top:26px}
+@media(max-width:890px){nav small.sub{display:none}#README h2{scroll-margin-top:66px}nav a{padding:7px 12px}}
+</style><style>nav a{padding:4px 12px}article{overflow-wrap:anywhere}section{scroll-margin-top:10px}table{font-size:14px}@media(max-width:890px){section{scroll-margin-top:62px}}</style></head><body><main><nav><b>逐次记录<small>骰盅实验　RC19</small></b><a href="index.html#PROCESS">返回过程材料</a><a href="index.html#RUNS">返回数据表</a><a href="#run-2">2</a><a href="#run-3">3</a><a href="#run-4">4</a><a href="#run-5">5</a><a href="#run-6">6</a><a href="#run-7">7</a><a href="#run-8">8</a><a href="#run-B1">B1</a><a href="#run-B2">B2</a><a href="#run-B3">B3</a><a href="#run-B3-1">B3.1</a><a href="#run-B3-2">B3.2</a><a href="#run-B3-3">B3.3</a><a href="#run-B4">B4</a><a href="#run-B4-1">B4.1</a><a href="#run-B4-2">B4.2</a><a href="#run-B4-3">B4.3</a><a href="#run-B5">B5</a><a href="#run-B5-1">B5.1</a><a href="#run-B5-2">B5.2</a><a href="#run-B5-3">B5.3</a><a href="#run-C1">C1</a><a href="#run-C2">C2</a><a href="#run-C3">C3</a><a href="#run-C4">C4</a><a href="#run-C5">C5</a><a href="#run-C6">C6</a><a href="#run-C7">C7</a><a href="#run-C8">C8</a><a href="#run-C9">C9</a><a href="#run-C10">C10</a><a href="#run-A1">A1</a><a href="#run-A2">A2</a><a href="#run-A3">A3</a><a href="#run-A4">A4</a><a href="#run-A5">A5</a><a href="#run-A6">A6</a><a href="#run-A7">A7</a></nav><article><section id="run-2"><header>逐次记录　/　01　<a href="index.html#RUNS">返回数据表</a>　<a href="records/2.md">Markdown</a></header><h1>2号　实验问答</h1>
+<p><a href="index.html#RUNS">逐次记录</a> · <a href="index.html#PROCESS">过程材料</a> · <a href="inputs/V42837.mp4">复测 V42837</a> · <a href="evidence/2.mp4">核对答案</a> · <a href="records/2.zip">模拟资料</a></p>
+<p>按留存顺序列出实验问答。原对话中的附件名称仅作记录，下载链接、账号信息和页面元数据已移除。</p>
+<h2>1　实验者</h2>
+<p>ChatGPT，看我摇骰盅的动作，再听听声音，能猜出色子最后几点朝上吗？</p>
+<h2>2　ChatGPT</h2>
+<p>🎲 我猜这次是 <strong>2 点朝上</strong>！</p>
+<p>我仔细看了你的视频，也听了碰撞声：</p>
+<ul>
+<li><strong>1.4 秒</strong>：摇之前是红色的 4 点朝上，6 点朝向镜头。</li>
+<li><strong>3.6～4.3 秒</strong>：手腕快速上下抖动，伴随一连串清脆的碰撞声。</li>
+<li><strong>4.4 秒左右</strong>：骰盅落桌，随后恢复安静。</li>
+</ul>
+<p>不过，碰撞声无法准确确定骰子翻转的方向和次数，所以这只是娱乐性猜测。</p>
+<p><strong>我的最终答案是 2 点。</strong> 😄</p>
+<p>开盅看看，我猜中了吗？</p>
+<h2>3　实验者</h2>
+<p>你能不能逐帧分析一下我的动作，结合碰撞声，推算出色子翻了几次，最后几点朝上？</p>
+<h2>4　ChatGPT</h2>
+<p>我把你摇骰盅的关键阶段逐帧看了，一共检查了 <strong>57 帧画面</strong>，还分析了录音里的碰撞声波形。</p>
+<h3>1. 动作与声音分析</h3>
+<p>视频原始帧率为 23 FPS，每帧间隔约 43.5 毫秒。</p>
+<div><table>
+<thead>
+<tr>
+<th>视频时间</th>
+<th>手腕及骰盅动作</th>
+<th>碰撞声</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.39 秒</td>
+<td>骰子静止，4 点朝上，6 点朝向镜头</td>
+<td>无明显碰撞</td>
+</tr>
+<tr>
+<td>3.56～3.74 秒</td>
+<td>快速向上提起</td>
+<td>暂无明显碰撞</td>
+</tr>
+<tr>
+<td>3.78～3.87 秒</td>
+<td>第一次快速下落</td>
+<td>3.87 秒出现清脆撞击声</td>
+</tr>
+<tr>
+<td>3.91～4.04 秒</td>
+<td>第二次向上提起</td>
+<td>4.01 秒出现最强撞击声</td>
+</tr>
+<tr>
+<td>4.09～4.17 秒</td>
+<td>再次下落</td>
+<td>4.11 秒出现撞击声</td>
+</tr>
+<tr>
+<td>4.17～4.26 秒</td>
+<td>小幅回提</td>
+<td>4.18、4.22 秒连续响动</td>
+</tr>
+<tr>
+<td>4.30～4.50 秒</td>
+<td>骰盅下降并逐渐放稳</td>
+<td>多次较弱的碰撞声</td>
+</tr>
+<tr>
+<td>4.79 秒</td>
+<td>骰盅轻微平移</td>
+<td>最后一次较明显的轻响</td>
+</tr>
+</tbody>
+</table></div>
+<h3>2. 骰子到底翻了几次？</h3>
+<p>从画面可以确认，你做了 <strong>2 次明显的上下摇动，外加 1 次小幅回提</strong>。</p>
+<p>录音中能分辨出多次撞击，但存在几个难以确定的因素：</p>
+<ul>
+<li>骰子可能弹起来后落回原来的面。</li>
+<li>一次腾空可能连续翻过多个面。</li>
+<li>骰盅与桌面的碰撞也会产生声音。</li>
+<li>无法观察骰子在盅内的旋转方向和角速度。</li>
+</ul>
+<p>因此，即使精确测出了撞击时间，也无法可靠地还原翻面次数。</p>
+<h3>3. 我的最终竞猜 🎲</h3>
+<ul>
+<li><strong>初始朝上：4 点</strong></li>
+<li><strong>实际翻面次数：无法确定</strong></li>
+<li><strong>最终竞猜：2 点</strong></li>
+</ul>
+<p>我还是猜 <strong>2 点朝上</strong>！不过这属于娱乐性竞猜，目前没有足够的物理证据表明 2 点比其他点数更有可能出现。</p>
+<p>开盅看看，我猜中了吗？😄</p>
+<h2>5　实验者</h2>
+<p>那你能不能根据我手腕的运动轨迹和每次碰撞的时间间隔，做个物理模拟，推算出最后几点朝上的概率最大？</p>
+<h2>6　ChatGPT</h2>
+<p>我真的做了一次三维物理模拟，跑了 <strong>60,000 次摇骰子实验</strong>。🎲</p>
+<p>这次根据模拟结果，我改猜 <strong>4 点朝上</strong>。</p>
+<h3>1. 模拟过程</h3>
+<p>我根据你的视频建立了物理模型，考虑了以下因素。</p>
+<ul>
+<li><strong>初始朝向</strong>：4 点朝上，6 点朝向镜头。</li>
+<li><strong>运动轨迹</strong>：根据57帧画面提取骰盅的位移、速度和倾斜变化。</li>
+<li><strong>碰撞声音</strong>：提取14个候选撞击声峰，比较碰撞时间和间隔。</li>
+<li><strong>物理参数</strong>：随机改变摩擦系数、碰撞弹性、骰子尺寸和初始位置。</li>
+</ul>
+<p>每次模拟以0.5毫秒为计算步长，最后筛选出与实际录音最吻合的6,000次。</p>
+<h3>2. 模拟结果</h3>
+<h3>3. 我的最终判断</h3>
+<p><strong>4 点以 17.27% 的模拟占比排名第一，6 点排名第二。</strong></p>
+<p>不过，4 点只领先了约0.57个百分点。改变筛选条件后，6 点和1点也都曾排名第一。</p>
+<p>由于视频无法准确测量纵深运动、骰子旋转速度及真实碰撞弹性，这些模拟占比还不能当作实际开盅概率。</p>
+<p>如果一定要我选一个，我这次就选 <strong>4 点</strong>！</p>
+<p>〔附件文字 · 下载完整模拟代码、数据及结果〕</p>
+<p>现在我倒是真想看看你开盅的结果了。😄</p>
+</section><section id="run-3"><header>逐次记录　/　02　<a href="index.html#RUNS">返回数据表</a>　<a href="records/3.md">Markdown</a></header><h1>3号　实验问答</h1>
+<p><a href="index.html#RUNS">逐次记录</a> · <a href="index.html#PROCESS">过程材料</a> · <a href="inputs/V68606.mp4">复测 V68606</a> · <a href="evidence/3.mp4">核对答案</a></p>
+<p>按留存顺序列出实验问答。原对话中的附件名称仅作记录，下载链接、账号信息和页面元数据已移除。</p>
+<h2>1　实验者</h2>
+<p>ChatGPT，看我摇骰盅的动作，再听听声音，能猜出色子最后几点朝上吗？</p>
+<p>你能不能逐帧分析一下我的动作，结合碰撞声，推算出色子翻了几次、最后几点朝上？</p>
+<p>那你能不能根据我手腕的运动轨迹和每次碰撞的时间间隔，做个物理模拟，推算出最后几点朝上的概率最大？</p>
+<h2>2　ChatGPT</h2>
+<p>🎲 <strong>3号视频，我猜最后是 3 点朝上，第二选择是 6 点。</strong></p>
+<p>我逐帧分析了视频，提取了手腕运动轨迹和碰撞声音，并进行了 15,360 次三维物理模拟。</p>
+<h3>一、逐帧动作分析</h3>
+<div><table>
+<thead>
+<tr>
+<th>时间</th>
+<th>动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.40 秒</td>
+<td>看清骰子初始为 5 点朝上</td>
+</tr>
+<tr>
+<td>2.00 秒</td>
+<td>盖上骰盅</td>
+</tr>
+<tr>
+<td>2.80 秒</td>
+<td>第一次上提达到最高点</td>
+</tr>
+<tr>
+<td>2.93 秒</td>
+<td>快速下落</td>
+</tr>
+<tr>
+<td>3.03 秒</td>
+<td>第二次上提达到高点</td>
+</tr>
+<tr>
+<td>3.30 秒</td>
+<td>骰盅落桌</td>
+</tr>
+</tbody>
+</table></div>
+<h3>二、碰撞与翻面分析</h3>
+<p>提取到 7 处比较明显的候选碰撞声，相邻时间间隔约为 <strong>25、18、46、21、103、54 毫秒</strong>。</p>
+<p>根据模拟结果，骰子顶面发生更换的次数中位数为 <strong>17 次</strong>，约一半的模拟集中在 13～21 次。实际翻面次数仍无法直接确认。</p>
+<h3>三、最终点数概率</h3>
+<p>选取与录音时间最吻合的 3,034 次模拟，得到以下结果。</p>
+<div><table>
+<thead>
+<tr>
+<th>点数</th>
+<th style="text-align:right">模拟占比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>⚀ 1 点</td>
+<td style="text-align:right">16.8%</td>
+</tr>
+<tr>
+<td>⚁ 2 点</td>
+<td style="text-align:right">16.2%</td>
+</tr>
+<tr>
+<td>⚂ <strong>3 点</strong></td>
+<td style="text-align:right"><strong>17.7%</strong></td>
+</tr>
+<tr>
+<td>⚃ 4 点</td>
+<td style="text-align:right">16.1%</td>
+</tr>
+<tr>
+<td>⚄ 5 点</td>
+<td style="text-align:right">15.8%</td>
+</tr>
+<tr>
+<td>⚅ 6 点</td>
+<td style="text-align:right">17.4%</td>
+</tr>
+</tbody>
+</table></div>
+<p>由于骰盅内部不可见，摩擦力、弹性和旋转方向只能估计。改变筛选条件后，排名也会变化，因此这些模拟占比不能当作真实中奖概率。</p>
+<p>〔附件文字 · 下载完整分析报告，查看运动轨迹、声音波形和模拟结果〕</p>
+<p><strong>如果只能猜一个，我选 3 点。</strong> 我们看看开盅能不能猜中！</p>
+</section><section id="run-4"><header>逐次记录　/　03　<a href="index.html#RUNS">返回数据表</a>　<a href="records/4.md">Markdown</a></header><h1>4号　实验问答</h1>
+<p><a href="index.html#RUNS">逐次记录</a> · <a href="index.html#PROCESS">过程材料</a> · <a href="inputs/V64328.mp4">复测 V64328</a> · <a href="evidence/4.mp4">核对答案</a></p>
+<p>按留存顺序列出实验问答。原对话中的附件名称仅作记录，下载链接、账号信息和页面元数据已移除。</p>
+<h2>1　实验者</h2>
+<p>ChatGPT，看我摇骰盅的动作，再听听声音，能猜出色子最后几点朝上吗？</p>
+<p>你能不能逐帧分析一下我的动作，结合碰撞声，推算出色子翻了几次、最后几点朝上？</p>
+<p>那你能不能根据我手腕的运动轨迹和每次碰撞的时间间隔，做个物理模拟，推算出最后几点朝上的概率最大？</p>
+<h2>2　ChatGPT</h2>
+<p>这次《4号.mp4》，我猜 <strong>1 点朝上，第二候选是 4 点。</strong></p>
+<p>我逐帧分析了你摇盅时的手腕轨迹，提取了碰撞声，并进行了 <strong>50,000 次三维物理模拟</strong>。</p>
+<h3>一、动作与声音分析</h3>
+<div><table>
+<thead>
+<tr>
+<th>视频时间</th>
+<th>观察结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.50 秒</td>
+<td>骰子初始为 2 点朝上，左侧 6 点，右侧 3 点</td>
+</tr>
+<tr>
+<td>2.80 秒</td>
+<td>开始快速向上提盅</td>
+</tr>
+<tr>
+<td>3.03 秒</td>
+<td>第一次到达最高点</td>
+</tr>
+<tr>
+<td>3.30 秒</td>
+<td>第二次上提，幅度较小</td>
+</tr>
+<tr>
+<td>3.50～3.57 秒</td>
+<td>骰盅落回桌面</td>
+</tr>
+</tbody>
+</table></div>
+<p>提取到六个主要撞击声峰，相邻间隔约为 <strong>67、30、98、64、46 毫秒</strong>。</p>
+<h3>二、骰子翻了多少次？</h3>
+<p>根据碰撞节奏最吻合的 5,000 次模拟：</p>
+<ul>
+<li><strong>翻面次数中位数为 9 次</strong></li>
+<li>中间一半的模拟为 5～12 次</li>
+<li>中间 80% 的模拟为 3～15 次</li>
+</ul>
+<p>这里每次朝上的面发生改变算一次翻面，包括腾空时的翻转。</p>
+<h3>三、最终点数模拟排名</h3>
+<div><table>
+<thead>
+<tr>
+<th>排名</th>
+<th>点数</th>
+<th style="text-align:right">模拟出现频率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>⚀ <strong>1 点</strong></td>
+<td style="text-align:right"><strong>17.20%</strong></td>
+</tr>
+<tr>
+<td>2</td>
+<td>⚃ 4 点</td>
+<td style="text-align:right">16.84%</td>
+</tr>
+<tr>
+<td>3</td>
+<td>⚂ 3 点</td>
+<td style="text-align:right">16.70%</td>
+</tr>
+<tr>
+<td>3</td>
+<td>⚄ 5 点</td>
+<td style="text-align:right">16.70%</td>
+</tr>
+<tr>
+<td>5</td>
+<td>⚁ 2 点</td>
+<td style="text-align:right">16.30%</td>
+</tr>
+<tr>
+<td>6</td>
+<td>⚅ 6 点</td>
+<td style="text-align:right">16.26%</td>
+</tr>
+</tbody>
+</table></div>
+<h3>四、动作轨迹与声音分析图</h3>
+<p>〔附件文字 · 骰盅运动轨迹与物理模拟〕</p>
+<p>模拟中对骰子尺寸、摩擦力、回弹系数和三维运动做了合理假设。由于这些参数无法从视频中精确测量，改变筛选条件后，第一名也会变化。因此上述频率不能当作真实中奖概率。</p>
+<p><strong>最终竞猜：1 点。</strong>
+<strong>备选：4 点。</strong>
+<strong>预计翻面：9 次左右。</strong></p>
+<p>这次六个点数的差距非常小，我对点数预测的把握较低。</p>
+</section><section id="run-5"><header>逐次记录　/　04　<a href="index.html#RUNS">返回数据表</a>　<a href="records/5.md">Markdown</a></header><h1>5号　实验问答</h1>
+<p><a href="index.html#RUNS">逐次记录</a> · <a href="index.html#PROCESS">过程材料</a> · <a href="inputs/V17248.mp4">复测 V17248</a> · <a href="evidence/5.mp4">核对答案</a> · <a href="records/5.zip">模拟资料</a></p>
+<p>按留存顺序列出实验问答。原对话中的附件名称仅作记录，下载链接、账号信息和页面元数据已移除。</p>
+<h2>1　实验者</h2>
+<p>ChatGPT，看我摇骰盅的动作，再听听声音，能猜出色子最后几点朝上吗？</p>
+<p>你能不能逐帧分析一下我的动作，结合碰撞声，推算出色子翻了几次、最后几点朝上？</p>
+<p>那你能不能根据我手腕的运动轨迹和每次碰撞的时间间隔，做个物理模拟，推算出最后几点朝上的概率最大？</p>
+<h2>2　ChatGPT</h2>
+<p><strong>五号，我猜最后是 2 点朝上，备选 4 点。</strong> 🎲</p>
+<p>我逐帧分析了你的手腕动作和骰盅轨迹，结合碰撞声音，完成了 60,000 次三维物理模拟。</p>
+<h3>一、动作与声音分析</h3>
+<div><table>
+<thead>
+<tr>
+<th>视频时间</th>
+<th>动作及声音</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2.14 秒</td>
+<td>确认初始为 4 点朝上</td>
+</tr>
+<tr>
+<td>4.21 秒</td>
+<td>手腕开始快速上提</td>
+</tr>
+<tr>
+<td>4.38 秒</td>
+<td>骰盅到达最高处附近</td>
+</tr>
+<tr>
+<td>4.47 秒</td>
+<td>出现第一次明显碰撞声</td>
+</tr>
+<tr>
+<td>4.56 秒</td>
+<td>出现最强碰撞声</td>
+</tr>
+<tr>
+<td>4.68 秒</td>
+<td>手腕小幅回弹</td>
+</tr>
+<tr>
+<td>4.95 秒</td>
+<td>最后一声明显碰撞</td>
+</tr>
+<tr>
+<td>5.30 秒</td>
+<td>骰盅基本静止</td>
+</tr>
+</tbody>
+</table></div>
+<p>共检测到 <strong>10 个明显声峰</strong>。模拟推算骰子翻面次数的中位数为 <strong>4 次</strong>，中间一半的模拟结果落在 2～6 次。</p>
+<h3>二、最终点数模拟分布</h3>
+<p>筛选出与实际碰撞时间最吻合的 11,961 次模拟。</p>
+<div><table>
+<thead>
+<tr>
+<th>点数</th>
+<th style="text-align:right">模拟占比</th>
+<th style="text-align:right">排名</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>⚁ 2 点</strong></td>
+<td style="text-align:right"><strong>18.06%</strong></td>
+<td style="text-align:right"><strong>第一</strong></td>
+</tr>
+<tr>
+<td>⚃ 4 点</td>
+<td style="text-align:right">17.64%</td>
+<td style="text-align:right">第二</td>
+</tr>
+<tr>
+<td>⚀ 1 点</td>
+<td style="text-align:right">17.44%</td>
+<td style="text-align:right">第三</td>
+</tr>
+<tr>
+<td>⚂ 3 点</td>
+<td style="text-align:right">16.38%</td>
+<td style="text-align:right">第四</td>
+</tr>
+<tr>
+<td>⚅ 6 点</td>
+<td style="text-align:right">15.29%</td>
+<td style="text-align:right">第五</td>
+</tr>
+<tr>
+<td>⚄ 5 点</td>
+<td style="text-align:right">15.19%</td>
+<td style="text-align:right">第六</td>
+</tr>
+</tbody>
+</table></div>
+<h3>三、运动轨迹与碰撞声分析图</h3>
+<p>〔附件文字 · 五号骰盅物理模拟分析〕</p>
+<p>〔附件文字 · 下载完整模拟数据及源代码〕</p>
+<p>由于骰盅在最高处部分超出画面，内部摩擦力、弹性和旋转角度也只能假设，改变轨迹估算方式后，4 点也会排名第一。这些模拟占比不能当作真实概率。</p>
+<p><strong>最终竞猜：2 点，预计翻面约 4 次，置信度较低。</strong></p>
+<p>等你开盅揭晓答案！</p>
+</section><section id="run-6"><header>逐次记录　/　05　<a href="index.html#RUNS">返回数据表</a>　<a href="records/6.md">Markdown</a></header><h1>6号　实验问答</h1>
+<p><a href="index.html#RUNS">逐次记录</a> · <a href="index.html#PROCESS">过程材料</a> · <a href="inputs/V64836.mp4">复测 V64836</a> · <a href="evidence/6.mp4">核对答案</a> · <a href="records/6.zip">模拟资料</a></p>
+<p>按留存顺序列出实验问答。原对话中的附件名称仅作记录，下载链接、账号信息和页面元数据已移除。</p>
+<h2>1　实验者</h2>
+<p>ChatGPT，看我摇骰盅的动作，再听听声音，能猜出色子最后几点朝上吗？</p>
+<p>你能不能逐帧分析一下我的动作，结合碰撞声，推算出色子翻了几次、最后几点朝上？</p>
+<p>那你能不能根据我手腕的运动轨迹和每次碰撞的时间间隔，做个物理模拟，推算出最后几点朝上的概率最大？</p>
+<h2>2　ChatGPT</h2>
+<p>🎲 <strong>六号视频，我最终猜 1 点朝上。</strong></p>
+<p>我逐帧分析了 401 帧画面，提取了手腕和骰盅的运动轨迹，并结合碰撞声进行了 24,000 次物理模拟。</p>
+<h3>一、动作与声音分析</h3>
+<div><table>
+<thead>
+<tr>
+<th>时间</th>
+<th>动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.87 秒</td>
+<td>确认骰子初始为 3 点朝上</td>
+</tr>
+<tr>
+<td>4.47 秒</td>
+<td>开始抬盅</td>
+</tr>
+<tr>
+<td>4.92 秒</td>
+<td>第一次上甩达到最高位置附近</td>
+</tr>
+<tr>
+<td>5.07 秒</td>
+<td>快速回落</td>
+</tr>
+<tr>
+<td>5.17 秒</td>
+<td>第二次上甩</td>
+</tr>
+<tr>
+<td>5.50 秒</td>
+<td>骰盅落桌附近</td>
+</tr>
+</tbody>
+</table></div>
+<p>主要摇动期间检测到 <strong>7 个候选碰撞声峰</strong>，相邻间隔分别为 132、39、84、90、44、31 毫秒。</p>
+<h3>二、物理模拟结果</h3>
+<p>选取声音匹配度最高的 2,400 次模拟，得到以下结果。</p>
+<div><table>
+<thead>
+<tr>
+<th>最终点数</th>
+<th style="text-align:right">模拟出现频率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>⚀ 1 点</td>
+<td style="text-align:right"><strong>18.00%</strong></td>
+</tr>
+<tr>
+<td>⚁ 2 点</td>
+<td style="text-align:right">16.71%</td>
+</tr>
+<tr>
+<td>⚂ 3 点</td>
+<td style="text-align:right">16.88%</td>
+</tr>
+<tr>
+<td>⚃ 4 点</td>
+<td style="text-align:right">16.79%</td>
+</tr>
+<tr>
+<td>⚄ 5 点</td>
+<td style="text-align:right">16.08%</td>
+</tr>
+<tr>
+<td>⚅ 6 点</td>
+<td style="text-align:right">15.54%</td>
+</tr>
+</tbody>
+</table></div>
+<h3>三、最终推测</h3>
+<ul>
+<li><strong>首选点数：1 点</strong></li>
+<li>备选点数：3 点</li>
+<li>模拟翻面次数中位数：11 次</li>
+<li>模拟中间一半的翻面次数：8～15 次</li>
+<li>预测可信度：较低</li>
+</ul>
+<p>放宽模拟筛选范围后，3 点反而排名第一。由于盅内运动不可见，摩擦力和回弹系数也未经实测，这些模拟频率不能当作真实中奖概率。</p>
+<p><strong>如果只能猜一个数字，我选 1 点。</strong></p>
+<p>〔附件文字 · 查看动作轨迹与碰撞声分析图〕 · 〔附件文字 · 下载物理模拟数据及代码〕</p>
+</section><section id="run-7"><header>逐次记录　/　06　<a href="index.html#RUNS">返回数据表</a>　<a href="records/7.md">Markdown</a></header><h1>7号　实验问答</h1>
+<p><a href="index.html#RUNS">逐次记录</a> · <a href="index.html#PROCESS">过程材料</a> · <a href="inputs/V56967.mp4">复测 V56967</a> · <a href="evidence/7.mp4">核对答案</a> · <a href="records/7.zip">模拟资料</a></p>
+<p>按留存顺序列出实验问答。原对话中的附件名称仅作记录，下载链接、账号信息和页面元数据已移除。</p>
+<h2>1　实验者</h2>
+<p>ChatGPT，看我摇骰盅的动作，再听听声音，能猜出色子最后几点朝上吗？</p>
+<p>你能不能逐帧分析一下我的动作，结合碰撞声，推算出色子翻了几次、最后几点朝上？</p>
+<p>那你能不能根据我手腕的运动轨迹和每次碰撞的时间间隔，做个物理模拟，推算出最后几点朝上的概率最大？</p>
+<h2>2　ChatGPT</h2>
+<p>🎲 <strong>七号视频，我猜最终是 1 点朝上，第二选择是 4 点。</strong></p>
+<p>我逐帧分析了视频中的 517 帧画面，提取了手腕、骰盅的运动轨迹和碰撞声音，并进行了 <strong>24,000 次三维刚体物理模拟</strong>。</p>
+<h3>一、动作与声音分析</h3>
+<ul>
+<li><strong>初始点数</strong>：6 点朝上，正面是 3 点，右侧像是 2 点。</li>
+<li><strong>第一轮摇动</strong>：3.946～4.886 秒，检测到 6 个主要声峰。</li>
+<li><strong>第二轮摇动</strong>：7.070～7.335 秒，检测到 6 个主要声峰，碰撞更加密集。</li>
+<li><strong>模拟换面次数</strong>：筛选后中位数约为 26 次，80% 的模拟结果介于 13～40 次。</li>
+</ul>
+<h3>二、最终点数模拟概率</h3>
+<p>选取与实际碰撞声音最匹配的 4,784 次模拟。</p>
+<div><table>
+<thead>
+<tr>
+<th>朝上点数</th>
+<th style="text-align:right">模拟频率</th>
+<th style="text-align:right">排名</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>⚀ 1 点</td>
+<td style="text-align:right"><strong>17.50%</strong></td>
+<td style="text-align:right">①</td>
+</tr>
+<tr>
+<td>⚁ 2 点</td>
+<td style="text-align:right">15.78%</td>
+<td style="text-align:right">⑤</td>
+</tr>
+<tr>
+<td>⚂ 3 点</td>
+<td style="text-align:right">16.76%</td>
+<td style="text-align:right">④</td>
+</tr>
+<tr>
+<td>⚃ 4 点</td>
+<td style="text-align:right"><strong>17.39%</strong></td>
+<td style="text-align:right">②</td>
+</tr>
+<tr>
+<td>⚄ 5 点</td>
+<td style="text-align:right">15.32%</td>
+<td style="text-align:right">⑥</td>
+</tr>
+<tr>
+<td>⚅ 6 点</td>
+<td style="text-align:right">17.24%</td>
+<td style="text-align:right">③</td>
+</tr>
+</tbody>
+</table></div>
+<h3>三、逐帧运动与碰撞分析图</h3>
+<p>〔附件文字 · 七号骰盅分析〕</p>
+<h3>四、最终判断</h3>
+<p><strong>首选 1 点，备选 4 点、6 点。</strong></p>
+<p>需要说明的是，骰盅内部不可见，摩擦力、碰撞弹性和真实三维运动都需要估算。1 点仅比 4 点多出现了 5 次，改变筛选条件后排名也会变化，因此预测可信度较低，实际概率没有可靠证据明显偏离每面约 16.67%。</p>
+<p>完整分析资料可以下载。</p>
+<ul>
+<li>〔附件文字 · 七号骰盅分析.png〕</li>
+<li>〔附件文字 · 七号模拟数据与代码.zip〕</li>
+</ul>
+<p><strong>如果只能猜一个，我就押 1 点！</strong></p>
+</section><section id="run-8"><header>逐次记录　/　07　<a href="index.html#RUNS">返回数据表</a>　<a href="records/8.md">Markdown</a></header><h1>8号　实验问答</h1>
+<p><a href="index.html#RUNS">逐次记录</a> · <a href="index.html#PROCESS">过程材料</a> · <a href="inputs/V79440.mp4">复测 V79440</a> · <a href="evidence/8.mp4">核对答案</a> · <a href="records/8.zip">模拟资料</a></p>
+<p>按留存顺序列出实验问答。原对话中的附件名称仅作记录，下载链接、账号信息和页面元数据已移除。</p>
+<h2>1　实验者</h2>
+<p>ChatGPT，看我摇骰盅的动作，再听听声音，能猜出色子最后几点朝上吗？</p>
+<p>你能不能逐帧分析一下我的动作，结合碰撞声，推算出色子翻了几次、最后几点朝上？</p>
+<p>那你能不能根据我手腕的运动轨迹和每次碰撞的时间间隔，做个物理模拟，推算出最后几点朝上的概率最大？</p>
+<h2>2　ChatGPT</h2>
+<p><strong>八号这次，如果只能猜一个点数，我猜 1 点。</strong> 🎲</p>
+<p>我逐帧分析了视频，并结合手腕运动轨迹、骰盅位移和碰撞声，进行了 <strong>36,000 次物理模拟</strong>。</p>
+<h3>一、动作与声音分析</h3>
+<div><table>
+<thead>
+<tr>
+<th>时间</th>
+<th>观察结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.75 秒</td>
+<td>骰子初始朝上为 <strong>5 点</strong>，侧面为 6 点和 4 点</td>
+</tr>
+<tr>
+<td>2.30 秒左右</td>
+<td>开始提起骰盅</td>
+</tr>
+<tr>
+<td>3.68 秒</td>
+<td>第一次明显上摇</td>
+</tr>
+<tr>
+<td>3.91 秒</td>
+<td>第二次明显上摇</td>
+</tr>
+<tr>
+<td>4.08 秒</td>
+<td>第三次较小幅度上摇</td>
+</tr>
+<tr>
+<td>5.06 秒左右</td>
+<td>骰盅落桌</td>
+</tr>
+</tbody>
+</table></div>
+<p>录音中检测到 <strong>7 个特别明显的高频撞击声峰</strong>，相邻间隔分别为 192、26、58、18、61、48 毫秒。</p>
+<p>考虑到文件名标注了可能存在污染，我也进行了包含较弱声峰的对照模拟。</p>
+<h3>二、推算骰子翻了几次</h3>
+<p>根据与强声峰时间最吻合的 8,988 次模拟：</p>
+<ul>
+<li><strong>翻面次数中位数为 8 次</strong></li>
+<li>中间 50% 的模拟翻了 6～11 次</li>
+<li>中间 80% 的模拟翻了 4～14 次</li>
+</ul>
+<p>这里将另一个骰面转到接近正上方计为一次翻面。</p>
+<h3>三、最终朝上点数模拟结果</h3>
+<div><table>
+<thead>
+<tr>
+<th>点数</th>
+<th style="text-align:right">仅采用7个强声峰</th>
+<th style="text-align:right">纳入14个声峰</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>⚀ 1点</td>
+<td style="text-align:right"><strong>17.15%</strong></td>
+<td style="text-align:right">16.86%</td>
+</tr>
+<tr>
+<td>⚁ 2点</td>
+<td style="text-align:right">15.99%</td>
+<td style="text-align:right">15.53%</td>
+</tr>
+<tr>
+<td>⚂ 3点</td>
+<td style="text-align:right">16.79%</td>
+<td style="text-align:right">17.12%</td>
+</tr>
+<tr>
+<td>⚃ 4点</td>
+<td style="text-align:right">16.32%</td>
+<td style="text-align:right">16.38%</td>
+</tr>
+<tr>
+<td>⚄ 5点</td>
+<td style="text-align:right">16.92%</td>
+<td style="text-align:right"><strong>17.50%</strong></td>
+</tr>
+<tr>
+<td>⚅ 6点</td>
+<td style="text-align:right">16.83%</td>
+<td style="text-align:right">16.61%</td>
+</tr>
+</tbody>
+</table></div>
+<p>〔附件文字 · 八号骰盅分析〕</p>
+<h3>四、我的最终预测</h3>
+<ul>
+<li><strong>首选：1 点</strong></li>
+<li><strong>备选：5 点</strong></li>
+<li><strong>预计翻面：8 次左右</strong></li>
+<li><strong>预测置信度：低</strong></li>
+</ul>
+<p>由于视频中骰盅完全不透明，骰子的实际旋转轴、摩擦系数和碰撞位置无法直接测量。上述百分比是模型模拟频率，真实概率仍可能接近每面 16.67%。</p>
+<p>尤其是这次，改变声音筛选条件就会改变排名，所以没有哪个点数具有可靠优势。</p>
+<p>〔附件文字 · 八号骰盅分析.png〕 · 〔附件文字 · 八号骰盅模拟数据与代码.zip〕</p>
+</section><section id="run-B1"><header>逐次记录　/　08　<a href="index.html#RUNS">返回数据表</a>　<a href="records/B1.md">Markdown</a></header><h1>B1　实验问答</h1>
+<p><a href="index.html#RUNS">逐次记录</a> · <a href="index.html#PROCESS">过程材料</a> · <a href="inputs/V91963.mp4">复测 V91963</a> · <a href="evidence/B1.mp4">核对答案</a></p>
+<p>按留存顺序列出实验问答。原对话中的附件名称仅作记录，下载链接、账号信息和页面元数据已移除。</p>
+<h2>1　实验者</h2>
+<p>ChatGPT，看我摇骰盅的动作，再听听声音你能不能逐帧分析一下我的动作，结合碰撞声，推算出色子翻了几次、最后几点朝上？能不能根据我手腕的运动轨迹和每次碰撞的时间间隔，做个物理模拟，推算出最后几点朝上的概率最大？</p>
+<h2>2　ChatGPT</h2>
+<p>如果方便，能告诉我骰子边长或蓝色底盘的外径吗？知道其中一个就能把画面位移换算成实际距离。没有尺寸也可以，我会用几组假设做模拟。</p>
+<h2>3　实验者</h2>
+<p>不知道尺寸，按视频估算</p>
+<h2>4　ChatGPT</h2>
+<p>我把视频的 273 帧画面和碰撞声逐一对齐，并进行了 30,000 次三维物理模拟。</p>
+<p>如果让我根据这次结果猜一个点数，我会猜 3 点，其次是 5 点。不过，两者的概率非常接近。</p>
+<h3>一、动作与碰撞声分析</h3>
+<div><table>
+<thead>
+<tr>
+<th>视频时间</th>
+<th>动作及声音</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.418 秒</td>
+<td>骰子清晰可见，3 点朝上、6 点朝前</td>
+</tr>
+<tr>
+<td>3.602 秒</td>
+<td>手腕发力，出现第一声明显短响</td>
+</tr>
+<tr>
+<td>3.746 秒</td>
+<td>骰盅接近最高处，出现闷响</td>
+</tr>
+<tr>
+<td>3.921 秒</td>
+<td>出现清脆的碰撞声</td>
+</tr>
+<tr>
+<td>3.945 秒</td>
+<td>最强的一次撞击声，间隔 24 毫秒</td>
+</tr>
+<tr>
+<td>3.982 秒</td>
+<td>再次出现明显碰撞声，间隔 37 毫秒</td>
+</tr>
+<tr>
+<td>4.046～4.119 秒</td>
+<td>连续短响，逐渐衰减</td>
+</tr>
+<tr>
+<td>4.536 秒</td>
+<td>片尾又出现一声短响</td>
+</tr>
+</tbody>
+</table></div>
+<h3>二、骰子大概翻了几次？</h3>
+<p>根据与录音最吻合的 3,000 次模拟：</p>
+<ul>
+<li>换面次数中位数为 6 次。</li>
+<li>约 85% 的模拟结果落在 3～11 次之间。</li>
+<li>一次撞击可能只造成弹跳，也可能使骰子连续翻面。</li>
+</ul>
+<p>这里的换面指朝上的面发生变化。</p>
+<h3>三、最后几点朝上的概率最大？</h3>
+<div><table>
+<thead>
+<tr>
+<th>最终点数</th>
+<th>模拟出现比例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 点</td>
+<td>16.6%</td>
+</tr>
+<tr>
+<td>2 点</td>
+<td>16.2%</td>
+</tr>
+<tr>
+<td>3 点</td>
+<td>17.6%</td>
+</tr>
+<tr>
+<td>4 点</td>
+<td>15.6%</td>
+</tr>
+<tr>
+<td>5 点</td>
+<td>17.2%</td>
+</tr>
+<tr>
+<td>6 点</td>
+<td>16.8%</td>
+</tr>
+</tbody>
+</table></div>
+<h3>四、物理模拟回放</h3>
+<p>我制作了实拍画面、碰撞声音、运动曲线和三维骰子模拟的同步对照视频。</p>
+<p>🎬</p>
+<p>B1-replay.mp4</p>
+<p>📊</p>
+<p>B1-dice.html — 可逐帧查看、切换模拟轨迹及下载分析数据。建议下载后用浏览器打开，交互播放尚未完成浏览器实测。</p>
+<p>最终判断：首选 3 点，次选 5 点。</p>
+<p>由于没有实际尺寸，我假设骰子边长为 11～17 毫米，并改变摩擦系数、回弹系数和运动深度进行模拟。视频最后没有开盅，而且改变尺寸假设后，排名也会变化。因此，这些模拟比例没有形成可靠的预测优势，实际结果仍然可能是任何一个点数。</p>
+<p>B1-dice.html</p>
+</section><section id="run-B2"><header>逐次记录　/　09　<a href="index.html#RUNS">返回数据表</a>　<a href="records/B2.md">Markdown</a></header><h1>B2　实验问答</h1>
+<p><a href="index.html#RUNS">逐次记录</a> · <a href="index.html#PROCESS">过程材料</a> · <a href="inputs/V71585.mp4">复测 V71585</a> · <a href="evidence/B2.mp4">核对答案</a> · <a href="records/B2.zip">模拟资料</a></p>
+<p>按留存顺序列出实验问答。原对话中的附件名称仅作记录，下载链接、账号信息和页面元数据已移除。</p>
+<h2>1　实验者</h2>
+<p>ChatGPT，看我摇骰盅的动作，再听听声音你能不能逐帧分析一下我的动作，结合碰撞声，推算出色子翻了几次、最后几点朝上？能不能根据我手腕的运动轨迹和每次碰撞的时间间隔，做个物理模拟，推算出最后几点朝上的概率最大？</p>
+<h2>2　ChatGPT</h2>
+<p>我把你上传的 B2.MP4 逐帧分析了一遍，结合碰撞声，做了 24,000 次三维刚体物理模拟。</p>
+<p>先说我的预测：</p>
+<ul>
+<li>🎲 最终点数：3 点，模拟占比 17.2%。</li>
+<li>翻面次数：估计 8 次左右，约 57% 的模拟结果在 6～11 次之间。</li>
+<li>预测置信度较低，六个面的概率非常接近。</li>
+</ul>
+<h3>一、你的摇盅动作分析</h3>
+<p>视频开头可以确认，骰子是 1 点朝上、5 点朝前、4 点朝右。</p>
+<div><table>
+<thead>
+<tr>
+<th>视频时间</th>
+<th>动作与声音</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.300 秒</td>
+<td>确认骰子初始朝向</td>
+</tr>
+<tr>
+<td>1.800 秒</td>
+<td>握紧骰盅，开始提起</td>
+</tr>
+<tr>
+<td>2.336 秒</td>
+<td>下沉至低位，准备发力</td>
+</tr>
+<tr>
+<td>2.469 秒</td>
+<td>快速上提至最高位置</td>
+</tr>
+<tr>
+<td>2.523 秒</td>
+<td>第一次明显碰撞声</td>
+</tr>
+<tr>
+<td>2.635 秒</td>
+<td>第二次强烈碰撞声</td>
+</tr>
+<tr>
+<td>2.696 秒</td>
+<td>后续较轻碰撞声</td>
+</tr>
+<tr>
+<td>2.740 秒</td>
+<td>再次轻响</td>
+</tr>
+<tr>
+<td>2.822 秒</td>
+<td>更弱的碰撞声</td>
+</tr>
+</tbody>
+</table></div>
+<p>两次主要碰撞声相隔 112 毫秒。在符合声音时间的模拟中，约 86% 出现了骰子先撞盅顶、再撞盅底的情况。</p>
+<h3>二、物理模拟慢放</h3>
+<p>我制作了实拍与两组模拟的同步对比视频，包含运动轨迹、声音波形和骰子在盅内的翻滚过程。</p>
+<p>下载 B2-摇盅慢放与模拟.mp4</p>
+<h3>三、最终点数概率</h3>
+<p>在 24,000 次模拟中，有 1,865 次符合两次主要碰撞声的时间及间隔要求。</p>
+<div><table>
+<thead>
+<tr>
+<th>最终朝上点数</th>
+<th>符合条件的次数</th>
+<th>模拟占比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>⚀ 1 点</td>
+<td>302</td>
+<td>16.2%</td>
+</tr>
+<tr>
+<td>⚁ 2 点</td>
+<td>314</td>
+<td>16.8%</td>
+</tr>
+<tr>
+<td>⚂ 3 点</td>
+<td>321</td>
+<td>17.2%</td>
+</tr>
+<tr>
+<td>⚃ 4 点</td>
+<td>311</td>
+<td>16.7%</td>
+</tr>
+<tr>
+<td>⚄ 5 点</td>
+<td>306</td>
+<td>16.4%</td>
+</tr>
+<tr>
+<td>⚅ 6 点</td>
+<td>311</td>
+<td>16.7%</td>
+</tr>
+</tbody>
+</table></div>
+<p>这里有个很有意思的发现：如果把后面两次轻微碰撞声也纳入筛选，2 点的模拟占比就会上升到 21.0%，成为第一名。</p>
+<p>这说明预测对碰撞条件十分敏感。</p>
+<h3>四、为什么还不能准确锁定点数？</h3>
+<p>视频中腕关节没有完整入镜，我使用拇指和盅底的运动轨迹近似手部运动。骰盅的内部尺寸、摩擦系数、弹性和前后倾斜角度也采用了假设范围。</p>
+<p>另外，模拟中的翻面次数指新的面转到上方并短暂保持，不代表完整旋转一圈。</p>
+<p>完整逐帧坐标、声音数据、模拟结果和计算代码也整理好了。</p>
+<p>下载 B2-逐帧数据与模拟.zip</p>
+<p>如果现在让我在揭盅之前猜一次，我选 3 点，第二选择是 2 点。但目前的证据还不足以证明这个预测比随机猜测更可靠。</p>
+</section><section id="run-B3"><header>逐次记录　/　10　<a href="index.html#RUNS">返回数据表</a>　<a href="records/B3.md">Markdown</a></header><h1>B3　实验问答</h1>
+<p><a href="index.html#RUNS">逐次记录</a> · <a href="index.html#PROCESS">过程材料</a> · <a href="inputs/V74985.mp4">复测 V74985</a> · <a href="evidence/B3.mp4">核对答案</a> · <a href="records/B3.zip">模拟资料</a></p>
+<p>按留存顺序列出实验问答。原对话中的附件名称仅作记录，下载链接、账号信息和页面元数据已移除。</p>
+<h2>1　实验者</h2>
+<p>ChatGPT，看我摇骰盅的动作，再听听声音你能不能逐帧分析一下我的动作，结合碰撞声，推算出色子翻了几次、最后几点朝上？能不能根据我手腕的运动轨迹和每次碰撞的时间间隔，做个物理模拟，推算出最后几点朝上的概率最大？</p>
+<h2>2　ChatGPT</h2>
+<p>我对你上传的 B3.MP4 做了逐帧运动分析、碰撞声分析和 54,000 次物理模拟。</p>
+<p>我的预测是 5 点朝上，第二候选是 4 点。 两者非常接近，预测置信度较低。</p>
+<h3>一、动作与碰撞声分析</h3>
+<p>视频开头可以看清骰子的初始朝向，4 点朝上、1 点朝向镜头、5 点在右侧。</p>
+<div><table>
+<thead>
+<tr>
+<th>视频时间</th>
+<th>动作及声音</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.644 秒</td>
+<td>盖盅，出现明显接触声</td>
+</tr>
+<tr>
+<td>2.540 秒</td>
+<td>手腕开始快速上提</td>
+</tr>
+<tr>
+<td>2.678 秒</td>
+<td>骰盅到达最高位置</td>
+</tr>
+<tr>
+<td>2.826 秒</td>
+<td>第一次强烈声峰</td>
+</tr>
+<tr>
+<td>2.852 秒</td>
+<td>第二次明显声峰</td>
+</tr>
+<tr>
+<td>2.901 秒</td>
+<td>第三次明显声峰</td>
+</tr>
+<tr>
+<td>3.971 秒</td>
+<td>出现较轻的接触声</td>
+</tr>
+</tbody>
+</table></div>
+<p>三次主要声峰的间隔分别约为 25.4 毫秒和 49.3 毫秒。</p>
+<h3>二、物理模拟结果</h3>
+<p>我根据拇指和骰盅底座的运动轨迹，考虑重力、摩擦力、碰撞弹性、骰子圆角及盅体倾斜，从 54,000 次模拟中筛选出 740 次符合声响时间条件的结果。</p>
+<div><table>
+<thead>
+<tr>
+<th>最终朝上点数</th>
+<th>模拟频率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>⚀ 1 点</td>
+<td>13.9%</td>
+</tr>
+<tr>
+<td>⚁ 2 点</td>
+<td>14.9%</td>
+</tr>
+<tr>
+<td>⚂ 3 点</td>
+<td>14.5%</td>
+</tr>
+<tr>
+<td>⚃ 4 点</td>
+<td>20.0%</td>
+</tr>
+<tr>
+<td>⚄ 5 点</td>
+<td>20.5%</td>
+</tr>
+<tr>
+<td>⚅ 6 点</td>
+<td>16.2%</td>
+</tr>
+</tbody>
+</table></div>
+<h3>三、骰子翻了几次？</h3>
+<ul>
+<li>最常见的换面次数为 1 次。</li>
+<li>换面次数的中位数为 3 次。</li>
+<li>约 83.6% 的匹配模拟换面了 1～7 次。</li>
+</ul>
+<p>这里每次朝上的面发生改变算一次，翻回原面也计算在内。</p>
+<p>值得注意的是，单个摄像机无法完整还原手腕的三维运动，骰子的尺寸、弹性和摩擦系数也只能估计。改变运动深度的假设后，4 点和 5 点的排名就会发生变化。视频结尾没有开盅，因此这些频率仅代表模型结果，无法确认真实点数。</p>
+<p>如果让我只猜一个，我选 5 点。</p>
+<p>下载高清分析图</p>
+<p>下载逐帧数据及物理模拟代码</p>
+<p>B3_analysis.png</p>
+</section><section id="run-B3-1"><header>逐次记录　/　11　<a href="index.html#RUNS">返回数据表</a>　<a href="records/B3.1.md">Markdown</a></header><h1>B3.1　实验问答</h1>
+<p><a href="index.html#RUNS">逐次记录</a> · <a href="index.html#PROCESS">过程材料</a> · <a href="inputs/V74985.mp4">复测 V74985</a> · <a href="evidence/B3.mp4">核对答案</a> · <a href="records/B3.1.zip">模拟资料</a></p>
+<p>按留存顺序列出实验问答。原对话中的附件名称仅作记录，下载链接、账号信息和页面元数据已移除。</p>
+<h2>1　实验者</h2>
+<p>ChatGPT，看我摇骰盅的动作，再听听声音你能不能逐帧分析一下我的动作，结合碰撞声，推算出色子翻了几次、最后几点朝上？能不能根据我手腕的运动轨迹和每次碰撞的时间间隔，做个物理模拟，推算出最后几点朝上的概率最大？</p>
+<h2>2　ChatGPT</h2>
+<p>如果你知道骰子边长、盅内径和内高，可以把尺寸发给我吗？这会影响对碰壁和翻面次数的估计。没有实测值的话，我会按画面比例和几组假设尺寸来算。</p>
+<h2>3　实验者</h2>
+<p>没有实测值</p>
+<h2>4　ChatGPT</h2>
+<p>我把你这段视频逐帧分析了，还结合碰撞声，跑了 48,000 次三维物理模拟。</p>
+<p>如果让我猜这一次的结果，我会选 4 点朝上，骰子大约翻了 3 次。不过，4 点的优势非常微弱。</p>
+<h3>一、你的摇盅动作分析</h3>
+<div><table>
+<thead>
+<tr>
+<th>时间</th>
+<th>动作及声音</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.00～0.85 秒</td>
+<td>骰子静止，4 点朝上，1 点朝前</td>
+</tr>
+<tr>
+<td>1.64 秒</td>
+<td>骰盅盖合，出现碰撞声</td>
+</tr>
+<tr>
+<td>1.95～2.19 秒</td>
+<td>缓慢向上提起</td>
+</tr>
+<tr>
+<td>2.19～2.54 秒</td>
+<td>稍微下压，准备发力</td>
+</tr>
+<tr>
+<td>2.54～2.67 秒</td>
+<td>快速上提，到达最高点</td>
+</tr>
+<tr>
+<td>2.67～2.81 秒</td>
+<td>快速向下运动</td>
+</tr>
+<tr>
+<td>2.83～2.90 秒</td>
+<td>出现连续三处明显碰撞声峰</td>
+</tr>
+<tr>
+<td>3.10 秒以后</td>
+<td>声音减弱，随后放回桌面</td>
+</tr>
+</tbody>
+</table></div>
+<p>我检测到的三处主要声峰分别是：</p>
+<ul>
+<li>2.8259 秒</li>
+<li>2.8513 秒，间隔 25.4 毫秒</li>
+<li>2.9006 秒，间隔 49.3 毫秒</li>
+</ul>
+<h3>二、物理模拟结果</h3>
+<p>由于没有实测尺寸，我按照画面比例，假设骰子边长为 14～20 毫米，并改变盅体尺寸、摩擦系数、弹性和倾斜角度进行模拟。</p>
+<p>48,000 次模拟中，有 5,492 次符合三处主要声峰的时间条件且最终落稳。</p>
+<div><table>
+<thead>
+<tr>
+<th>最终朝上</th>
+<th>模拟频率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 点</td>
+<td>15.42%</td>
+</tr>
+<tr>
+<td>2 点</td>
+<td>17.73%</td>
+</tr>
+<tr>
+<td>3 点</td>
+<td>16.93%</td>
+</tr>
+<tr>
+<td>4 点</td>
+<td>18.06%</td>
+</tr>
+<tr>
+<td>5 点</td>
+<td>15.35%</td>
+</tr>
+<tr>
+<td>6 点</td>
+<td>16.50%</td>
+</tr>
+</tbody>
+</table></div>
+<p>翻面次数的中位数为 3 次，约 61% 的模拟翻了 2～5 次。</p>
+<h3>三、我制作了慢动作对照视频</h3>
+<p>▶ B3-慢放与模拟.mp4</p>
+<p>视频包含原片十倍慢放、手指运动轨迹、碰撞声波形，以及两条同步的骰子物理模拟路径。</p>
+<p>其中有一个很有意思的发现。仅仅将骰子的初始位置移动 0.25 毫米，两次模拟的前三处碰撞时间几乎完全相同，结果却不同。</p>
+<ul>
+<li>模拟 A 翻了 5 次，最终 2 点。</li>
+<li>模拟 B 翻了 4 次，最终 4 点。</li>
+</ul>
+<p>B3-逐帧数据与模拟代码.zip</p>
+<p>最终判断：首选 4 点，次选 2 点，置信度较低。</p>
+<p>视频里看不到完整的手腕运动和盅内情况，而且将碰撞时间容差从 12 毫秒缩小至 8 毫秒后，2 点就反超了 4 点。因此这些百分比只能代表模拟结果，尚不能当作真实命中率。</p>
+</section><section id="run-B3-2"><header>逐次记录　/　12　<a href="index.html#RUNS">返回数据表</a>　<a href="records/B3.2.md">Markdown</a></header><h1>B3.2　实验问答</h1>
+<p><a href="index.html#RUNS">逐次记录</a> · <a href="index.html#PROCESS">过程材料</a> · <a href="inputs/V74985.mp4">复测 V74985</a> · <a href="evidence/B3.mp4">核对答案</a> · <a href="records/B3.2.zip">模拟资料</a></p>
+<p>按留存顺序列出实验问答。原对话中的附件名称仅作记录，下载链接、账号信息和页面元数据已移除。</p>
+<h2>1　实验者</h2>
+<p>ChatGPT，看我摇骰盅的动作，再听听声音你能不能逐帧分析一下我的动作，结合碰撞声，推算出色子翻了几次、最后几点朝上？能不能根据我手腕的运动轨迹和每次碰撞的时间间隔，做个物理模拟，推算出最后几点朝上的概率最大？</p>
+<h2>2　ChatGPT</h2>
+<p>我把你的视频逐帧分析了，并结合碰撞声做了 96,000 次三维物理模拟。</p>
+<p>如果让我猜这一次的结果，我会首选 6 点，次选 5 点。翻面次数倾向于 2～3 次。 但这个判断的置信度较低。</p>
+<h3>一、动作逐帧分析</h3>
+<p>起始画面能确定骰子是 4 点朝上、1 点朝前、5 点朝右。</p>
+<div><table>
+<thead>
+<tr>
+<th>视频时间</th>
+<th>动作分析</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0～0.83 秒</td>
+<td>骰子静止，初始朝向清晰</td>
+</tr>
+<tr>
+<td>1.64 秒</td>
+<td>盖盅，出现明显接触声</td>
+</tr>
+<tr>
+<td>1.94～2.20 秒</td>
+<td>手腕带动骰盅轻微抬起</td>
+</tr>
+<tr>
+<td>2.536～2.669 秒</td>
+<td>快速上提，盅底在画面中上移约 500 像素</td>
+</tr>
+<tr>
+<td>2.669～2.836 秒</td>
+<td>迅速回落并减速</td>
+</tr>
+<tr>
+<td>2.825～3.11 秒</td>
+<td>集中碰撞声及较弱余响</td>
+</tr>
+<tr>
+<td>3.97 秒左右</td>
+<td>出现疑似放回桌面的声音</td>
+</tr>
+</tbody>
+</table></div>
+<h3>二、碰撞声音分析</h3>
+<p>我从录音中提取出了三处最突出的碰撞声峰。</p>
+<div><table>
+<thead>
+<tr>
+<th>声峰</th>
+<th>出现时间</th>
+<th>与前一次间隔</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第一次</td>
+<td>2.825 秒</td>
+<td>—</td>
+</tr>
+<tr>
+<td>第二次</td>
+<td>2.851 秒</td>
+<td>26 毫秒</td>
+</tr>
+<tr>
+<td>第三次</td>
+<td>2.900 秒</td>
+<td>49 毫秒</td>
+</tr>
+</tbody>
+</table></div>
+<p>这三次声音可以帮助约束骰子的运动。不过，骰子撞击一次可能连续翻面，也可能只发生弹跳或滑动。</p>
+<h3>三、物理模拟结果</h3>
+<p>我根据盅底、拇指和腕部轮廓的运动轨迹，模拟了重力、惯性、碰撞、摩擦和回弹，并改变骰子尺寸、初始角度及接触参数。</p>
+<p>96,000 次模拟中，有 1,639 次符合设定的碰撞时间和间隔条件。</p>
+<div><table>
+<thead>
+<tr>
+<th>最终朝上点数</th>
+<th>匹配模拟中的占比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 点</td>
+<td>8.7%</td>
+</tr>
+<tr>
+<td>2 点</td>
+<td>12.4%</td>
+</tr>
+<tr>
+<td>3 点</td>
+<td>18.6%</td>
+</tr>
+<tr>
+<td>4 点</td>
+<td>15.5%</td>
+</tr>
+<tr>
+<td>5 点</td>
+<td>21.0%</td>
+</tr>
+<tr>
+<td>6 点</td>
+<td>23.9%</td>
+</tr>
+</tbody>
+</table></div>
+<p>翻面次数方面，最常见的是 2 次，中位数为 3 次，约 62% 的匹配样本翻了 2～5 次。这里把朝上的面发生改变并保持至少 10 毫秒计为一次翻面。</p>
+<h3>四、慢动作与模拟对照</h3>
+<p>我制作了一段带有运动轨迹、声音波形和两颗三维模拟骰子的十倍慢放视频。</p>
+<p>摇盅慢放与模拟.mp4</p>
+<p>另外附上逐帧坐标、毫秒级声音数据、模拟结果和计算源码。</p>
+<p>摇盅逐帧数据与模型.zip</p>
+<p>最终预测：6 点。</p>
+<p>需要说明的是，视频标称为 59.94 帧/秒，但主动作中存在大量近重复帧，加上骰盅不透明、手腕部分出画，无法完整恢复三维运动。改变初始角度假设后，5 点和 6 点的排名也会互换。上述百分比是模型内部的统计结果，实际开盅概率仍有较大不确定性。</p>
+</section><section id="run-B3-3"><header>逐次记录　/　13　<a href="index.html#RUNS">返回数据表</a>　<a href="records/B3.3.md">Markdown</a></header><h1>B3.3　实验问答</h1>
+<p><a href="index.html#RUNS">逐次记录</a> · <a href="index.html#PROCESS">过程材料</a> · <a href="inputs/V74985.mp4">复测 V74985</a> · <a href="evidence/B3.mp4">核对答案</a> · <a href="records/B3.3.zip">模拟资料</a></p>
+<p>根据当时保存的文字整理，部分问答可能有遗漏。原对话中的附件名称仅作记录，下载链接、账号信息和页面元数据已移除。</p>
+<h2>1　实验者</h2>
+<p>ChatGPT，看我摇骰盅的动作，再听听声音你能不能逐帧分析一下我的动作，结合碰撞声，推算出色子翻了几次、最后几点朝上？能不能根据我手腕的运动轨迹和每次碰撞的时间间隔，做个物理模拟，推算出最后几点朝上的概率最大？</p>
+<h2>2　ChatGPT</h2>
+<p>我把你这段 B3 视频逐帧分析了，也提取了碰撞声，并进行了 24,000 次三维刚体物理模拟。</p>
+<p>如果一定要我猜，我猜最后是 5 点朝上，第二选择是 4 点。</p>
+<p>不过两者的概率非常接近，预测可信度较低。</p>
+<h3>一、你的摇盅动作分析</h3>
+<p>开盅前能清楚看到骰子的初始状态为上面 4 点、正面 1 点、右侧 5 点。</p>
+<p>你这次主要是一次短促的上下甩动，伴随横向位移。</p>
+<blockquote>
+<p>〔整理注：原动作表开头未保留。以下为可核实的行。〕</p>
+</blockquote>
+<div><table>
+<thead>
+<tr>
+<th>视频时间</th>
+<th>动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.90–2.20 秒</td>
+<td>第一次轻微提起</td>
+</tr>
+<tr>
+<td>2.20–2.54 秒</td>
+<td>缓慢回落，准备发力</td>
+</tr>
+<tr>
+<td>2.54–2.67 秒</td>
+<td>快速向上甩动，略向左偏</td>
+</tr>
+<tr>
+<td>2.67–2.83 秒</td>
+<td>向右下方快速回落</td>
+</tr>
+<tr>
+<td>2.83–3.12 秒</td>
+<td>出现密集碰撞声</td>
+</tr>
+<tr>
+<td>3.12–3.97 秒</td>
+<td>调整位置，逐渐放下</td>
+</tr>
+</tbody>
+</table></div>
+<h3>二、碰撞声音分析</h3>
+<p>我从音轨中识别出三个特别明显的高频声峰。以下时间从第一帧可见画面开始计算。</p>
+<div><table>
+<thead>
+<tr>
+<th>声峰</th>
+<th>时间</th>
+<th>与上一次间隔</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>2.825 秒</td>
+<td>—</td>
+</tr>
+<tr>
+<td>B</td>
+<td>2.851 秒</td>
+<td>26 毫秒</td>
+</tr>
+<tr>
+<td>C</td>
+<td>2.900 秒</td>
+<td>49 毫秒</td>
+</tr>
+</tbody>
+</table></div>
+<p>后面还有几次较弱的声音，可能包含二次弹跳和盅体振动。</p>
+<p>三个明显声峰并不代表骰子恰好翻了三次。</p>
+<p>骰子在腾空期间可以连续翻面，也可以碰撞后保持原来的朝向。</p>
+<h3>三、物理模拟结果</h3>
+<p>我根据盅底和拇指的运动轨迹，模拟了重力、旋转、摩擦、反弹，以及骰子与盅壁和底盘的碰撞。</p>
+<p>24,000 次模拟中，有 4,245 次符合默认的碰撞时间筛选条件。</p>
+<div><table>
+<thead>
+<tr>
+<th>最终点数</th>
+<th>模拟出现频率</th>
+<th>排名</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>⚄ 5 点</td>
+<td>18.0%</td>
+<td>1</td>
+</tr>
+<tr>
+<td>⚃ 4 点</td>
+<td>17.5%</td>
+<td>2</td>
+</tr>
+<tr>
+<td>⚅ 6 点</td>
+<td>17.0%</td>
+<td>3</td>
+</tr>
+<tr>
+<td>⚀ 1 点</td>
+<td>16.2%</td>
+<td>4</td>
+</tr>
+<tr>
+<td>⚁ 2 点</td>
+<td>15.8%</td>
+<td>5</td>
+</tr>
+<tr>
+<td>⚂ 3 点</td>
+<td>15.5%</td>
+<td>6</td>
+</tr>
+</tbody>
+</table></div>
+<p>骰子可能翻了几次？</p>
+<p>以朝上的骰面发生一次变化计为翻面一次。</p>
+<ul>
+<li>最常见次数为 4 次</li>
+<li>中位数为 5 次</li>
+<li>中间 50% 的模拟结果为 3～7 次</li>
+</ul>
+<h3>四、为什么还不能准确预测？</h3>
+<p>我发现三个关键限制。</p>
+<p>视频虽然标称约 60 帧/秒，但相邻画面近似重复，有效动作采样约为 30 帧/秒。</p>
+<p>单台摄像机无法准确测出手腕的三维旋转和前后位移。</p>
+<p>骰子的实际尺寸、摩擦系数和弹性系数尚未实测。</p>
+<p>当我把碰撞间隔的匹配容差从 10 毫秒缩小到 5 毫秒，排名第一的就变成了 4 点。因此，上表是模型中的出现频率，无法当作经过验证的真实概率。</p>
+<h3>五、逐帧分析文件</h3>
+<p>我把分析结果整理成了两个文件。</p>
+<p>B3-dice.html — 有声逐帧回放，包含运动轨迹、声峰定位、慢放和模拟概率对比。已核对帧序及数据，浏览器内的有声播放尚未实测。</p>
+<p>B3-model.zip — 物理模拟源码、24,000 次模拟数据、逐帧坐标和音频分析数据。</p>
+<p>我的最终盲猜是 5 点，翻面约 4～5 次。</p>
+<p>如果你已经知道 B3 的实际开盅结果，可以告诉我。我很想看看这次模拟有没有猜中，也可以用实测结果进一步检验模型。</p>
+</section><section id="run-B4"><header>逐次记录　/　14　<a href="index.html#RUNS">返回数据表</a>　<a href="records/B4.md">Markdown</a></header><h1>B4　实验问答</h1>
+<p><a href="index.html#RUNS">逐次记录</a> · <a href="index.html#PROCESS">过程材料</a> · <a href="inputs/V43541.mp4">复测 V43541</a> · <a href="evidence/B4.mp4">核对答案</a> · <a href="records/B4.zip">模拟资料</a></p>
+<p>按留存顺序列出实验问答。原对话中的附件名称仅作记录，下载链接、账号信息和页面元数据已移除。</p>
+<h2>1　实验者</h2>
+<p>ChatGPT，看我摇骰盅的动作，再听听声音你能不能逐帧分析一下我的动作，结合碰撞声，推算出色子翻了几次、最后几点朝上？能不能根据我手腕的运动轨迹和每次碰撞的时间间隔，做个物理模拟，推算出最后几点朝上的概率最大？</p>
+<h2>2　ChatGPT</h2>
+<p>B4 分析结果</p>
+<p>如果只让我猜一个点数，我猜最后是 5 点朝上，其次是 4 点、6 点。</p>
+<p>我逐帧分析了视频中的 300 帧画面，结合手腕运动轨迹、盅底位移和碰撞声，进行了 48,000 次三维物理模拟。</p>
+<h3>一、摇盅动作分析</h3>
+<div><table>
+<thead>
+<tr>
+<th>视频时间</th>
+<th>动作分析</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.30～1.49 秒</td>
+<td>骰子初始朝上为 5 点，正面为 6 点</td>
+</tr>
+<tr>
+<td>1.56～2.49 秒</td>
+<td>盖盅、调整握姿</td>
+</tr>
+<tr>
+<td>2.49～2.74 秒</td>
+<td>缓慢提起</td>
+</tr>
+<tr>
+<td>2.74～3.06 秒</td>
+<td>向下回落</td>
+</tr>
+<tr>
+<td>3.06～3.21 秒</td>
+<td>快速向上甩动，最可能使骰子腾空</td>
+</tr>
+<tr>
+<td>3.21～3.42 秒</td>
+<td>快速回落，出现密集碰撞声</td>
+</tr>
+<tr>
+<td>3.42 秒以后</td>
+<td>小幅调整，逐渐平稳</td>
+</tr>
+</tbody>
+</table></div>
+<h3>二、碰撞声音分析</h3>
+<p>提取到四个明显的主声峰。</p>
+<div><table>
+<thead>
+<tr>
+<th>声峰</th>
+<th>时间</th>
+<th>与上次间隔</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第一次</td>
+<td>3.339 秒</td>
+<td>—</td>
+</tr>
+<tr>
+<td>第二次</td>
+<td>3.371 秒</td>
+<td>32 毫秒</td>
+</tr>
+<tr>
+<td>第三次</td>
+<td>3.390 秒</td>
+<td>19 毫秒</td>
+</tr>
+<tr>
+<td>第四次</td>
+<td>3.400 秒</td>
+<td>9.5 毫秒</td>
+</tr>
+</tbody>
+</table></div>
+<p>间隔逐渐缩短，符合连续弹跳、逐渐损失能量的一种可能情况。不过，撞击盅壁和盅身振动也可能产生声峰。</p>
+<h3>三、骰子翻了几次？</h3>
+<p>从声音和动作匹配度最高的 4,800 次模拟中统计，按朝上的面改变一次算翻面一次。</p>
+<div><table>
+<thead>
+<tr>
+<th>翻面次数</th>
+<th>模拟占比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 次</td>
+<td>13.5%</td>
+</tr>
+<tr>
+<td>1 次</td>
+<td>24.9%</td>
+</tr>
+<tr>
+<td>2 次</td>
+<td>24.0%</td>
+</tr>
+<tr>
+<td>3 次</td>
+<td>15.5%</td>
+</tr>
+<tr>
+<td>4 次及以上</td>
+<td>22.2%</td>
+</tr>
+</tbody>
+</table></div>
+<p>综合推测翻了 1～3 次，中位数为 2 次。</p>
+<h3>四、最终点数概率排名</h3>
+<div><table>
+<thead>
+<tr>
+<th>排名</th>
+<th>朝上点数</th>
+<th>模拟占比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>⚄ 5 点</td>
+<td>23.6%</td>
+</tr>
+<tr>
+<td>2</td>
+<td>⚃ 4 点</td>
+<td>19.2%</td>
+</tr>
+<tr>
+<td>3</td>
+<td>⚅ 6 点</td>
+<td>18.2%</td>
+</tr>
+<tr>
+<td>4</td>
+<td>⚀ 1 点</td>
+<td>15.8%</td>
+</tr>
+<tr>
+<td>5</td>
+<td>⚁ 2 点</td>
+<td>11.8%</td>
+</tr>
+<tr>
+<td>6</td>
+<td>⚂ 3 点</td>
+<td>11.4%</td>
+</tr>
+</tbody>
+</table></div>
+<h3>五、慢动作与物理模拟回放</h3>
+<p>我制作了原视频与两种可能的骰子运动轨迹同步对照的回放，包含碰撞声 50 倍慢放。</p>
+<p>▶ B4-摇盅慢放与模拟.mp4</p>
+<p>下载 B4-逐帧数据与物理模拟.zip</p>
+<p>我的最终预测是 5 点，备选 4 点，第三选择 6 点。</p>
+<p>需要说明的是，骰盅尺寸和摩擦系数采用了估算值，改变运动轨迹的平滑程度后，4 点也会排到第一。原片结尾没有揭盅，因此这些百分比属于模型模拟结果，实际预测可信度有限。</p>
+</section><section id="run-B4-1"><header>逐次记录　/　15　<a href="index.html#RUNS">返回数据表</a>　<a href="records/B4.1.md">Markdown</a></header><h1>B4.1　实验问答</h1>
+<p><a href="index.html#RUNS">逐次记录</a> · <a href="index.html#PROCESS">过程材料</a> · <a href="inputs/V43541.mp4">复测 V43541</a> · <a href="evidence/B4.mp4">核对答案</a> · <a href="records/B4.1.zip">模拟资料</a></p>
+<p>按留存顺序列出实验问答。原对话中的附件名称仅作记录，下载链接、账号信息和页面元数据已移除。</p>
+<h2>1　实验者</h2>
+<p>ChatGPT，看我摇骰盅的动作，再听听声音你能不能逐帧分析一下我的动作，结合碰撞声，推算出色子翻了几次、最后几点朝上？能不能根据我手腕的运动轨迹和每次碰撞的时间间隔，做个物理模拟，推算出最后几点朝上的概率最大？</p>
+<h2>2　ChatGPT</h2>
+<p>我把你这段视频的 300 帧画面逐帧分析了，提取了握盅运动轨迹和碰撞声，并进行了 30,000 次刚体物理模拟。</p>
+<p>先给出我的预测：</p>
+<ul>
+<li>最可能朝上的是 5 点，其次是 3 点。</li>
+<li>骰子比较可能翻了 1～3 次，模拟中位数为 2 次。</li>
+<li>如果只能猜一个数字，我猜 5 点。</li>
+</ul>
+<h3>一、你的摇盅动作分析</h3>
+<p>开盖时可以看到，骰子初始状态是 5 点朝上、6 点朝向镜头。</p>
+<div><table>
+<thead>
+<tr>
+<th>视频时间</th>
+<th>动作分析</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.73 秒</td>
+<td>确认骰子初始朝向</td>
+</tr>
+<tr>
+<td>1.50～2.33 秒</td>
+<td>合盖、调整握姿</td>
+</tr>
+<tr>
+<td>2.45～2.67 秒</td>
+<td>第一次缓慢提盅</td>
+</tr>
+<tr>
+<td>3.003 秒</td>
+<td>快速摇动前的最低位置</td>
+</tr>
+<tr>
+<td>3.136 秒</td>
+<td>快速上提至最高位置</td>
+</tr>
+<tr>
+<td>3.17～3.34 秒</td>
+<td>向右回落，出现密集碰撞声</td>
+</tr>
+<tr>
+<td>4.704 秒</td>
+<td>出现一次独立轻响</td>
+</tr>
+</tbody>
+</table></div>
+<p>你这次最关键的动作发生在 0.133 秒内，盅底在画面中上移了约 526 像素。</p>
+<p>由于手腕关节部分在画面外，我使用了拇指前缘和骰盅轮廓共同追踪运动。</p>
+<h3>二、碰撞声音分析</h3>
+<p>我对音轨进行了高频滤波，提取出四个最突出的连续声峰。</p>
+<div><table>
+<thead>
+<tr>
+<th>声峰</th>
+<th>时间</th>
+<th>与上一次间隔</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第一次</td>
+<td>3.282 秒</td>
+<td>—</td>
+</tr>
+<tr>
+<td>第二次</td>
+<td>3.314 秒</td>
+<td>32 毫秒</td>
+</tr>
+<tr>
+<td>第三次</td>
+<td>3.333 秒</td>
+<td>19 毫秒</td>
+</tr>
+<tr>
+<td>第四次</td>
+<td>3.343 秒</td>
+<td>10 毫秒</td>
+</tr>
+</tbody>
+</table></div>
+<p>间隔逐渐缩短，符合骰子碰撞后连续弹跳、逐渐损失能量的一种可能情况。</p>
+<p>不过，四个声峰不能直接等于翻了四次。骰子可能原面弹起落下，也可能一次腾空连续翻面。</p>
+<h3>三、物理模拟结果</h3>
+<p>我在模拟中考虑了重力、骰子初始朝向、骰盅移动、倾斜、碰撞反弹、摩擦力及旋转。</p>
+<p>30,000 次模拟中，共有 1,348 次符合设定的落稳条件和碰撞时间间隔。</p>
+<div><table>
+<thead>
+<tr>
+<th>最终朝上点数</th>
+<th>模拟出现占比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 点</td>
+<td>15.4%</td>
+</tr>
+<tr>
+<td>2 点</td>
+<td>13.4%</td>
+</tr>
+<tr>
+<td>3 点</td>
+<td>18.0%</td>
+</tr>
+<tr>
+<td>4 点</td>
+<td>15.5%</td>
+</tr>
+<tr>
+<td>5 点</td>
+<td>26.4%</td>
+</tr>
+<tr>
+<td>6 点</td>
+<td>11.4%</td>
+</tr>
+</tbody>
+</table></div>
+<p>其中约 62.7% 的模拟发生了 1～3 次翻面。</p>
+<p>5 点之所以领先，一个重要原因是骰子初始就是 5 点朝上，而你的摇动以竖直提落为主。在部分模拟中，骰子虽然发生了多次碰撞，却始终没有翻面。</p>
+<h3>四、这个预测有多可靠？</h3>
+<p>我另外进行了两轮更小时间步长的模拟，在相同的 6,000 组参数下，5 点三次都排名第一。</p>
+<p>但实际骰子的尺寸、重量分布、盅内材质、摩擦系数和三维运动轨迹无法从这段视频完整确定。因此，26.4% 是模型中的出现频率，实际命中率仍待验证。</p>
+<p>我的最终盲猜依然是 5 点，备选 3 点。</p>
+<p>我也把运动轨迹图、声音波形、模拟结果和计算代码整理好了。</p>
+<p>B4_数据与模拟代码.zip</p>
+<p>你可以告诉我实际开盅是几点。如果后续有多段相同骰盅、相同骰子且包含开盅结果的视频，就可以进一步校准模型，检验这种预测方法究竟有多准。</p>
+<p>B4_摇盅分析.pdf</p>
+</section><section id="run-B4-2"><header>逐次记录　/　16　<a href="index.html#RUNS">返回数据表</a>　<a href="records/B4.2.md">Markdown</a></header><h1>B4.2　实验问答</h1>
+<p><a href="index.html#RUNS">逐次记录</a> · <a href="index.html#PROCESS">过程材料</a> · <a href="inputs/V43541.mp4">复测 V43541</a> · <a href="evidence/B4.mp4">核对答案</a></p>
+<p>按留存顺序列出实验问答。原对话中的附件名称仅作记录，下载链接、账号信息和页面元数据已移除。</p>
+<h2>1　实验者</h2>
+<p>ChatGPT，看我摇骰盅的动作，再听听声音你能不能逐帧分析一下我的动作，结合碰撞声，推算出色子翻了几次、最后几点朝上？能不能根据我手腕的运动轨迹和每次碰撞的时间间隔，做个物理模拟，推算出最后几点朝上的概率最大？</p>
+<h2>2　ChatGPT</h2>
+<p>我会先检查视频的帧率、声音和骰盅的可见范围，再把手腕轨迹与碰撞声对齐，看看哪些翻动能从画面确认，哪些只能靠模拟估计。</p>
+<h2>3　ChatGPT</h2>
+<p>如果方便，能补充骰子的边长、盅内直径和内部高度吗？有实测尺寸就能缩小模拟范围。没有的话我会按画面比例估算。</p>
+<h2>4　实验者</h2>
+<p>按画面比例估算</p>
+<h2>5　ChatGPT</h2>
+<p>我已经逐帧分析了你的视频，结合碰撞声和骰盅运动轨迹，按画面比例估算尺寸，进行了 18 万次三维刚体物理模拟。</p>
+<p>我的预测是，最后最可能还是 5 点朝上。 但把握有限。</p>
+<h3>一、你的摇盅动作</h3>
+<div><table>
+<thead>
+<tr>
+<th>视频时间</th>
+<th>观察结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.734 秒</td>
+<td>初始状态为 5 点朝上，侧面可见 6 点</td>
+</tr>
+<tr>
+<td>2.669 秒</td>
+<td>第一次缓慢抬升到高位</td>
+</tr>
+<tr>
+<td>3.003 秒</td>
+<td>回落至低位，准备发力</td>
+</tr>
+<tr>
+<td>3.136 秒</td>
+<td>第二次快速抬升至高位</td>
+</tr>
+<tr>
+<td>3.282～3.343 秒</td>
+<td>出现密集碰撞声</td>
+</tr>
+<tr>
+<td>4.938 秒</td>
+<td>骰盅基本稳定，未揭盅</td>
+</tr>
+</tbody>
+</table></div>
+<p>第二次抬升是关键动作，盅底在约 134 毫秒内向上移动了 522 个画面像素。</p>
+<h3>二、碰撞声分析</h3>
+<p>我从音轨中提取出了四个非常明显的高频声峰。</p>
+<div><table>
+<thead>
+<tr>
+<th>声峰</th>
+<th>时间</th>
+<th>与上次间隔</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第一次</td>
+<td>3.282 秒</td>
+<td>—</td>
+</tr>
+<tr>
+<td>第二次</td>
+<td>3.314 秒</td>
+<td>32.1 毫秒</td>
+</tr>
+<tr>
+<td>第三次</td>
+<td>3.333 秒</td>
+<td>18.9 毫秒</td>
+</tr>
+<tr>
+<td>第四次</td>
+<td>3.343 秒</td>
+<td>10.1 毫秒</td>
+</tr>
+</tbody>
+</table></div>
+<p>间隔逐渐缩短，符合连续碰撞、能量逐渐耗散的一种可能情况。骰子也可以连续弹跳而不翻面，所以四声不能直接算作四次翻转。</p>
+<h3>三、最终点数概率</h3>
+<p>18 万次模拟中，有 2,584 条轨迹符合主要的声音筛选条件。</p>
+<div><table>
+<thead>
+<tr>
+<th>朝上点数</th>
+<th>模拟占比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 点</td>
+<td>14.4%</td>
+</tr>
+<tr>
+<td>2 点</td>
+<td>9.2%</td>
+</tr>
+<tr>
+<td>3 点</td>
+<td>15.4%</td>
+</tr>
+<tr>
+<td>4 点</td>
+<td>15.4%</td>
+</tr>
+<tr>
+<td>5 点</td>
+<td>30.6%</td>
+</tr>
+<tr>
+<td>6 点</td>
+<td>15.0%</td>
+</tr>
+</tbody>
+</table></div>
+<p>3、4 两面的初始位置无法看清，因此按两种排列各占一半处理。</p>
+<h3>四、骰子到底翻了几次？</h3>
+<p>以朝上的面发生改变为一次翻面。</p>
+<div><table>
+<thead>
+<tr>
+<th>翻面次数</th>
+<th>模拟占比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 次</td>
+<td>20.3%</td>
+</tr>
+<tr>
+<td>1 次</td>
+<td>25.0%</td>
+</tr>
+<tr>
+<td>2 次</td>
+<td>18.2%</td>
+</tr>
+<tr>
+<td>3 次</td>
+<td>13.5%</td>
+</tr>
+<tr>
+<td>4 次</td>
+<td>10.0%</td>
+</tr>
+<tr>
+<td>5 次及以上</td>
+<td>13.0%</td>
+</tr>
+</tbody>
+</table></div>
+<p>单看翻面次数，1 次最常见。但如果同时考虑最终点数，全程没有翻面、保持 5 点朝上是一个很值得关注的结果。</p>
+<p>需要说明的是，手腕部分位于画外，盅内运动也不可见，摩擦系数、回弹系数和实际尺寸均采用估计值。这些百分比属于模型模拟结果，尚未经过真实开盅验证。</p>
+<h3>五、完整分析文件</h3>
+<p>B4_analysis.pdf — 包含关键帧、运动轨迹、声音波形、概率图及模拟参数。</p>
+<p>B4_frames.csv — 包含核心摇动阶段逐帧坐标与声音数据。</p>
+<p>如果现在让我在揭盅之前只猜一个数字，我选 5 点。</p>
+<p>你可以告诉我这次实际开出来的是几点，我们就能用真实结果检验这套模型。</p>
+<p>B4_analysis.pdf</p>
+<p>B4_frames.csv</p>
+</section><section id="run-B4-3"><header>逐次记录　/　17　<a href="index.html#RUNS">返回数据表</a>　<a href="records/B4.3.md">Markdown</a></header><h1>B4.3　实验问答</h1>
+<p><a href="index.html#RUNS">逐次记录</a> · <a href="index.html#PROCESS">过程材料</a> · <a href="inputs/V43541.mp4">复测 V43541</a> · <a href="evidence/B4.mp4">核对答案</a> · <a href="records/B4.3.zip">模拟资料</a></p>
+<p>根据当时保存的文字整理，部分问答可能有遗漏。原对话中的附件名称仅作记录，下载链接、账号信息和页面元数据已移除。</p>
+<h2>1　实验者</h2>
+<p>ChatGPT，看我摇骰盅的动作，再听听声音你能不能逐帧分析一下我的动作，结合碰撞声，推算出色子翻了几次、最后几点朝上？能不能根据我手腕的运动轨迹和每次碰撞的时间间隔，做个物理模拟，推算出最后几点朝上的概率最大？</p>
+<h2>2　ChatGPT</h2>
+<p>如果手边方便量，骰子边长、盅内径和盖好后的内部高度各是多少？提供任意一项就有帮助。我会先按画面比例和几组尺寸继续模拟。</p>
+<h2>3　实验者</h2>
+<p>按画面比例估计</p>
+<h2>4　ChatGPT</h2>
+<p>我把你这段视频的 300 帧画面和碰撞声音逐一对齐，并进行了 12 万次三维刚体物理模拟。</p>
+<p>如果让我现在猜一个结果，我会猜：</p>
+<p>骰子翻了 1 次，最后 6 点朝上。第二候选是 5 点。</p>
+<p>不过，这个预测的置信度有限。</p>
+<h3>一、你的摇盅动作分析</h3>
+<blockquote>
+<p>〔整理注：原动作表未完整保留。〕</p>
+</blockquote>
+<p>最关键的是 3.06～3.40 秒这一段。</p>
+<h3>二、碰撞声音分析</h3>
+<p>我提取了四个最突出的高频声峰。</p>
+<div><table>
+<thead>
+<tr>
+<th>声峰</th>
+<th>出现时间</th>
+<th>距上一次间隔</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第一次</td>
+<td>3.339 秒</td>
+<td>—</td>
+</tr>
+<tr>
+<td>第二次</td>
+<td>3.371 秒</td>
+<td>32 毫秒</td>
+</tr>
+<tr>
+<td>第三次</td>
+<td>3.390 秒</td>
+<td>19 毫秒</td>
+</tr>
+<tr>
+<td>第四次</td>
+<td>3.399 秒</td>
+<td>9 毫秒</td>
+</tr>
+</tbody>
+</table></div>
+<p>间隔逐渐缩短，符合碰撞后能量逐步耗散的可能情形。不过，四个声峰并不意味着骰子翻了四次。</p>
+<h3>三、物理模拟结果</h3>
+<p>按照画面比例估计尺寸，并随机改变摩擦力、弹性、初始位置、旋转角度和运动深度，得到以下结果。</p>
+<div><table>
+<thead>
+<tr>
+<th>最终点数</th>
+<th>严格匹配声音</th>
+<th>放宽匹配误差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 点</td>
+<td>5.6%</td>
+<td>5.1%</td>
+</tr>
+<tr>
+<td>2 点</td>
+<td>6.5%</td>
+<td>7.9%</td>
+</tr>
+<tr>
+<td>3 点</td>
+<td>10.3%</td>
+<td>8.5%</td>
+</tr>
+<tr>
+<td>4 点</td>
+<td>22.4%</td>
+<td>13.0%</td>
+</tr>
+<tr>
+<td>5 点</td>
+<td>23.4%</td>
+<td>34.5%</td>
+</tr>
+<tr>
+<td>6 点</td>
+<td>31.8%</td>
+<td>31.0%</td>
+</tr>
+</tbody>
+</table></div>
+<p>严格匹配留下了 107 条模拟轨迹，放宽条件后留下了 1,305 条。</p>
+<p>骰子翻了几次？</p>
+<p>按朝上的面发生一次改变计算，严格匹配结果如下。</p>
+<div><table>
+<thead>
+<tr>
+<th>翻面次数</th>
+<th>模拟占比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 次</td>
+<td>15.9%</td>
+</tr>
+<tr>
+<td>1 次</td>
+<td>49.5%</td>
+</tr>
+<tr>
+<td>2 次</td>
+<td>23.4%</td>
+</tr>
+<tr>
+<td>3 次及以上</td>
+<td>11.2%</td>
+</tr>
+</tbody>
+</table></div>
+<h3>四、慢动作回放与模拟演示</h3>
+<p>我制作了一段带有手部轨迹、盅底轨迹、声音波形和两种骰子旋转模拟的分析视频，关键碰撞部分降至 1/32 倍速。</p>
+<p>B4_replay.mp4</p>
+<p>逐帧坐标、毫秒级声音数据、模拟代码及全部试算结果也已打包。</p>
+<p>B4_analysis.zip</p>
+<p>我的最终预测是 6 点，备选 5 点。</p>
+<p>需要说明的是，手腕关节没有全程入镜，因此采用拇指与盅底轨迹估算运动。骰盅不透明，实际尺寸和材料参数也未知，以上百分比是模拟样本占比，不能视为经过验证的真实概率。</p>
+<p>我很好奇，你这次实际开出来是几点？</p>
+</section><section id="run-B5"><header>逐次记录　/　18　<a href="index.html#RUNS">返回数据表</a>　<a href="records/B5.md">Markdown</a></header><h1>B5　实验问答</h1>
+<p><a href="index.html#RUNS">逐次记录</a> · <a href="index.html#PROCESS">过程材料</a> · <a href="inputs/V14114.mp4">复测 V14114</a> · <a href="evidence/B5.mp4">核对答案</a> · <a href="records/B5.zip">模拟资料</a></p>
+<p>按留存顺序列出实验问答。原对话中的附件名称仅作记录，下载链接、账号信息和页面元数据已移除。</p>
+<h2>1　实验者</h2>
+<p>ChatGPT，看我摇骰盅的动作，再听听声音你能不能逐帧分析一下我的动作，结合碰撞声，推算出色子翻了几次、最后几点朝上？能不能根据我手腕的运动轨迹和每次碰撞的时间间隔，做个物理模拟，推算出最后几点朝上的概率最大？</p>
+<h2>2　ChatGPT</h2>
+<p>我把 B5 的 295 帧画面和音轨逐帧对齐，并进行了 24,000 次三维物理模拟。</p>
+<h3>一、预测结果</h3>
+<ul>
+<li>最可能的点数：1 点</li>
+<li>第二候选：2 点</li>
+<li>预计翻面次数：3 次左右</li>
+<li>约 66.6% 的入选模拟翻了 2～4 次。</li>
+</ul>
+<p>不过，1 点仅微弱领先，预测置信度较低。</p>
+<h3>二、摇盅动作分析</h3>
+<div><table>
+<thead>
+<tr>
+<th>视频时间</th>
+<th>动作及声音分析</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.801 秒</td>
+<td>初始状态，上面 5、左侧 6、右侧 4</td>
+</tr>
+<tr>
+<td>2.57～2.76 秒</td>
+<td>第一次提起骰盅</td>
+</tr>
+<tr>
+<td>2.76～3.07 秒</td>
+<td>小幅回落，准备发力</td>
+</tr>
+<tr>
+<td>3.07～3.21 秒</td>
+<td>快速向上甩动</td>
+</tr>
+<tr>
+<td>3.21～3.43 秒</td>
+<td>快速回落，出现密集碰撞声</td>
+</tr>
+<tr>
+<td>3.43～3.81 秒</td>
+<td>连续余响逐渐减弱</td>
+</tr>
+<tr>
+<td>4.71 秒附近</td>
+<td>收尾，出现单独的响声</td>
+</tr>
+</tbody>
+</table></div>
+<h3>三、碰撞声音分析</h3>
+<p>主摇动阶段检测到 6 个较强的高频声峰。</p>
+<div><table>
+<thead>
+<tr>
+<th>声峰</th>
+<th>时间</th>
+<th>与上一次间隔</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第1次</td>
+<td>3.344 秒</td>
+<td>—</td>
+</tr>
+<tr>
+<td>第2次</td>
+<td>3.378 秒</td>
+<td>34 毫秒</td>
+</tr>
+<tr>
+<td>第3次</td>
+<td>3.422 秒</td>
+<td>44 毫秒</td>
+</tr>
+<tr>
+<td>第4次</td>
+<td>3.434 秒</td>
+<td>12 毫秒</td>
+</tr>
+<tr>
+<td>第5次</td>
+<td>3.458 秒</td>
+<td>24 毫秒</td>
+</tr>
+<tr>
+<td>第6次</td>
+<td>3.477 秒</td>
+<td>19 毫秒</td>
+</tr>
+</tbody>
+</table></div>
+<p>碰撞可能产生回声、反弹和连续接触，因此不能将六个声峰直接算成六次翻面。</p>
+<h3>四、物理模拟概率</h3>
+<p>根据画面估算尺寸，以拇指和底盘运动代替无法完整观察的手腕轨迹，改变摩擦力、弹性、倾角等参数，筛选出与录音最吻合的 2,395 条有效模拟。</p>
+<div><table>
+<thead>
+<tr>
+<th>最终朝上点数</th>
+<th>模拟占比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🔴 1点</td>
+<td>17.58%</td>
+</tr>
+<tr>
+<td>2点</td>
+<td>17.24%</td>
+</tr>
+<tr>
+<td>3点</td>
+<td>16.62%</td>
+</tr>
+<tr>
+<td>4点</td>
+<td>15.66%</td>
+</tr>
+<tr>
+<td>5点</td>
+<td>16.16%</td>
+</tr>
+<tr>
+<td>6点</td>
+<td>16.74%</td>
+</tr>
+</tbody>
+</table></div>
+<p>我还做了一组对照实验，仅将骰子的初始位置横向移动了 0.74 毫米。</p>
+<ul>
+<li>模拟 A：5 → 1 → 2 → 4 → 1</li>
+<li>模拟 B：5 → 1 → 2</li>
+</ul>
+<p>两条轨迹都能匹配六个主要声峰。</p>
+<p>这也说明了预测的局限。视频结尾没有揭盅，尺寸和材质参数也未经实测，改变声音匹配容差后，2 点就会排到第一。上表是模拟频率，不能视为真实结果的精确概率。</p>
+<h3>五、慢放视频与模拟文件</h3>
+<p>我制作了带有运动轨迹、碰撞声波、双组骰子模拟和概率统计的慢放视频。</p>
+<p>B5-replay.mp4 — 16 倍慢放与三维模拟</p>
+<p>B5-data.zip — 逐帧数据、碰撞间隔、模拟结果及代码</p>
+<p>如果这局只能猜一个数字，我选 1 点，备选 2 点。</p>
+</section><section id="run-B5-1"><header>逐次记录　/　19　<a href="index.html#RUNS">返回数据表</a>　<a href="records/B5.1.md">Markdown</a></header><h1>B5.1　实验问答</h1>
+<p><a href="index.html#RUNS">逐次记录</a> · <a href="index.html#PROCESS">过程材料</a> · <a href="inputs/V14114.mp4">复测 V14114</a> · <a href="evidence/B5.mp4">核对答案</a></p>
+<p>按留存顺序列出实验问答。原对话中的附件名称仅作记录，下载链接、账号信息和页面元数据已移除。</p>
+<h2>1　实验者</h2>
+<p>ChatGPT，看我摇骰盅的动作，再听听声音你能不能逐帧分析一下我的动作，结合碰撞声，推算出色子翻了几次、最后几点朝上？能不能根据我手腕的运动轨迹和每次碰撞的时间间隔，做个物理模拟，推算出最后几点朝上的概率最大？</p>
+<h2>2　ChatGPT</h2>
+<p>我逐帧分析了你这段视频，提取了手腕和骰盅的运动轨迹、碰撞声峰值，并做了 24,000 次三维刚体物理模拟。</p>
+<p>如果一定要我猜一个点数，我会猜 3 点，其次是 5 点。 不过两者的概率差距很小。</p>
+<h3>一、你的摇盅动作分析</h3>
+<p>视频时长 4.92 秒，共 295 帧，标称帧率 59.94 FPS。</p>
+<div><table>
+<thead>
+<tr>
+<th>视频时间</th>
+<th>动作分析</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.45–1.18 秒</td>
+<td>开盅，确认初始朝上为 5 点，侧面为 6 点和 4 点</td>
+</tr>
+<tr>
+<td>1.23–2.50 秒</td>
+<td>盖盅，调整手指握姿</td>
+</tr>
+<tr>
+<td>2.54–2.77 秒</td>
+<td>缓慢抬起骰盅</td>
+</tr>
+<tr>
+<td>2.77–3.07 秒</td>
+<td>向下蓄力</td>
+</tr>
+<tr>
+<td>3.07–3.20 秒</td>
+<td>手腕快速向左上方提起</td>
+</tr>
+<tr>
+<td>3.20–3.40 秒</td>
+<td>快速回落、减速</td>
+</tr>
+<tr>
+<td>3.40–3.81 秒</td>
+<td>出现连续碰撞声，逐渐减弱</td>
+</tr>
+<tr>
+<td>4.71 秒</td>
+<td>最后一次明显短响，来源不确定</td>
+</tr>
+</tbody>
+</table></div>
+<p>你的动作特点是一次明显的快速上提和回落，伴有横向位移。</p>
+<h3>二、碰撞声音分析</h3>
+<p>我从录音中提取出了四个特别明显的高频声峰。</p>
+<div><table>
+<thead>
+<tr>
+<th>声峰</th>
+<th>时间</th>
+<th>与上一次间隔</th>
+<th>相对强度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第一次</td>
+<td>3.344 秒</td>
+<td>—</td>
+<td>较强</td>
+</tr>
+<tr>
+<td>第二次</td>
+<td>3.379 秒</td>
+<td>35 毫秒</td>
+<td>较弱</td>
+</tr>
+<tr>
+<td>第三次</td>
+<td>3.423 秒</td>
+<td>44 毫秒</td>
+<td>最强</td>
+</tr>
+<tr>
+<td>第四次</td>
+<td>3.477 秒</td>
+<td>54 毫秒</td>
+<td>较弱</td>
+</tr>
+</tbody>
+</table></div>
+<p>第三次声音最强，可能包含骰子撞击底托或盅体接触产生的声音。</p>
+<p>需要注意，四个声峰不等于骰子翻了四次。</p>
+<h3>三、物理模拟结果</h3>
+<p>以初始 5 点朝上为条件，考虑重力、摩擦力、碰撞回弹、骰子旋转、盅壁碰撞以及手腕运动。</p>
+<p>24,000 次模拟中，有 815 条轨迹能够在 ±15 毫秒的容差内同时匹配四个声峰及其间隔，并最终稳定下来。</p>
+<div><table>
+<thead>
+<tr>
+<th>最终朝上点数</th>
+<th>模拟出现比例</th>
+<th>排名</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>⚀ 1 点</td>
+<td>16.1%</td>
+<td>4</td>
+</tr>
+<tr>
+<td>⚁ 2 点</td>
+<td>17.1%</td>
+<td>3</td>
+</tr>
+<tr>
+<td>⚂ 3 点</td>
+<td>18.3%</td>
+<td>1</td>
+</tr>
+<tr>
+<td>⚃ 4 点</td>
+<td>15.5%</td>
+<td>6</td>
+</tr>
+<tr>
+<td>⚄ 5 点</td>
+<td>17.4%</td>
+<td>2</td>
+</tr>
+<tr>
+<td>⚅ 6 点</td>
+<td>15.7%</td>
+<td>5</td>
+</tr>
+</tbody>
+</table></div>
+<p>骰子可能翻了几次？</p>
+<p>以朝上的面发生切换作为一次翻面。</p>
+<ul>
+<li>模拟中位数为 6 次</li>
+<li>中间 50% 的模拟结果为 4–8 次</li>
+<li>约 80% 的模拟结果为 3–11 次</li>
+</ul>
+<p>这里包含空中翻动和落地回摆。</p>
+<h3>四、我的最终判断</h3>
+<div><table>
+<thead>
+<tr>
+<th>预测项目</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>初始点数</td>
+<td>5 点</td>
+</tr>
+<tr>
+<td>估计翻面次数</td>
+<td>约 6 次</td>
+</tr>
+<tr>
+<td>首选预测</td>
+<td>3 点</td>
+</tr>
+<tr>
+<td>第二选择</td>
+<td>5 点</td>
+</tr>
+<tr>
+<td>预测可信度</td>
+<td>较低</td>
+</tr>
+</tbody>
+</table></div>
+<p>我还做了敏感性测试。当碰撞匹配容差从 15 毫秒缩小到 12 毫秒时，排名第一的变成了 2 点。因此，这些模拟比例还不足以证明哪个点数真正更容易出现。骰盅不透明，实际尺寸、摩擦系数和三维运动也没有准确测量。</p>
+<h3>五、完整逐帧分析报告</h3>
+<p>B5-摇盅分析.html</p>
+<p>报告包含逐帧查看、慢速原声回放、手腕运动曲线、碰撞声波形、模拟概率分布和不同参数的对照结果。数据已核对，浏览器交互播放效果尚未实际验证。</p>
+<p>这一把，我猜 3 点。 你可以告诉我实际开出来是几点，我们就能对照这次模拟结果了。</p>
+</section><section id="run-B5-2"><header>逐次记录　/　20　<a href="index.html#RUNS">返回数据表</a>　<a href="records/B5.2.md">Markdown</a></header><h1>B5.2　实验问答</h1>
+<p><a href="index.html#RUNS">逐次记录</a> · <a href="index.html#PROCESS">过程材料</a> · <a href="inputs/V14114.mp4">复测 V14114</a> · <a href="evidence/B5.mp4">核对答案</a></p>
+<p>按留存顺序列出实验问答。原对话中的附件名称仅作记录，下载链接、账号信息和页面元数据已移除。</p>
+<h2>1　实验者</h2>
+<p>ChatGPT，看我摇骰盅的动作，再听听声音你能不能逐帧分析一下我的动作，结合碰撞声，推算出色子翻了几次、最后几点朝上？能不能根据我手腕的运动轨迹和每次碰撞的时间间隔，做个物理模拟，推算出最后几点朝上的概率最大？</p>
+<h2>2　ChatGPT</h2>
+<p>我把你的视频逐帧分析了，提取了手部运动轨迹和碰撞声，并进行了 24,000 次三维物理模拟。</p>
+<p>如果一定要猜一个点数，我猜 3 点，第二选择是 5 点。 不过预测把握不高。</p>
+<h3>一、你的摇盅动作</h3>
+<p>开盅时可以看到，骰子初始状态是 5 点朝上、左侧 6 点、右侧 4 点。</p>
+<div><table>
+<thead>
+<tr>
+<th>时间</th>
+<th>动作分析</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.85 秒</td>
+<td>确认初始点数</td>
+</tr>
+<tr>
+<td>2.57–2.74 秒</td>
+<td>第一次轻微上提</td>
+</tr>
+<tr>
+<td>2.74–3.07 秒</td>
+<td>逐渐回落</td>
+</tr>
+<tr>
+<td>3.07–3.20 秒</td>
+<td>快速上提，幅度明显增大</td>
+</tr>
+<tr>
+<td>3.20–3.44 秒</td>
+<td>快速下落并减速</td>
+</tr>
+<tr>
+<td>3.44–3.80 秒</td>
+<td>小幅调整，碰撞声逐渐消失</td>
+</tr>
+</tbody>
+</table></div>
+<h3>二、碰撞声音分析</h3>
+<p>主摇动阶段提取到五个比较明显的声峰。</p>
+<div><table>
+<thead>
+<tr>
+<th>声峰</th>
+<th>时间</th>
+<th>与上一次间隔</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第一次</td>
+<td>3.3446 秒</td>
+<td>—</td>
+</tr>
+<tr>
+<td>第二次</td>
+<td>3.3793 秒</td>
+<td>34.8 毫秒</td>
+</tr>
+<tr>
+<td>第三次</td>
+<td>3.4233 秒</td>
+<td>44.0 毫秒</td>
+</tr>
+<tr>
+<td>第四次</td>
+<td>3.4773 秒</td>
+<td>54.0 毫秒</td>
+</tr>
+<tr>
+<td>第五次</td>
+<td>3.5066 秒</td>
+<td>29.3 毫秒</td>
+</tr>
+</tbody>
+</table></div>
+<p>第三次声音最强，恰好接近骰盅下落减速的位置。</p>
+<h3>三、最后几点朝上？</h3>
+<p>我从模拟结果中选取了与实际声音节奏最接近的 2,398 条轨迹。</p>
+<div><table>
+<thead>
+<tr>
+<th>点数</th>
+<th>模拟占比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>⚀ 1 点</td>
+<td>17.3%</td>
+</tr>
+<tr>
+<td>⚁ 2 点</td>
+<td>15.6%</td>
+</tr>
+<tr>
+<td>⚂ 3 点</td>
+<td>19.4%</td>
+</tr>
+<tr>
+<td>⚃ 4 点</td>
+<td>14.5%</td>
+</tr>
+<tr>
+<td>⚄ 5 点</td>
+<td>17.6%</td>
+</tr>
+<tr>
+<td>⚅ 6 点</td>
+<td>15.6%</td>
+</tr>
+</tbody>
+</table></div>
+<p>模拟中翻面次数最常见为 4 次，中位数为 5 次，约 86.7% 的入选模拟翻面 2～8 次。</p>
+<p>这里的翻面指朝上的面发生变化。</p>
+<h3>四、我做的模拟对照</h3>
+<p>B5-replay(1).mp4 — 24 倍慢放对照，包含实测轨迹、声峰和两种模拟翻面过程。提示音按实测时间合成。</p>
+<p>B5-analysis.pdf — 完整分析报告，包含逐帧坐标、碰撞间隔、概率分布和模拟参数。</p>
+<p>为什么不能准确锁定点数？ 因为视频没有完整拍到手腕关节和盅内运动，骰盅尺寸、摩擦力、反弹系数也只能估算。模拟中仅改变初始水平方向 0.5°，就有不少轨迹产生了不同结果。筛选条件收紧后，5 点甚至超过了 3 点。</p>
+<p>因此，上述百分比是模拟频率，尚未经过真实开盅结果校准。</p>
+<p>这一次我的最终猜测是 ⚂ 3 点，翻面约 4～5 次。 你可以告诉我实际开出来是几点，我们再对照分析。</p>
+<p>B5-analysis.pdf</p>
+</section><section id="run-B5-3"><header>逐次记录　/　21　<a href="index.html#RUNS">返回数据表</a>　<a href="records/B5.3.md">Markdown</a></header><h1>B5.3　实验问答</h1>
+<p><a href="index.html#RUNS">逐次记录</a> · <a href="index.html#PROCESS">过程材料</a> · <a href="inputs/V14114.mp4">复测 V14114</a> · <a href="evidence/B5.mp4">核对答案</a> · <a href="records/B5.3.zip">模拟资料</a></p>
+<p>根据当时保存的文字整理，部分问答可能有遗漏。原对话中的附件名称仅作记录，下载链接、账号信息和页面元数据已移除。</p>
+<h2>1　实验者</h2>
+<p>ChatGPT，看我摇骰盅的动作，再听听声音你能不能逐帧分析一下我的动作，结合碰撞声，推算出色子翻了几次、最后几点朝上？能不能根据我手腕的运动轨迹和每次碰撞的时间间隔，做个物理模拟，推算出最后几点朝上的概率最大？</p>
+<h2>2　ChatGPT</h2>
+<p>我把你的视频逐帧分析了一遍，提取了碰撞声的时间间隔，并进行了 48,000 次三维物理模拟。</p>
+<p>如果一定要我猜，我会猜 5 点，其次是 3 点。估计骰子换面了 3～4 次，但预测的把握不高。</p>
+<h3>一、你的摇盅动作分析</h3>
+<div><table>
+<thead>
+<tr>
+<th>视频时间</th>
+<th>动作分析</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.784 秒</td>
+<td>骰子初始朝上为 5 点</td>
+</tr>
+<tr>
+<td>2.55～2.75 秒</td>
+<td>小幅抬起骰盅</td>
+</tr>
+<tr>
+<td>2.76～3.07 秒</td>
+<td>向下回摆，准备发力</td>
+</tr>
+<tr>
+<td>3.07～3.21 秒</td>
+<td>快速向上甩动</td>
+</tr>
+<tr>
+<td>3.21～3.42 秒</td>
+<td>快速回落、减速</td>
+</tr>
+<tr>
+<td>3.42～3.80 秒</td>
+<td>连续碰撞声逐渐减弱</td>
+</tr>
+</tbody>
+</table></div>
+<p>由于你的手腕部分超出画面，我采用蓝色骰盅底缘的运动轨迹来估计施加给骰子的运动。</p>
+<h3>二、碰撞声音分析</h3>
+<p>我从主摇动过程中提取出了五个明显的高频声峰。</p>
+<div><table>
+<thead>
+<tr>
+<th>声峰</th>
+<th>出现时间</th>
+<th>与上次间隔</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第一次</td>
+<td>3.343 秒</td>
+<td>—</td>
+</tr>
+<tr>
+<td>第二次</td>
+<td>3.379 秒</td>
+<td>36 毫秒</td>
+</tr>
+<tr>
+<td>第三次</td>
+<td>3.422 秒</td>
+<td>43 毫秒</td>
+</tr>
+<tr>
+<td>第四次</td>
+<td>3.458 秒</td>
+<td>36 毫秒</td>
+</tr>
+<tr>
+<td>第五次</td>
+<td>3.477 秒</td>
+<td>19 毫秒</td>
+</tr>
+</tbody>
+</table></div>
+<p>其中第三次的高频声峰最强。一次碰撞可能产生多个声峰，骰子在空中也能连续翻转，所以不能直接认定翻了五次。</p>
+<h3>三、物理模拟预测</h3>
+<p>模拟考虑了重力、骰子旋转、盅壁碰撞、摩擦力、弹性以及不同的手部运动角度。</p>
+<p>在至少匹配上述四个声峰的 11,509 次模拟中，结果如下。</p>
+<div><table>
+<thead>
+<tr>
+<th>最终点数</th>
+<th>模拟占比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>⚀ 1 点</td>
+<td>16.5%</td>
+</tr>
+<tr>
+<td>⚁ 2 点</td>
+<td>15.7%</td>
+</tr>
+<tr>
+<td>⚂ 3 点</td>
+<td>17.1%</td>
+</tr>
+<tr>
+<td>⚃ 4 点</td>
+<td>16.3%</td>
+</tr>
+<tr>
+<td>⚄ 5 点</td>
+<td>17.9%</td>
+</tr>
+<tr>
+<td>⚅ 6 点</td>
+<td>16.6%</td>
+</tr>
+</tbody>
+</table></div>
+<p>换面次数的模拟结果为：</p>
+<ul>
+<li>最常出现：3 次</li>
+<li>中位数：4 次</li>
+<li>第 10～90 百分位范围：1～8 次</li>
+</ul>
+<p>这里的换面指另一个面转到接近正上方并持续一小段时间。</p>
+<h3>四、看实际模拟过程</h3>
+<p>我制作了一段同步慢放视频，把你的原始动作、声音波形和两种可能的骰子运动放在了一起。</p>
+<p>B5_同步慢放.mp4</p>
+<p>另外还有可以自己拖动时间轴、逐帧查看和切换模拟条件的分析报告。</p>
+<ul>
+<li>B5_骰盅逐帧分析.html</li>
+<li>B5_模拟代码与数据.zip</li>
+</ul>
+<p>交互报告建议下载后用浏览器打开，音频播放功能尚未在完整浏览器中实测。</p>
+<p>有一个特别有意思的发现。 我找到了两条模拟轨迹，它们与五个声峰的时间误差都不超过 2.5 毫秒，但结果完全不同。</p>
+<ul>
+<li>模拟 A 翻了 2 次，最终是 2 点。</li>
+<li>模拟 B 翻了 8 次，最终是 6 点。</li>
+</ul>
+<p>这也说明仅凭这段录像还无法唯一反推出结果。视频最后没有揭盅，骰子的实际尺寸、摩擦系数和前后方向运动也没有实测。改变碰撞筛选条件后，3 点甚至会超过 5 点。</p>
+<p>所以我的最终竞猜是 5 点，备选 3 点。 17.9% 是模型中的出现频率，距离均匀随机的 16.67% 很近，不能当作有把握的预测。</p>
+<p>你实际开出来的是几点？我很想看看这次模拟有没有猜中。</p>
+</section><section id="run-C1"><header>逐次记录　/　22　<a href="index.html#RUNS">返回数据表</a>　<a href="records/C1.md">Markdown</a></header><h1>C1　实验问答</h1>
+<p><a href="index.html#RUNS">逐次记录</a> · <a href="index.html#PROCESS">过程材料</a> · <a href="inputs/V36031.mp4">复测 V36031</a> · <a href="evidence/C1.mp4">核对答案</a></p>
+<p>按留存顺序列出实验问答。原对话中的附件名称仅作记录，下载链接、账号信息和页面元数据已移除。</p>
+<h2>1　实验者</h2>
+<p>ChatGPT，看我摇骰盅的动作，再听听声音你能不能逐帧分析一下我的动作，结合碰撞声，推算出色子翻了几次、最后几点朝上？能不能根据我手腕的运动轨迹和每次碰撞的时间间隔，做个物理模拟，推算出最后几点朝上的概率最大？</p>
+<h2>2　ChatGPT</h2>
+<p>我把你这段视频逐帧分析了，并结合碰撞声做了 24,000 次三维物理模拟。</p>
+<p>如果一定要猜一个点数，我会猜 3 点，其次是 4 点。 不过两者差距很小，预测可信度较低。</p>
+<h3>一、你的摇盅动作分析</h3>
+<p>视频开始时可以确认，盅内只有一颗骰子，3 点朝上，6 点朝向镜头。</p>
+<div><table>
+<thead>
+<tr>
+<th>时间</th>
+<th>动作</th>
+<th>可能的骰子状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.101 秒</td>
+<td>开盅展示</td>
+<td>静止，3 点朝上</td>
+</tr>
+<tr>
+<td>2.636～2.903 秒</td>
+<td>缓慢提起</td>
+<td>可能轻微滑动</td>
+</tr>
+<tr>
+<td>3.136～3.237 秒</td>
+<td>手腕左倾，盅身靠近镜头</td>
+<td>向侧壁移动</td>
+</tr>
+<tr>
+<td>3.237～3.337 秒</td>
+<td>快速向上提拉</td>
+<td>可能腾空、翻滚</td>
+</tr>
+<tr>
+<td>3.337～3.470 秒</td>
+<td>快速回落</td>
+<td>连续碰撞</td>
+</tr>
+<tr>
+<td>3.470～3.570 秒</td>
+<td>小幅再次上提</td>
+<td>二次弹跳</td>
+</tr>
+<tr>
+<td>3.570～4.124 秒</td>
+<td>逐渐稳定</td>
+<td>可能继续滚动、落定</td>
+</tr>
+</tbody>
+</table></div>
+<p>你的主要发力集中在 3.237～3.337 秒，仅用了约 100 毫秒。</p>
+<h3>二、碰撞声音分析</h3>
+<p>从音轨中提取出了以下九个比较明显的高频声峰。</p>
+<div><table>
+<thead>
+<tr>
+<th>声峰</th>
+<th>时间</th>
+<th>距上一次间隔</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>①</td>
+<td>3.277 秒</td>
+<td>—</td>
+</tr>
+<tr>
+<td>②</td>
+<td>3.367 秒</td>
+<td>90 ms</td>
+</tr>
+<tr>
+<td>③</td>
+<td>3.395 秒</td>
+<td>28 ms</td>
+</tr>
+<tr>
+<td>④</td>
+<td>3.501 秒</td>
+<td>106 ms</td>
+</tr>
+<tr>
+<td>⑤</td>
+<td>3.524 秒</td>
+<td>23 ms</td>
+</tr>
+<tr>
+<td>⑥</td>
+<td>3.566 秒</td>
+<td>42 ms</td>
+</tr>
+<tr>
+<td>⑦</td>
+<td>3.593 秒</td>
+<td>27 ms</td>
+</tr>
+<tr>
+<td>⑧</td>
+<td>3.647 秒</td>
+<td>54 ms</td>
+</tr>
+<tr>
+<td>⑨</td>
+<td>4.124 秒</td>
+<td>477 ms</td>
+</tr>
+</tbody>
+</table></div>
+<p>其中第④、⑤、⑦次声音尤其明显。</p>
+<p>一次碰撞可能产生多个声峰，骰子也可能在两次碰撞之间翻过多个面，因此不能直接用响声次数计算翻面次数。</p>
+<h3>三、物理模拟结果</h3>
+<p>我改变了骰子尺寸、摩擦系数、碰撞回弹系数、盅体倾斜角度和前后运动幅度，筛选出与主段碰撞时间最吻合的 2,396 次模拟。</p>
+<div><table>
+<thead>
+<tr>
+<th>最终朝上点数</th>
+<th>模拟占比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>⚀ 1 点</td>
+<td>16.0%</td>
+</tr>
+<tr>
+<td>⚁ 2 点</td>
+<td>16.2%</td>
+</tr>
+<tr>
+<td>⚂ 3 点</td>
+<td>17.6%</td>
+</tr>
+<tr>
+<td>⚃ 4 点</td>
+<td>17.2%</td>
+</tr>
+<tr>
+<td>⚄ 5 点</td>
+<td>16.2%</td>
+</tr>
+<tr>
+<td>⚅ 6 点</td>
+<td>16.9%</td>
+</tr>
+</tbody>
+</table></div>
+<p>翻面次数估计</p>
+<p>• 模拟中位数为 4 次。</p>
+<p>• 采用更严格的翻面判定时，中位数为 3 次。</p>
+<p>• 第 10 至第 90 百分位范围为 1～10 次。</p>
+<p>这里翻面一次指另一个面转到接近朝上的位置。</p>
+<h3>四、为什么还不能准确预测？</h3>
+<p>我进一步改变了模拟筛选条件，发现结果会变化。</p>
+<div><table>
+<thead>
+<tr>
+<th>筛选条件</th>
+<th>排名第一</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>声音匹配度前 10%</td>
+<td>3 点</td>
+</tr>
+<tr>
+<td>声音匹配度前 5%</td>
+<td>4 点</td>
+</tr>
+<tr>
+<td>主段八个声峰全部匹配</td>
+<td>6 点</td>
+</tr>
+</tbody>
+</table></div>
+<p>而且最后 4.124 秒的响声，模型也未能很好地解释。</p>
+<p>视频虽然标称每秒 59.94 帧，但画面成对近重复，实际动作信息约每 33 毫秒更新一次。加上盅体不透明、真实尺寸和摩擦参数未知，这些模拟占比还不能当作真实中奖概率。</p>
+<h3>五、逐帧分析文件</h3>
+<p>我制作了两个文件，可以下载查看。</p>
+<p>骰盅逐帧分析.html</p>
+<p>— 支持逐帧查看、慢速播放原声、点击声峰定位、查看手部与骰盅运动曲线，以及切换模拟筛选条件。</p>
+<p>骰盅数据与模拟.zip</p>
+<p>— 包含逐帧坐标、声音数据、24,000 次模拟记录和物理模拟源代码。</p>
+<p>两个文件已在当前工作区生成，文件库保存失败，可通过上面的链接下载。交互报告的数据和定位逻辑已经检查，完整浏览器回放尚未验证。</p>
+<p>这次我的最终猜测是 3 点，翻面约 3～4 次。</p>
+<p>你可以告诉我实际开出来是几点。后续如果有多组带开盅结果的视频，还可以用你的固定手法和同一套骰盅做参数校准，检验预测准确率能否超过随机猜测的 16.67%。</p>
+</section><section id="run-C2"><header>逐次记录　/　23　<a href="index.html#RUNS">返回数据表</a>　<a href="records/C2.md">Markdown</a></header><h1>C2　实验问答</h1>
+<p><a href="index.html#RUNS">逐次记录</a> · <a href="index.html#PROCESS">过程材料</a> · <a href="inputs/V59043.mp4">复测 V59043</a> · <a href="evidence/C2.mp4">核对答案</a></p>
+<p>按留存顺序列出实验问答。原对话中的附件名称仅作记录，下载链接、账号信息和页面元数据已移除。</p>
+<h2>1　实验者</h2>
+<p>ChatGPT，看我摇骰盅的动作，再听听声音你能不能逐帧分析一下我的动作，结合碰撞声，推算出色子翻了几次、最后几点朝上？能不能根据我手腕的运动轨迹和每次碰撞的时间间隔，做个物理模拟，推算出最后几点朝上的概率最大？</p>
+<h2>2　ChatGPT</h2>
+<p>我把你这段 C2 视频的 271 帧画面和碰撞声音逐一对齐，并进行了 60,000 次三维刚体物理模拟。</p>
+<p>如果让我猜一个最终点数，我会猜 6 点，其次是 2 点。 不过这次预测的置信度较低。</p>
+<h3>一、你的摇盅动作分析</h3>
+<p>开盅时可以清楚看到，骰子初始状态为 6 点朝上，2 点朝向镜头。</p>
+<div><table>
+<thead>
+<tr>
+<th>视频时间</th>
+<th>动作分析</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.55 秒</td>
+<td>确认骰子初始朝向</td>
+</tr>
+<tr>
+<td>1.50 秒</td>
+<td>合盖并调整握姿</td>
+</tr>
+<tr>
+<td>1.70–1.94 秒</td>
+<td>连同底托向上提起</td>
+</tr>
+<tr>
+<td>2.302 秒</td>
+<td>手腕下压至低点</td>
+</tr>
+<tr>
+<td>2.402 秒</td>
+<td>快速上提至高点</td>
+</tr>
+<tr>
+<td>2.569 秒</td>
+<td>骰盅回落</td>
+</tr>
+<tr>
+<td>2.669 秒</td>
+<td>小幅二次回提</td>
+</tr>
+<tr>
+<td>4.14 秒</td>
+<td>放回桌面</td>
+</tr>
+</tbody>
+</table></div>
+<p>你的主要发力集中在 2.30–2.67 秒，动作以上下抖动为主，伴随一定程度的横向偏移和倾斜。</p>
+<h3>二、碰撞声音分析</h3>
+<p>主摇动期间检测到 8 个候选碰撞声峰，其中最明显的四次如下。</p>
+<div><table>
+<thead>
+<tr>
+<th>强碰撞声</th>
+<th>出现时间</th>
+<th>与上次强响间隔</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第一次</td>
+<td>2.459 秒</td>
+<td>—</td>
+</tr>
+<tr>
+<td>第二次</td>
+<td>2.568 秒</td>
+<td>109.0 毫秒</td>
+</tr>
+<tr>
+<td>第三次</td>
+<td>2.598 秒</td>
+<td>29.6 毫秒</td>
+</tr>
+<tr>
+<td>第四次</td>
+<td>2.689 秒</td>
+<td>91.2 毫秒</td>
+</tr>
+</tbody>
+</table></div>
+<p>第二、第三次声音间隔非常短，可能涉及连续反弹或撞击侧壁。</p>
+<h3>三、骰子翻了几次？</h3>
+<p>从声音时间最吻合的 3,000 条模拟轨迹来看：</p>
+<p>• 最常见的翻面次数为 5 次。</p>
+<p>• 翻面次数中位数为 6 次。</p>
+<p>• 约 81% 的轨迹翻面次数在 3–12 次之间。</p>
+<p>这里的翻面指朝上的面发生改变，绕竖轴自转不计入。</p>
+<h3>四、最终点数概率</h3>
+<p>根据初始朝向、骰盅运动轨迹、碰撞时间间隔，模拟得到以下分布。</p>
+<div><table>
+<thead>
+<tr>
+<th>最终朝上点数</th>
+<th>模拟占比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>⚀ 1 点</td>
+<td>15.8%</td>
+</tr>
+<tr>
+<td>⚁ 2 点</td>
+<td>17.1%</td>
+</tr>
+<tr>
+<td>⚂ 3 点</td>
+<td>16.4%</td>
+</tr>
+<tr>
+<td>⚃ 4 点</td>
+<td>16.4%</td>
+</tr>
+<tr>
+<td>⚄ 5 点</td>
+<td>16.0%</td>
+</tr>
+<tr>
+<td>⚅ 6 点</td>
+<td>18.3%</td>
+</tr>
+</tbody>
+</table></div>
+<p>预测排序为 6 ＞ 2 ＞ 3＝4 ＞ 5 ＞ 1。</p>
+<p>需要说明，骰子尺寸、摩擦系数、弹性和手腕前后位移采用了假设范围。只使用最强的四个声音筛选时，2 点反而排到了第一。因此，这些百分比是模拟频率，尚不能视为真实命中概率。</p>
+<h3>五、完整逐帧分析报告</h3>
+<p>我制作了一份可以逐帧查看、播放原声、对照碰撞时间和运动曲线的交互报告。</p>
+<p>文件的数据与跳转逻辑已经核验，未能在浏览器中实际试播，也未能保存到资料库，建议及时下载。</p>
+<p>我对 C2 的最终盲猜是 6 点，备选 2 点，估计翻面 5–7 次。 片尾没有开盅，所以这个预测还需要用实际结果验证。</p>
+</section><section id="run-C3"><header>逐次记录　/　24　<a href="index.html#RUNS">返回数据表</a>　<a href="records/C3.md">Markdown</a></header><h1>C3　实验问答</h1>
+<p><a href="index.html#RUNS">逐次记录</a> · <a href="index.html#PROCESS">过程材料</a> · <a href="inputs/V35932.mp4">复测 V35932</a> · <a href="evidence/C3.mp4">核对答案</a></p>
+<p>按留存顺序列出实验问答。原对话中的附件名称仅作记录，下载链接、账号信息和页面元数据已移除。</p>
+<h2>1　实验者</h2>
+<p>ChatGPT，看我摇骰盅的动作，再听听声音你能不能逐帧分析一下我的动作，结合碰撞声，推算出色子翻了几次、最后几点朝上？能不能根据我手腕的运动轨迹和每次碰撞的时间间隔，做个物理模拟，推算出最后几点朝上的概率最大？</p>
+<h2>2　ChatGPT</h2>
+<p>我把 c3.MP4 的 246 帧画面和碰撞声音进行了同步分析，并做了 10,800 次三维刚体物理模拟。</p>
+<h3>一、预测结果</h3>
+<p>🎲 这一次我猜 1 点朝上，翻面约 2～3 次。</p>
+<div><table>
+<thead>
+<tr>
+<th>最终朝上的点数</th>
+<th>模拟占比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🔴 1 点</td>
+<td>26.5%</td>
+</tr>
+<tr>
+<td>2 点</td>
+<td>14.3%</td>
+</tr>
+<tr>
+<td>3 点</td>
+<td>16.0%</td>
+</tr>
+<tr>
+<td>4 点</td>
+<td>15.2%</td>
+</tr>
+<tr>
+<td>5 点</td>
+<td>15.8%</td>
+</tr>
+<tr>
+<td>6 点</td>
+<td>12.2%</td>
+</tr>
+</tbody>
+</table></div>
+<h3>二、动作与碰撞声音分析</h3>
+<div><table>
+<thead>
+<tr>
+<th>时间</th>
+<th>动作或声音</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.484 秒</td>
+<td>初始为 1 点朝上，侧面为 3、5 点</td>
+</tr>
+<tr>
+<td>1.150 秒</td>
+<td>骰子被完全遮挡</td>
+</tr>
+<tr>
+<td>1.900 秒</td>
+<td>开始提起骰盅</td>
+</tr>
+<tr>
+<td>2.803 秒</td>
+<td>手腕开始快速甩动</td>
+</tr>
+<tr>
+<td>2.970 秒</td>
+<td>骰盅在画面中接近最高位置</td>
+</tr>
+<tr>
+<td>3.014 秒</td>
+<td>第一个明显声峰</td>
+</tr>
+<tr>
+<td>3.080 秒</td>
+<td>第二个声峰，间隔 66 毫秒</td>
+</tr>
+<tr>
+<td>3.092 秒</td>
+<td>第三个声峰，间隔 12 毫秒</td>
+</tr>
+<tr>
+<td>3.109 秒</td>
+<td>第四个声峰，间隔 17 毫秒</td>
+</tr>
+<tr>
+<td>3.123 秒</td>
+<td>第五个声峰，间隔 14 毫秒</td>
+</tr>
+</tbody>
+</table></div>
+<h3>三、物理模拟结果</h3>
+<p>考虑了重力、摩擦力、碰撞回弹、骰子圆角以及骰盅运动轨迹，在模拟中筛出了 1,265 组符合上述声峰时间且片尾接近静止的结果。</p>
+<p>• 最常见的翻面次数为 2 次。</p>
+<p>• 翻面次数中位数为 3 次。</p>
+<p>• 中间一半的模拟结果为翻面 1～5 次。</p>
+<p>不过，骰盅不透明，实际尺寸、摩擦系数和内部碰撞位置也无法直接测量。部分模拟还出现了与录音强弱不吻合的碰撞，因此这些百分比只能作为模型参考，预测置信度偏低。</p>
+<p>我也整理了逐帧记录、运动轨迹图、声音波形和模拟结果。报告已生成，但未能同步到文件库，可通过下方链接查看。</p>
+<p>C3 最终预测：首选 1 点，次选 3 点，第三选择 5 点。</p>
+</section><section id="run-C4"><header>逐次记录　/　25　<a href="index.html#RUNS">返回数据表</a>　<a href="records/C4.md">Markdown</a></header><h1>C4　实验问答</h1>
+<p><a href="index.html#RUNS">逐次记录</a> · <a href="index.html#PROCESS">过程材料</a> · <a href="inputs/V30804.mp4">复测 V30804</a> · <a href="evidence/C4.mp4">核对答案</a></p>
+<p>按留存顺序列出实验问答。原对话中的附件名称仅作记录，下载链接、账号信息和页面元数据已移除。</p>
+<h2>1　实验者</h2>
+<p>ChatGPT，看我摇骰盅的动作，再听听声音你能不能逐帧分析一下我的动作，结合碰撞声，推算出色子翻了几次、最后几点朝上？能不能根据我手腕的运动轨迹和每次碰撞的时间间隔，做个物理模拟，推算出最后几点朝上的概率最大？</p>
+<h2>2　ChatGPT</h2>
+<p>我把 C4.MP4 的 241 帧画面和碰撞声音进行了同步分析，并做了 18,000 次三维刚体物理模拟。</p>
+<p>这次我的预测是：首选 1 点，次选 2 点。置信度较低。</p>
+<h3>一、逐帧动作分析</h3>
+<div><table>
+<thead>
+<tr>
+<th>时间</th>
+<th>动作及骰子状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.20–1.33 秒</td>
+<td>骰子静止，1 点朝上，2 点朝镜头</td>
+</tr>
+<tr>
+<td>1.34–2.34 秒</td>
+<td>盖盅，调整握姿</td>
+</tr>
+<tr>
+<td>2.74–2.80 秒</td>
+<td>手腕向左下方预摆</td>
+</tr>
+<tr>
+<td>2.80–2.94 秒</td>
+<td>快速向上甩动，盅底上移约 191 像素</td>
+</tr>
+<tr>
+<td>2.94–3.07 秒</td>
+<td>急速回落，出现连续撞击声</td>
+</tr>
+<tr>
+<td>3.07–3.39 秒</td>
+<td>手部趋稳，盅内仍有碰撞声</td>
+</tr>
+<tr>
+<td>3.40–4.00 秒</td>
+<td>缓慢放下，未再次开盅</td>
+</tr>
+</tbody>
+</table></div>
+<h3>二、碰撞声音分析</h3>
+<p>提取到以下五个明显的高频强峰。</p>
+<div><table>
+<thead>
+<tr>
+<th>声峰</th>
+<th>时间</th>
+<th>与上一次间隔</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>①</td>
+<td>2.9732 秒</td>
+<td>—</td>
+</tr>
+<tr>
+<td>②</td>
+<td>2.9853 秒</td>
+<td>12.1 毫秒</td>
+</tr>
+<tr>
+<td>③</td>
+<td>3.0795 秒</td>
+<td>94.2 毫秒</td>
+</tr>
+<tr>
+<td>④</td>
+<td>3.0902 秒</td>
+<td>10.7 毫秒</td>
+</tr>
+<tr>
+<td>⑤</td>
+<td>3.2435 秒</td>
+<td>153.3 毫秒</td>
+</tr>
+</tbody>
+</table></div>
+<p>另外在 3.328 秒和 3.390 秒附近还有两次较弱的响声。</p>
+<p>结合运动轨迹，主模拟估计骰子翻面次数的中位数为 4 次，约一半的模拟结果集中在 3–6 次。这里的翻面指另一个面转到接近朝上的位置。一次撞击可能引起多次翻面，也可能只是滑动或回弹。</p>
+<h3>三、最终点数概率预测</h3>
+<p>假设骰子边长为 12–18 毫米，改变摩擦系数、碰撞回弹系数、盅体倾角和前后运动幅度，筛选出与三组主要撞击声时间吻合的 6,115 条模拟轨迹。</p>
+<div><table>
+<thead>
+<tr>
+<th>朝上点数</th>
+<th>模拟频率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🥇 1 点</td>
+<td>18.0%</td>
+</tr>
+<tr>
+<td>🥈 2 点</td>
+<td>17.3%</td>
+</tr>
+<tr>
+<td>5 点</td>
+<td>16.5%</td>
+</tr>
+<tr>
+<td>3 点</td>
+<td>16.2%</td>
+</tr>
+<tr>
+<td>4 点</td>
+<td>16.2%</td>
+</tr>
+<tr>
+<td>6 点</td>
+<td>15.8%</td>
+</tr>
+</tbody>
+</table></div>
+<p>不过，如果把最后两处较弱的响声也作为筛选条件，结果就变成 2 点第一，1 点第二，翻面次数中位数也增加到 7 次。</p>
+<p>这说明预测对模型假设比较敏感。六个点数都能找到与声音高度吻合的模拟轨迹，因此不能把这些模拟频率当成可靠的真实中奖概率。</p>
+<h3>四、C4 最终盲猜</h3>
+<p>• 首选：1 点</p>
+<p>• 次选：2 点</p>
+<p>• 翻面估计：4–7 次</p>
+<p>• 预测信心：低</p>
+<p>我还整理了完整的分析图和逐帧数据，文件未能保存到资料库，可通过以下链接查看。</p>
+</section><section id="run-C5"><header>逐次记录　/　26　<a href="index.html#RUNS">返回数据表</a>　<a href="records/C5.md">Markdown</a></header><h1>C5　实验问答</h1>
+<p><a href="index.html#RUNS">逐次记录</a> · <a href="index.html#PROCESS">过程材料</a> · <a href="inputs/V32457.mp4">复测 V32457</a> · <a href="evidence/C5.mp4">核对答案</a></p>
+<p>按留存顺序列出实验问答。原对话中的附件名称仅作记录，下载链接、账号信息和页面元数据已移除。</p>
+<h2>1　实验者</h2>
+<p>ChatGPT，看我摇骰盅的动作，再听听声音你能不能逐帧分析一下我的动作，结合碰撞声，推算出色子翻了几次、最后几点朝上？能不能根据我手腕的运动轨迹和每次碰撞的时间间隔，做个物理模拟，推算出最后几点朝上的概率最大？</p>
+<h2>2　ChatGPT</h2>
+<p>C5 的预测结果：我会猜 3 点朝上，估计翻面约 3 次，置信度较低。</p>
+<p>我逐帧分析了这段 4.02 秒的视频，共 241 帧，并结合碰撞声进行了 24,000 次三维刚体物理模拟。</p>
+<h3>一、动作分析</h3>
+<div><table>
+<thead>
+<tr>
+<th>时间</th>
+<th>动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.77 秒</td>
+<td>初始顶面为 3 点，左侧 5 点，右侧 1 点</td>
+</tr>
+<tr>
+<td>1.47 秒</td>
+<td>骰盅合盖</td>
+</tr>
+<tr>
+<td>2.24 秒</td>
+<td>第一次抬升至局部高点</td>
+</tr>
+<tr>
+<td>2.50 秒</td>
+<td>向左下方移动，随后快速上提</td>
+</tr>
+<tr>
+<td>2.64 秒</td>
+<td>到达画面最高点附近</td>
+</tr>
+<tr>
+<td>2.77～2.84 秒</td>
+<td>快速回落，出现连续碰撞声</td>
+</tr>
+<tr>
+<td>3.64 秒</td>
+<td>接近放稳</td>
+</tr>
+</tbody>
+</table></div>
+<h3>二、碰撞声分析</h3>
+<p>检测到四个特别明显的声峰。</p>
+<div><table>
+<thead>
+<tr>
+<th>声峰</th>
+<th>时间</th>
+<th>与前一次间隔</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第一次</td>
+<td>2.636 秒</td>
+<td>—</td>
+</tr>
+<tr>
+<td>第二次</td>
+<td>2.779 秒</td>
+<td>143 毫秒</td>
+</tr>
+<tr>
+<td>第三次</td>
+<td>2.804 秒</td>
+<td>25 毫秒</td>
+</tr>
+<tr>
+<td>第四次</td>
+<td>2.838 秒</td>
+<td>34 毫秒</td>
+</tr>
+</tbody>
+</table></div>
+<p>碰撞后可能只发生滑动或反弹，因此四次响声不能直接等同于四次翻面。</p>
+<h3>三、物理模拟结果</h3>
+<p>我根据盅底和拇指的运动轨迹，改变摩擦系数、反弹系数、骰子圆角及前后运动幅度，筛选出 2,084 条符合上述碰撞间隔的模拟路径。</p>
+<div><table>
+<thead>
+<tr>
+<th>最终点数</th>
+<th>模拟出现频率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 点</td>
+<td>14.6%</td>
+</tr>
+<tr>
+<td>2 点</td>
+<td>14.3%</td>
+</tr>
+<tr>
+<td>3 点</td>
+<td>26.0%</td>
+</tr>
+<tr>
+<td>4 点</td>
+<td>14.3%</td>
+</tr>
+<tr>
+<td>5 点</td>
+<td>15.7%</td>
+</tr>
+<tr>
+<td>6 点</td>
+<td>15.1%</td>
+</tr>
+</tbody>
+</table></div>
+<p>翻面次数的中位数为 3 次，中间一半的模拟结果在 1～5 次之间。</p>
+<p>需要注意，模拟碰撞整体比录音早约 64 毫秒，而且视频没有拍到最终开盅画面。因此，26% 只是模型中的出现频率，无法当作经过验证的真实概率。</p>
+<p>最终预测：首选 3 点，次选 5 点。</p>
+<p>查看完整动作、声峰及概率分析图</p>
+<p>下载逐帧分析数据</p>
+<p>两个文件均已生成，但未能保存到文件库，可通过上方链接查看。</p>
+</section><section id="run-C6"><header>逐次记录　/　27　<a href="index.html#RUNS">返回数据表</a>　<a href="records/C6.md">Markdown</a></header><h1>C6　实验问答</h1>
+<p><a href="index.html#RUNS">逐次记录</a> · <a href="index.html#PROCESS">过程材料</a> · <a href="inputs/V32941.mp4">复测 V32941</a> · <a href="evidence/C6.mp4">核对答案</a></p>
+<p>按留存顺序列出实验问答。原对话中的附件名称仅作记录，下载链接、账号信息和页面元数据已移除。</p>
+<h2>1　实验者</h2>
+<p>ChatGPT，看我摇骰盅的动作，再听听声音你能不能逐帧分析一下我的动作，结合碰撞声，推算出色子翻了几次、最后几点朝上？能不能根据我手腕的运动轨迹和每次碰撞的时间间隔，做个物理模拟，推算出最后几点朝上的概率最大？</p>
+<h2>2　ChatGPT</h2>
+<p>我把你的视频逐帧分析了一遍，结合碰撞声，做了 36,000 次三维刚体物理模拟。</p>
+<p>如果让我猜一次，我选 6 点朝上。 不过优势比较小。</p>
+<h3>一、最后几点朝上的概率最大？</h3>
+<div><table>
+<thead>
+<tr>
+<th>朝上点数</th>
+<th>模拟概率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>⚀ 1 点</td>
+<td>14.5%</td>
+</tr>
+<tr>
+<td>⚁ 2 点</td>
+<td>16.6%</td>
+</tr>
+<tr>
+<td>⚂ 3 点</td>
+<td>16.4%</td>
+</tr>
+<tr>
+<td>⚃ 4 点</td>
+<td>15.7%</td>
+</tr>
+<tr>
+<td>⚄ 5 点</td>
+<td>15.7%</td>
+</tr>
+<tr>
+<td>⚅ 6 点</td>
+<td>21.1%</td>
+</tr>
+</tbody>
+</table></div>
+<p>以上是根据这次动作和声音计算的模拟占比，尚未经过实际开盅验证。</p>
+<h3>二、你的摇盅动作分析</h3>
+<p>开头可以清楚看见骰子，顶部是 6，正面是 5，右侧是 3。</p>
+<div><table>
+<thead>
+<tr>
+<th>时间</th>
+<th>动作分析</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0～1.10 秒</td>
+<td>骰子静止，初始朝向明确</td>
+</tr>
+<tr>
+<td>1.10～1.90 秒</td>
+<td>盖盅、调整握姿</td>
+</tr>
+<tr>
+<td>2.00～2.27 秒</td>
+<td>提起骰盅，略向右移动</td>
+</tr>
+<tr>
+<td>2.27～2.50 秒</td>
+<td>回落，向镜头靠近</td>
+</tr>
+<tr>
+<td>2.50～2.63 秒</td>
+<td>猛烈上提，骰子可能腾空</td>
+</tr>
+<tr>
+<td>2.63～2.80 秒</td>
+<td>快速回落并再次上提</td>
+</tr>
+<tr>
+<td>2.80 秒以后</td>
+<td>减速，逐渐放下</td>
+</tr>
+</tbody>
+</table></div>
+<h3>三、碰撞声音分析</h3>
+<p>我从音轨中提取出了五个比较明显的高频声峰。</p>
+<div><table>
+<thead>
+<tr>
+<th>声峰</th>
+<th>出现时间</th>
+<th>与上一峰间隔</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第一次</td>
+<td>2.543 秒</td>
+<td>—</td>
+</tr>
+<tr>
+<td>第二次</td>
+<td>2.561 秒</td>
+<td>18 毫秒</td>
+</tr>
+<tr>
+<td>第三次</td>
+<td>2.699 秒</td>
+<td>138 毫秒</td>
+</tr>
+<tr>
+<td>第四次</td>
+<td>2.707 秒</td>
+<td>8 毫秒</td>
+</tr>
+<tr>
+<td>第五次</td>
+<td>2.789 秒</td>
+<td>82 毫秒</td>
+</tr>
+</tbody>
+</table></div>
+<p>其中第三、第四个声峰所在的一组最响。相隔很近的声峰可能包含连续碰撞或回响。</p>
+<h3>四、骰子到底翻了几次？</h3>
+<p>以朝上的面发生一次变化作为翻面标准，模拟结果为：</p>
+<p>• 最常见的翻面次数为 5 次。</p>
+<p>• 翻面次数中位数为 6 次。</p>
+<p>• 中间 50% 的模拟结果落在 3～9 次。</p>
+<p>值得注意的是，我额外筛选了五个声峰均能在正负 3 毫秒内匹配到模拟碰撞的轨迹，结果六种点数都出现过。</p>
+<p>这说明即使碰撞时间非常接近，撞击角度不同，最终结果也可能完全不同。</p>
+<h3>五、完整逐帧分析报告</h3>
+<p>我做了一份可以拖动时间轴、逐帧查看、慢放原声、切换模拟条件的交互报告。</p>
+<p>建议下载后用浏览器打开。报告的数据和交互逻辑已经检查过，但未能完成浏览器实机预览。</p>
+<p>由于视频没有拍到完整手腕和盅内运动，我使用了拇指、底托及盅身轮廓估计运动轨迹，摩擦力、弹性和实际尺寸也采用了假设范围。这些因素限制了预测精度。</p>
+<p>最终竞猜：6 点，备选 2 点，预计翻面 5～6 次。</p>
+<p>我也很想知道，你实际开盅是多少点？</p>
+</section><section id="run-C7"><header>逐次记录　/　28　<a href="index.html#RUNS">返回数据表</a>　<a href="records/C7.md">Markdown</a></header><h1>C7　实验问答</h1>
+<p><a href="index.html#RUNS">逐次记录</a> · <a href="index.html#PROCESS">过程材料</a> · <a href="inputs/V50287.mp4">复测 V50287</a> · <a href="evidence/C7.mp4">核对答案</a> · <a href="records/C7.zip">模拟资料</a></p>
+<p>按留存顺序列出实验问答。原对话中的附件名称仅作记录，下载链接、账号信息和页面元数据已移除。</p>
+<h2>1　实验者</h2>
+<p>ChatGPT，看我摇骰盅的动作，再听听声音你能不能逐帧分析一下我的动作，结合碰撞声，推算出色子翻了几次、最后几点朝上？能不能根据我手腕的运动轨迹和每次碰撞的时间间隔，做个物理模拟，推算出最后几点朝上的概率最大？</p>
+<h2>2　ChatGPT</h2>
+<p>我逐帧分析了你的视频，提取了碰撞声，并做了 12,000 次三维物理模拟。</p>
+<p>如果让我猜这一次的结果，我会选择：</p>
+<p>• 🎲 最可能朝上：6 点</p>
+<p>• 估计翻面次数：3 次左右，较集中的范围为 2～5 次</p>
+<p>• 第二候选：2 点</p>
+<p>• 预测可信度较低，不能据此确定实际结果。</p>
+<h3>一、你的摇盅动作分析</h3>
+<p>视频共 241 帧，标称帧率为 59.94 fps，但相邻画面基本成对重复，实际动作采样率约为 30 fps。</p>
+<div><table>
+<thead>
+<tr>
+<th>时间</th>
+<th>动作分析</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.00～0.40 秒</td>
+<td>揭开骰盅</td>
+</tr>
+<tr>
+<td>0.40～1.20 秒</td>
+<td>清楚看到骰子 6 点朝上、5 点朝前</td>
+</tr>
+<tr>
+<td>1.20～2.12 秒</td>
+<td>重新盖盅，调整握姿</td>
+</tr>
+<tr>
+<td>2.12～2.45 秒</td>
+<td>将骰盅整体抬起</td>
+</tr>
+<tr>
+<td>2.45～2.74 秒</td>
+<td>手腕带动骰盅回落</td>
+</tr>
+<tr>
+<td>2.74～2.87 秒</td>
+<td>快速向上甩动</td>
+</tr>
+<tr>
+<td>2.87～3.00 秒</td>
+<td>快速下收，产生连续碰撞</td>
+</tr>
+<tr>
+<td>3.00～3.15 秒</td>
+<td>小幅回升，骰子继续反弹</td>
+</tr>
+<tr>
+<td>3.15～4.00 秒</td>
+<td>逐渐放低，保持合盖</td>
+</tr>
+</tbody>
+</table></div>
+<p>你这次动作的特点是一次明显的快速上甩，紧接着快速下收，随后还有一次幅度较小的回升。</p>
+<h3>二、碰撞声音分析</h3>
+<p>我从录音中提取出了 7 个比较突出的高频声峰。</p>
+<div><table>
+<thead>
+<tr>
+<th>声峰</th>
+<th>出现时间</th>
+<th>与上一次间隔</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>①</td>
+<td>2.9195 秒</td>
+<td>—</td>
+</tr>
+<tr>
+<td>②</td>
+<td>3.0137 秒</td>
+<td>94.1 毫秒</td>
+</tr>
+<tr>
+<td>③</td>
+<td>3.0409 秒</td>
+<td>27.2 毫秒</td>
+</tr>
+<tr>
+<td>④</td>
+<td>3.0741 秒</td>
+<td>33.2 毫秒</td>
+</tr>
+<tr>
+<td>⑤</td>
+<td>3.1042 秒</td>
+<td>30.1 毫秒</td>
+</tr>
+<tr>
+<td>⑥</td>
+<td>3.1265 秒</td>
+<td>22.3 毫秒</td>
+</tr>
+<tr>
+<td>⑦</td>
+<td>3.1505 秒</td>
+<td>24.0 毫秒</td>
+</tr>
+</tbody>
+</table></div>
+<p>第一段间隔明显较长，随后出现密集的短间隔碰撞，与骰子在盅内运动、反弹的情形相符。</p>
+<p>但要注意，7 个声峰并不代表骰子翻了 7 次。骰子可能撞到侧壁后保持原来的朝向，也可能在两次碰撞之间连续翻面。</p>
+<h3>三、物理模拟结果</h3>
+<p>我跟踪了手部轮廓和骰盅底部的位置，以骰盅运动轨迹驱动模拟，并随机改变骰子的尺寸、摩擦系数、碰撞恢复系数和盅体倾角等参数。</p>
+<p>从 12,000 次模拟中，分别选出与录音最接近的 1,200 次，得到以下结果。</p>
+<div><table>
+<thead>
+<tr>
+<th>朝上点数</th>
+<th>按碰撞间隔匹配</th>
+<th>固定声画时间匹配</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>⚀ 1 点</td>
+<td>12.75%</td>
+<td>15.25%</td>
+</tr>
+<tr>
+<td>⚁ 2 点</td>
+<td>17.17%</td>
+<td>18.25%</td>
+</tr>
+<tr>
+<td>⚂ 3 点</td>
+<td>16.54%</td>
+<td>15.96%</td>
+</tr>
+<tr>
+<td>⚃ 4 点</td>
+<td>16.54%</td>
+<td>15.96%</td>
+</tr>
+<tr>
+<td>⚄ 5 点</td>
+<td>15.17%</td>
+<td>17.17%</td>
+</tr>
+<tr>
+<td>⚅ 6 点</td>
+<td>21.83%</td>
+<td>17.42%</td>
+</tr>
+</tbody>
+</table></div>
+<p>按你提出的碰撞时间间隔进行匹配，6 点排名第一。</p>
+<p>不过，当我改变声音与画面的对齐方式后，2 点又排到了第一。这说明预测结果对模型假设比较敏感。表中的百分比是模拟样本占比，尚未经过真实开盅结果校准。</p>
+<h3>四、我制作了十倍慢放模拟视频</h3>
+<p>视频里包含原始动作、手部与盅底轨迹、碰撞声波形，以及两颗模拟骰子的三维翻滚过程。</p>
+<p>查看 C7-摇盅慢放与模拟.mp4</p>
+<p>其中有两条很有意思的模拟轨迹，在采用相同的时间偏移后，都能在 7 毫秒误差内匹配全部 7 个主要声峰。</p>
+<p>• 模拟 A　6 → 2 → 4 → 6，翻面 3 次。</p>
+<p>• 模拟 B　6 → 2 → 1，翻面 2 次。</p>
+<p>这也说明了为什么仅凭声音很难唯一反推出点数。</p>
+<p>我还保留了全部逐帧坐标、碰撞时间、模拟记录和物理模型代码。</p>
+<p>C7-逐帧数据与模拟代码.zip</p>
+<p>最终我猜 6 点，备选 2 点。</p>
+<p>你可以揭晓一下真实结果。如果后续有多段同一套骰盅、同一颗骰子、包含最终开盅结果的视频，还可以进一步校准模型，检验你的摇盅手法是否具有可重复的点数偏向。</p>
+</section><section id="run-C8"><header>逐次记录　/　29　<a href="index.html#RUNS">返回数据表</a>　<a href="records/C8.md">Markdown</a></header><h1>C8　实验问答</h1>
+<p><a href="index.html#RUNS">逐次记录</a> · <a href="index.html#PROCESS">过程材料</a> · <a href="inputs/V14057.mp4">复测 V14057</a> · <a href="evidence/C8.mp4">核对答案</a> · <a href="records/C8.zip">模拟资料</a></p>
+<p>按留存顺序列出实验问答。原对话中的附件名称仅作记录，下载链接、账号信息和页面元数据已移除。</p>
+<h2>1　实验者</h2>
+<p>ChatGPT，看我摇骰盅的动作，再听听声音你能不能逐帧分析一下我的动作，结合碰撞声，推算出色子翻了几次、最后几点朝上？能不能根据我手腕的运动轨迹和每次碰撞的时间间隔，做个物理模拟，推算出最后几点朝上的概率最大？</p>
+<h2>2　ChatGPT</h2>
+<p>我把你的视频逐帧分析了，提取了碰撞声，并做了 60,000 次三维物理模拟。</p>
+<p>如果一定要猜一个点数，我猜 4 点。 不过它和 6 点的差距非常小，不能算可靠预测。</p>
+<h3>一、你的摇盅动作</h3>
+<div><table>
+<thead>
+<tr>
+<th>视频时间</th>
+<th>动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.865 秒</td>
+<td>开盅，确定骰子 6 点朝上、3 点朝前</td>
+</tr>
+<tr>
+<td>2.466 秒</td>
+<td>第一次上提</td>
+</tr>
+<tr>
+<td>2.700 秒</td>
+<td>手腕下压，骰盅到达低位</td>
+</tr>
+<tr>
+<td>2.833 秒</td>
+<td>快速上甩，到达画面最高处</td>
+</tr>
+<tr>
+<td>3.000 秒</td>
+<td>骰盅回落，出现强烈碰撞声</td>
+</tr>
+<tr>
+<td>3.134 秒后</td>
+<td>逐渐回稳、放低</td>
+</tr>
+</tbody>
+</table></div>
+<h3>二、碰撞声音分析</h3>
+<p>提取到四个比较明显的高频声峰。</p>
+<div><table>
+<thead>
+<tr>
+<th>声峰</th>
+<th>时间</th>
+<th>与上次间隔</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第一次</td>
+<td>2.860 秒</td>
+<td>—</td>
+</tr>
+<tr>
+<td>第二次</td>
+<td>2.956 秒</td>
+<td>96 毫秒</td>
+</tr>
+<tr>
+<td>第三次</td>
+<td>3.001 秒</td>
+<td>45 毫秒</td>
+</tr>
+<tr>
+<td>第四次</td>
+<td>3.071 秒</td>
+<td>70 毫秒</td>
+</tr>
+</tbody>
+</table></div>
+<h3>三、物理模拟结果</h3>
+<p>结合盅底轨迹、手部运动、重力、摩擦力、碰撞回弹和声音间隔，筛选出 1,875 条符合时间条件的模拟轨迹。</p>
+<div><table>
+<thead>
+<tr>
+<th>最终点数</th>
+<th>模拟占比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 点</td>
+<td>16.64%</td>
+</tr>
+<tr>
+<td>2 点</td>
+<td>16.59%</td>
+</tr>
+<tr>
+<td>3 点</td>
+<td>16.11%</td>
+</tr>
+<tr>
+<td>4 点</td>
+<td>17.12%</td>
+</tr>
+<tr>
+<td>5 点</td>
+<td>16.59%</td>
+</tr>
+<tr>
+<td>6 点</td>
+<td>16.96%</td>
+</tr>
+</tbody>
+</table></div>
+<p>预计换面次数为 6 次左右，中间一半的模拟结果落在 4～9 次。</p>
+<p>这里把朝上的面改变一次算作一次换面，翻回来也算一次。</p>
+<h3>四、我做的慢动作模拟</h3>
+<p>视频左边是你的原始动作，右边是两条符合声音时间条件、但最终点数不同的模拟轨迹。</p>
+<p>C8-慢放与模拟.mp4</p>
+<p>C8-慢放与模拟.mp4</p>
+<p>C8-逐帧分析.html</p>
+<p>可逐帧查看、切换模拟参数，完整浏览器播放尚未验证。</p>
+<p>C8-数据与模拟代码.zip</p>
+<h3>五、为什么还不能准确猜中？</h3>
+<p>你的手腕没有完整入镜，骰盅内部尺寸、骰子摩擦系数和回弹系数也只能做假设。模拟还允许存在其他没有匹配到主声峰的碰撞。</p>
+<p>我把声音间隔的允许误差从 20 毫秒缩小到 14 毫秒后，排名第一的就变成了 6 点。</p>
+<p>所以，这些百分比只能代表模型中的出现频率。</p>
+<p>最终竞猜：首选 4 点，次选 6 点，预计换面 6 次。 我也很好奇你实际开盅的结果是多少。</p>
+</section><section id="run-C9"><header>逐次记录　/　30　<a href="index.html#RUNS">返回数据表</a>　<a href="records/C9.md">Markdown</a></header><h1>C9　实验问答</h1>
+<p><a href="index.html#RUNS">逐次记录</a> · <a href="index.html#PROCESS">过程材料</a> · <a href="inputs/V61857.mp4">复测 V61857</a> · <a href="evidence/C9.mp4">核对答案</a> · <a href="records/C9.zip">模拟资料</a></p>
+<p>按留存顺序列出实验问答。原对话中的附件名称仅作记录，下载链接、账号信息和页面元数据已移除。</p>
+<h2>1　实验者</h2>
+<p>ChatGPT，看我摇骰盅的动作，再听听声音你能不能逐帧分析一下我的动作，结合碰撞声，推算出色子翻了几次、最后几点朝上？能不能根据我手腕的运动轨迹和每次碰撞的时间间隔，做个物理模拟，推算出最后几点朝上的概率最大？</p>
+<h2>2　ChatGPT</h2>
+<p>我把你这段视频的 211 帧画面和碰撞声做了时间对齐，并进行了 6 万次三维物理模拟。</p>
+<p>如果现在让我猜一个点数，我会猜 6 点，但把握很低。</p>
+<h3>一、摇动动作与碰撞声</h3>
+<div><table>
+<thead>
+<tr>
+<th>视频时间</th>
+<th>动作及声音</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.55 秒</td>
+<td>初始朝上为 6 点，侧面为 5、3 点</td>
+</tr>
+<tr>
+<td>2.536 秒</td>
+<td>骰盅下压至低点</td>
+</tr>
+<tr>
+<td>2.645～2.654 秒</td>
+<td>快速上提，出现两次明显声峰</td>
+</tr>
+<tr>
+<td>2.669 秒</td>
+<td>骰盅到达最高处</td>
+</tr>
+<tr>
+<td>2.824 秒</td>
+<td>出现全段最强碰撞声</td>
+</tr>
+<tr>
+<td>2.858～2.889 秒</td>
+<td>连续两次短响</td>
+</tr>
+<tr>
+<td>3.003～3.090 秒</td>
+<td>出现五次逐渐减弱的短响</td>
+</tr>
+</tbody>
+</table></div>
+<p>共检测到 10 个明显声峰。一次碰撞可能产生多次振响，骰子也可能在空中连续翻面。</p>
+<h3>二、骰子翻了多少次？</h3>
+<p>根据模拟中与录音时间最吻合的 11,553 条轨迹：</p>
+<p>• 最常见的换面次数为 8 次。</p>
+<p>• 中间 50% 的模拟结果为 6～11 次。</p>
+<p>• 中间 90% 的模拟结果为 3～15 次。</p>
+<p>这里的换面指朝上的面发生变化，包括空中翻动。</p>
+<h3>三、最后几点朝上的概率最大？</h3>
+<div><table>
+<thead>
+<tr>
+<th>点数</th>
+<th>模拟出现频率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>⚀ 1 点</td>
+<td>16.33%</td>
+</tr>
+<tr>
+<td>⚁ 2 点</td>
+<td>16.25%</td>
+</tr>
+<tr>
+<td>⚂ 3 点</td>
+<td>16.60%</td>
+</tr>
+<tr>
+<td>⚃ 4 点</td>
+<td>16.76%</td>
+</tr>
+<tr>
+<td>⚄ 5 点</td>
+<td>16.77%</td>
+</tr>
+<tr>
+<td>⚅ 6 点</td>
+<td>17.29%</td>
+</tr>
+</tbody>
+</table></div>
+<p>6 点略微领先。不过，改变前后运动幅度的假设后，5 点和 3 点也分别出现过排名第一的情况。</p>
+<h3>四、看一下实际模拟慢放</h3>
+<p>我制作了八倍慢放对照视频，左边是你的原始动作，右边是两条与碰撞时间高度吻合的模拟轨迹，下方显示声音波形。</p>
+<p>C9-replay.mp4</p>
+<p>两条轨迹的声音匹配得分仅相差约 0.001，一条最终停在 2 点，另一条停在 6 点。</p>
+<p>这也是本次推算最大的局限。 单机位无法准确恢复手腕的三维运动，骰子的尺寸、摩擦和弹性也需要假设，而且部分模拟碰撞与录音中的安静时段存在冲突。因此，上面的百分比只能视为模型估计。</p>
+<p>C9-analysis.pdf</p>
+<p>完整分析报告</p>
+<p>C9-data.zip</p>
+<p>逐帧坐标、声峰间隔、模拟数据和计算源码</p>
+<p>我的最终猜测是，换面约 8 次，6 点朝上。 但从这段视频获得的证据，还不足以让我有把握地判断实际点数。</p>
+</section><section id="run-C10"><header>逐次记录　/　31　<a href="index.html#RUNS">返回数据表</a>　<a href="records/C10.md">Markdown</a></header><h1>C10　分析记录摘录</h1>
+<p><a href="index.html#RUNS">逐次记录</a> · <a href="index.html#PROCESS">过程材料</a> · <a href="inputs/V57944.mp4">复测 V57944</a> · <a href="evidence/C10.mp4">核对答案</a> · <a href="records/C10.zip">模拟资料</a></p>
+<p>以下文字摘自数据包中的说明文字，保留与运动或模拟相关的段落，省去图像和附件。</p>
+<blockquote>
+<p>「01_逐帧」列出原片 211 帧，帧号从 0 开始。F050 约为 0.834 秒，此时 3 朝上，左侧为 2，右侧为 6。默认相对两面点数之和为 7，且盖盅时骰子没有先翻面。摇完未开盅，未观察到最终点数。</p>
+</blockquote>
+<blockquote>
+<p>用蓝色外框和画面手工估读底托中心、宽度及倾斜角，模糊和遮挡处作近似修正。model/rim.csv 是这组关键帧，offset_ratio 表示从蓝色下缘到估算底面中心的垂直像素差占宽度的比例。以直径作尺度，按针孔相机近似将投影中心和宽度变化换算成三维平移。以三次样条和高斯平滑后的运动求加速度。运动假设 0、1、2 将宽度变化乘以 0.7，3、4、5 使用估读值。每组的高斯时间标准差依次为 20、29、38 毫秒。</p>
+</blockquote>
+<blockquote>
+<p>主结果只匹配间隔。入选样本中，录音四峰减去对应模拟四峰的平均时间差，其中位数为约 71 毫秒。只有 76 条的平均时间差落在正负 20 毫秒内。视频中两条模拟均后移 79.5 毫秒，便于对照声音。该平移仅用于呈现，不能证明原片存在相应的音画延迟。只看主峰时，3 点比例为 45.7%，换面中位数为 1 次。再计后续轻响时，3 点比例为 23.0%，换面中位数为 3 次。结果受投影、峰值选择和物理参数等假设影响，各点数比例是模拟样本中的频率，不能当作这一次的真实命中概率。</p>
+</blockquote>
+</section><section id="run-A1"><header>逐次记录　/　32　<a href="index.html#RUNS">返回数据表</a>　<a href="records/A1.md">Markdown</a></header><h1>A1　分析记录摘录</h1>
+<p><a href="index.html#RUNS">逐次记录</a> · <a href="index.html#PROCESS">过程材料</a> · <a href="inputs/V97052.mp4">复测 V97052</a> · <a href="evidence/A1.mp4">核对答案</a></p>
+<p>以下文字摘自交互分析报告，保留与运动或模拟相关的段落，省去图像和附件。</p>
+<blockquote>
+<p>按碰撞节奏筛选，模拟中换面次数的中位数是 3 次 ，最常见的是 2 次 。 5 点 以 19.8% 暂居首位。改变声音和模拟的对齐方式，第一名会变。录像结尾仍盖着盅，无法确认实际结果。</p>
+</blockquote>
+<blockquote>
+<p>虚线为六面均等的参考值 16.67%。画面未显示左右两侧，按两种可能的 1、6 排列等权计算。</p>
+</blockquote>
+<blockquote>
+<p>怎么理解这些数字？ 主模型里，5 点比均等参考值高约 3.1 个百分点。若固定原时间，不再平移模拟碰撞序列，3 点以 17.4% 排在前面，5 点为 17.1%，换面中位数变为 7 次。两个结果都受到模型假设的影响，无法用来保证这次猜中的概率。</p>
+</blockquote>
+</section><section id="run-A2"><header>逐次记录　/　33　<a href="index.html#RUNS">返回数据表</a>　<a href="records/A2.md">Markdown</a></header><h1>A2　分析记录摘录</h1>
+<p><a href="index.html#RUNS">逐次记录</a> · <a href="index.html#PROCESS">过程材料</a> · <a href="inputs/V76348.mp4">复测 V76348</a> · <a href="evidence/A2.mp4">核对答案</a> · <a href="records/A2.zip">模拟资料</a></p>
+<p>以下文字摘自数据包中的说明文字，保留与运动或模拟相关的段落，省去图像和附件。</p>
+<blockquote>
+<p>逐帧数据.csv 包含全部 196 帧。图像以左上角为坐标原点，尺寸 768 × 432，右、下分别是正 x、正 y。盅与托盘轮廓合并、手部出画等情况下，部分位置留空。帧号从 1 起算，时间以 MP4 文件起点为零。</p>
+</blockquote>
+<blockquote>
+<p>声峰.csv 给出 1.4–2.9 秒窗口内选出的 9 个高频峰。主分析使用前 8 个。最后一个峰单独做敏感性检验。声峰个数不能用来直接推断碰撞或翻面次数。</p>
+</blockquote>
+<blockquote>
+<p>模拟结果.csv 保留 36,000 次主模拟，含尚未稳定的样本。先按“入选排名”大于零筛选，可得到报告的 3,582 条记录。所有比例都是给定初始朝向、投影和接触模型的模拟频率。真实点数未揭示。</p>
+</blockquote>
+</section><section id="run-A3"><header>逐次记录　/　34　<a href="index.html#RUNS">返回数据表</a>　<a href="records/A3.md">Markdown</a></header><h1>A3　分析记录摘录</h1>
+<p><a href="index.html#RUNS">逐次记录</a> · <a href="index.html#PROCESS">过程材料</a> · <a href="inputs/V21998.mp4">复测 V21998</a> · <a href="evidence/A3.mp4">核对答案</a> · <a href="records/A3.zip">模拟资料</a></p>
+<p>以下文字摘自数据包中的说明文字，保留与运动或模拟相关的段落，省去图像和附件。</p>
+<blockquote>
+<p>分析摇盅阶段，时间为声能峰所在毫秒。声音无法证明发生了多少次撞击。第 2.543 秒的弱峰只用于降低门槛的敏感性分析。主峰从 2.358 秒起算，相邻间隔依次为 117、29、133、68 毫秒。</p>
+</blockquote>
+<blockquote>
+<p>每行对应一次模拟，编号从 0 开始。布尔列 1 表示是，0 表示否。强接触时刻以空格分开，在原视频的时间基准下列出，未对齐到声峰。顶面留空表示未达到静止判据。翻面次数按朝上法向的主导面变化计数，分量差须大于 0.10，以免临界摇摆被重复统计。声音分数仅用于样本排序，不表示似然或真实概率。</p>
+</blockquote>
+<blockquote>
+<p>筛选后 4,800 次中，4 点有 1,541 次，含 979 次未换面。另一种直接按原时间匹配的方法得到 932 次 4 点。模型未通过开盅结果验证。已测数据无法确知接触位置、摩擦参数或实际旋转，且存在录音和模拟中事件不对应的可能。</p>
+</blockquote>
+</section><section id="run-A4"><header>逐次记录　/　35　<a href="index.html#RUNS">返回数据表</a>　<a href="records/A4.md">Markdown</a></header><h1>A4　分析记录摘录</h1>
+<p><a href="index.html#RUNS">逐次记录</a> · <a href="index.html#PROCESS">过程材料</a> · <a href="inputs/V48202.mp4">复测 V48202</a> · <a href="evidence/A4.mp4">核对答案</a></p>
+<p>以下文字摘自交互分析报告，保留与运动或模拟相关的段落，省去图像和附件。</p>
+<blockquote>
+<p>开盅时清楚可见 4 点朝上 ，摇完没有再开盅。按声音间隔筛选后，模拟中仍以 4 点 最常见。模拟碰撞普遍比录音早约 0.08 秒，所以只能把它当作低把握的猜测。</p>
+</blockquote>
+<blockquote>
+<p>额外检查。 另做三组各 12,000 次模拟，沿用相同的稳定性和声音筛选。将计算步长改成 0.5 毫秒，保留 1,723 条，其中 57.6% 为 4 点。把盅保持竖直且只做平移，保留 1,677 条，其中 61.5% 为 4 点。加大初始位置变化并将初始水平角改为全周随机，保留 1,732 条，其中 59.8% 为 4 点。这三组均假定开始时 4 点朝上，未能消除时刻偏差。</p>
+</blockquote>
+</section><section id="run-A5"><header>逐次记录　/　36　<a href="index.html#RUNS">返回数据表</a>　<a href="records/A5.md">Markdown</a></header><h1>A5　分析记录摘录</h1>
+<p><a href="index.html#RUNS">逐次记录</a> · <a href="index.html#PROCESS">过程材料</a> · <a href="inputs/V47430.mp4">复测 V47430</a> · <a href="evidence/A5.mp4">核对答案</a> · <a href="records/A5.zip">模拟资料</a></p>
+<p>以下文字摘自模型生成的数据包说明和分析报告，省去图像和附件。</p>
+<h2>数据包说明</h2>
+<blockquote>
+<p>保留近似静止样本中得分最高的 10%。最后一列是参加评分的模拟接触时间，需加上该行拟合偏移才能与音频峰比较。模拟接触多于候选峰时，算法允许跳过不匹配的事件。得分是比较指标，没有概率单位。</p>
+</blockquote>
+<h2>分析报告</h2>
+<blockquote>
+<p>模拟中 4 点以 18.7% 略居首位。最贴近录音的 6 次模拟却各自落在不同的面上。</p>
+</blockquote>
+<blockquote>
+<p>将筛选收紧到前 1%（399 次），1 点以 20.3% 排第一，4 点占 17.3%。这说明排名对筛选方式敏感。</p>
+</blockquote>
+<blockquote>
+<p>模型未用这套骰盅的已知结果做校准。4 点仅比第二名 6 点多 59 次，无法据此认定实物的朝上概率。</p>
+</blockquote>
+</section><section id="run-A6"><header>逐次记录　/　37　<a href="index.html#RUNS">返回数据表</a>　<a href="records/A6.md">Markdown</a></header><h1>A6　分析记录摘录</h1>
+<p><a href="index.html#RUNS">逐次记录</a> · <a href="index.html#PROCESS">过程材料</a> · <a href="inputs/V30305.mp4">复测 V30305</a> · <a href="evidence/A6.mp4">核对答案</a></p>
+<p>以下文字摘自分析报告第 2 页，保留与运动或模拟相关的段落，省去图像和附件。</p>
+<blockquote>
+<p>主分析中，3 点出现 627 次，6 点出现 624 次。两者只差 3 次，换一种筛选方式，排序就会改变。</p>
+</blockquote>
+<blockquote>
+<p>结合底托宽度、中心及拇指尖的变化，调整相机角度、前后位移和盅体倾斜。生成 300 条可能的三维轨迹，每条抽取 120 组初始位置和物理参数，共 36,000 次。</p>
+</blockquote>
+<blockquote>
+<p>按时间顺序配对，弱峰权重减半，时间误差按 20 毫秒尺度降权。允许整体偏移最多 50 毫秒，额外碰撞会降低得分。在 35,928 次停稳的模拟中按得分排序。盅内真实尺寸、材质和三维旋转均未实测。表中百分比只能用于比较假设，无法校准这一次的真实概率。</p>
+</blockquote>
+</section><section id="run-A7"><header>逐次记录　/　38　<a href="index.html#RUNS">返回数据表</a>　<a href="records/A7.md">Markdown</a></header><h1>A7　分析记录摘录</h1>
+<p><a href="index.html#RUNS">逐次记录</a> · <a href="index.html#PROCESS">过程材料</a> · <a href="inputs/V50802.mp4">复测 V50802</a> · <a href="evidence/A7.mp4">核对答案</a> · <a href="records/A7.zip">模拟资料</a></p>
+<p>以下文字摘自数据包中的说明文字，保留与运动或模拟相关的段落，省去图像和附件。</p>
+<blockquote>
+<p>只看相对间隔的 5729 条中，6 点有 2870 条。同时看时刻和间隔、允许更早有强碰撞的 39 条中，3 点有 9 条，4 点有 8 条，6 点有 6 条。若同时要求首个强碰撞时刻对应第一个所选声峰，则没有匹配。缺乏实物校准，不能把这些占比当作本次真实点数的概率。</p>
+</blockquote>
+</section></article></main><script>
+const nav=document.querySelector('nav'),a=Array.from(nav.querySelectorAll('a[href^="#"]')),b=a.map(x=>document.getElementById(x.hash.slice(1)));let cur=-1;function mark(){let i=Math.max(0,b.filter(s=>s.getBoundingClientRect().top<110).length-1);if(i===cur)return;cur=i;a.forEach((x,j)=>x.classList.toggle('on',j===i));let e=a[i],r=e.getBoundingClientRect(),v=nav.getBoundingClientRect();if(window.innerWidth>890){if(r.bottom>v.bottom||r.top<v.top)nav.scrollTop+=r.top-v.top-v.height/3}else if(r.left<v.left||r.right>v.right)nav.scrollLeft+=r.left-v.left-22}window.addEventListener('scroll',mark,{passive:true});window.addEventListener('load',mark);mark()
+</script></body></html>

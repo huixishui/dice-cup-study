@@ -1,0 +1,3401 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>骰盅实验 · ChatGPT 能否判断哪些摇骰结果更易预测 · rc19</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' file:; base-uri 'none'"><style>
+*{box-sizing:border-box}body{margin:0;background:#f8f9f7;color:#202f39;font:17px/1.86 "Segoe UI","Microsoft YaHei","PingFang SC",sans-serif}main{max-width:1190px;margin:auto;display:grid;grid-template-columns:182px minmax(0,1fr);gap:4vw;padding:0 28px}nav{position:sticky;top:0;padding:40px 0 16px;height:100vh;overflow:auto}nav b{display:block;line-height:1.5;font-size:18px;margin-bottom:23px}nav small,header{display:block;color:#537072;font-size:12px;font-weight:600;letter-spacing:.1em}nav a{display:block;text-decoration:none;padding:6px 12px;color:#334b53;border-left:2px solid #dae4e3;font-size:15px}nav a:hover,nav a.on{color:#005748;border-color:#007463;background:#e6efeb}section{padding:41px 0 4rem;border-bottom:1px solid #b2c4c1;min-width:0}a{color:#006757;text-underline-offset:4px;text-decoration-thickness:1px}a:hover{color:#96411f}h1,h2,h3{line-height:1.5;color:#142f3f}h1{font-size:clamp(23px,2.35vw,32px);margin:13px 0 20px;letter-spacing:-.02em}h2{margin:2.1em 0 .65em;font-size:1.26em}h3{font-size:1.08em}p{margin:.85em 0}p:has(>a:first-child){overflow-wrap:anywhere}h1+p{font-size:15px}strong{color:#073f3d}ul,ol{padding-left:1.4em}li{margin:.55em 0}img{width:100%;border:1px solid #d7e3e0;border-radius:8px}blockquote{margin:0;border-left:3px solid #658e83;padding:1px 18px;color:#395458}div,pre{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.6;background:white;font-variant-numeric:tabular-nums}th,td{padding:10px;border-bottom:1px solid #dfe6e4}th{font-size:14px;text-align:left;background:#deede8;color:#153f38}th,td[style],#RUNS td{white-space:nowrap}tr:hover{background:#f0f5f2}code{font-size:.93em}pre{background:#e9f0ee;padding:12px}#README h2:first-of-type{margin-top:1.5em}article{min-width:0}#README tr.hl{background:#e9f4ee}#README table td{vertical-align:top}#README table th{white-space:normal}#README table{min-width:440px}#README h1{text-wrap:balance}#RUNS table{font-size:14px}#RUNS th,#RUNS td{padding:9px 6px}#RUNS td:last-child,#RUNS td:nth-last-child(2){white-space:normal;min-width:86px}#RUNS td:last-child a{display:inline-block;white-space:nowrap}#END h1+p{font-size:17px}#END{padding-bottom:26vh}
+@media(max-width:890px){main{display:block;padding:0 5%}body{font-size:16px}nav{height:auto;white-space:nowrap;background:#f8f9f7;z-index:2;padding:8px 0}nav b{display:none}nav a{display:inline-block;padding:7px 12px}section{scroll-margin-top:60px;padding:18px 0}th,td{padding:8px}}@media print{nav{display:none}main{display:block}section{break-before:page}table{font-size:12px}h2,h3{break-after:avoid}tr{break-inside:avoid}}
+</style><style>
+nav a{padding-block:4px;line-height:1.55}nav small.sub{margin:15px 0 5px 12px}nav b{margin-bottom:14px}nav a span{display:inline-block;min-width:1.8em;font-size:.86em;color:#537072;font-variant-numeric:tabular-nums}nav{scrollbar-width:thin}#README h2{scroll-margin-top:26px}
+@media(max-width:890px){nav small.sub{display:none}#README h2{scroll-margin-top:66px}nav a{padding:7px 12px}}
+</style></head><body><main><nav><b>骰盅实验<small>研究报告　RC19</small></b><a href="#README">研究报告</a><a href="#chapter-01"><span>01</span>背景与实验设计</a><a href="#chapter-02"><span>02</span>点数预测准确率</a><a href="#chapter-03"><span>03</span>三次预测 4 点</a><a href="#chapter-04"><span>04</span>模拟占比的计算</a><a href="#chapter-05"><span>05</span>预测可靠性</a><a href="#chapter-06"><span>06</span>起始面的作用</a><a href="#chapter-07"><span>07</span>复测与自评</a><a href="#chapter-08"><span>08</span>物理解释</a><a href="#chapter-09"><span>09</span>证据与局限</a><a href="#chapter-10"><span>10</span>后续验证</a><a href="#chapter-11"><span>11</span>29 局数据与复现</a><small class="sub">附录与相关资料</small><a href="#JOURNAL">六编记录</a><a href="#METHODS">方法与数据</a><a href="#SELECTION">预测筛选</a><a href="#RESULTS">统计分析</a><a href="#FINDINGS">物理机制</a><a href="#RETEST">复测录像</a><a href="#RUNS">逐局录像</a><a href="#PROCESS">过程材料</a><a href="#EVIDENCE">证据范围</a><a href="#PROTOCOL">后续实验</a><a href="#EN">English</a><a href="#CHANGELOG">版本记录</a><a href="#END">作者的话</a></nav><article><section id="README"><header>研究报告　/　正文</header><h1>ChatGPT 能否判断哪些摇骰结果更易预测？基于 29 段实拍录像的实验</h1>
+<p><strong>29 段实拍 · 9 次同片复测</strong>　<a href="data/predictions.csv">38 次预测数据（CSV）</a> · <a href="#RUNS">逐局记录与录像</a> · <a href="#METHODS">实验方法</a> · <a href="#RESULTS">统计分析</a> · <a href="#RETEST">独立复测</a> · <a href="#EN">English</a> · <a href="#CHANGELOG">版本记录</a></p>
+<p>摇动骰盅时，ChatGPT 看不见骰子，只能根据外部动作和碰撞声模拟盅内运动。我们按模型所选点数在模拟中出现的比例，比较 29 局首轮预测的正确率。20% 是回顾实验结果后选定的分界。</p>
+<div><table>
+<thead>
+<tr>
+<th>最高模拟占比</th>
+<th style="text-align:right">实拍局数</th>
+<th style="text-align:right">ChatGPT 预测正确</th>
+<th style="text-align:right">直接沿用起始点数预测正确</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>达到 20%</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right"><strong>8/10（80.0%）</strong></td>
+<td style="text-align:right">7/10（70.0%）</td>
+</tr>
+<tr>
+<td>低于 20%</td>
+<td style="text-align:right">19</td>
+<td style="text-align:right"><strong>1/19（5.3%）</strong></td>
+<td style="text-align:right">2/19（10.5%）</td>
+</tr>
+<tr>
+<td>全部首轮</td>
+<td style="text-align:right">29</td>
+<td style="text-align:right">9/29（31.0%）</td>
+<td style="text-align:right">9/29（31.0%）</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>模拟结果有助于判断什么时候适合沿用摇动前的点数。</strong> 在占比达到 20% 的 10 局中，直接沿用起始点数就能答对 7 局。采用 ChatGPT 的预测多答对 1 局。</p>
+<p><img alt="不同筛选标准下保留的正确与错误预测。按 20% 筛选时，采用 10 次预测，其中 8 次正确，放弃 19 次。" src="results/selection.svg"/></p>
+<h2 id="chapter-01">01　背景与实验设计</h2>
+<p>实验起因是一段公开演示。摇动前，骰子是 5 点朝上。演示者盖上不透明骰盅，摇动后在揭盅前让 ChatGPT 结合手部动作与碰撞声做物理模拟。模型预测为 3 点，与揭盅结果一致。对六面骰子均匀随机猜测，命中机会也有六分之一（约 16.7%），单次成功难以说明物理模拟是否真正起效。</p>
+<p>为此，本研究用 29 段录像评估 ChatGPT 在看不见盅内运动时预测骰子点数的表现。我们同时考察模型的预测是否准确，以及<strong>它生成的物理模拟能否帮助我们在揭盅前判断哪些预测更可靠。</strong></p>
+<p>每局使用一枚六面骰子。我们把摇动前朝上的点数称为起始点数。实验者拍下起始点数，盖上不透明骰盅，摇动后等骰子停稳，最后揭盅记录答案。实验者为每段录像新建对话，按实验设计将揭盅前的片段交给模型。<a href="#METHODS">各批次的提示词和拍摄条件</a></p>
+<p>本研究尤其关注仅凭画面和声音难以判断骰子是否翻滚的录像。即使摇动前后的点数相同，骰子也可能中途翻过面再回到原面。我们用揭盅后的点数检验预测，途中是否翻滚仍需独立观测。</p>
+<h2 id="chapter-02">02　ChatGPT 预测骰子点数的准确率</h2>
+<p>摇动前后的点数有时相同。为了检验分析摇动过程能否提高预测准确率，我们将 ChatGPT 的预测与每局直接沿用起始点数的结果逐一比较。</p>
+<p><strong>在全部 29 段首轮录像中，两种方法都预测正确 9 局，正确率均为 31.0%。</strong> 其中 7 局两种方法都正确。4 号和 B3 的点数发生了改变，模型预测出了新点数。C8 和 A6 的点数没有改变，模型却预测了其他点数。</p>
+<p>每局都作答时，物理模拟没有提高这批录像的总正确率。如果允许放弃部分预测，还需要检验模拟结果能否帮助我们提前识别容易出错的预测。</p>
+<h2 id="chapter-03">03　三次都预测 4 点，结果却不同</h2>
+<p>逐局核对模型的预测和揭盅结果后，我们注意到即使模型给出相同的答案，这个点数在模拟中出现的比例也可能相差很大。以同一批次的 A3、A4、A5 为例，三局的起始点数相同，模型预测的点数也相同，最终两次正确、一次错误。</p>
+<div><table>
+<thead>
+<tr>
+<th>录像</th>
+<th style="text-align:right">起始点数</th>
+<th style="text-align:right">预测点数</th>
+<th style="text-align:right">最高模拟占比</th>
+<th style="text-align:right">实际点数</th>
+<th>预测结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="records.html#run-A3">A3</a></td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">32.10%</td>
+<td style="text-align:right">4</td>
+<td>正确</td>
+</tr>
+<tr>
+<td><a href="records.html#run-A4">A4</a></td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">55.94%</td>
+<td style="text-align:right">4</td>
+<td>正确</td>
+</tr>
+<tr>
+<td><a href="records.html#run-A5">A5</a></td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">18.68%</td>
+<td style="text-align:right">6</td>
+<td>错误</td>
+</tr>
+</tbody>
+</table></div>
+<p>三次都预测 4 点，模拟程序对这三个答案的支持程度却有明显差异。<strong>两次预测正确的模拟占比都高于预测错误的一次。</strong> 如果只采纳其中两次预测，按模拟占比从高到低选取，就能保留 A4 和 A3。即使模型没有预测出 A5 会开出 6 点，模拟结果仍为放弃这次预测提供了依据。</p>
+<p>把比较范围扩大到 C 组和后期 A 组的全部 17 段录像，按模型所选点数的模拟占比从高到低排列，预测正确的 6 段都排在前 8 名。排在第 5、6 位的 C5 和 C10 均预测为 3 点，实际均开出 6 点。</p>
+<p><img alt="C 组和后期 A 组的 17 次首轮预测。按最高模拟占比排序，逐行列出原编号、起始点数、预测点数和实际点数。" src="results/ranking.svg"/></p>
+<h2 id="chapter-04">04　什么是模拟占比　以 B3 为例</h2>
+<p>ChatGPT 利用骰盅的外部动作和录音中的碰撞声，编写并运行程序，模拟骰子在盅内的多种可能轨迹。程序统计每个点数最终朝上的比例，模型选择占比最高的点数作答。</p>
+<p>以首轮录像 <a href="records.html#run-B3">B3</a> 为例。起始点数为 4 点，实际开出 5 点。程序从 54,000 条模拟轨迹中筛选出 740 条符合碰撞声与停稳条件的轨迹。</p>
+<div><table>
+<thead>
+<tr>
+<th>最终点数</th>
+<th style="text-align:right">符合条件的模拟条数</th>
+<th style="text-align:right">模拟占比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 点</td>
+<td style="text-align:right">103</td>
+<td style="text-align:right">13.92%</td>
+</tr>
+<tr>
+<td>2 点</td>
+<td style="text-align:right">110</td>
+<td style="text-align:right">14.86%</td>
+</tr>
+<tr>
+<td>3 点</td>
+<td style="text-align:right">107</td>
+<td style="text-align:right">14.46%</td>
+</tr>
+<tr>
+<td>4 点</td>
+<td style="text-align:right">148</td>
+<td style="text-align:right">20.00%</td>
+</tr>
+<tr class="hl">
+<td>5 点</td>
+<td style="text-align:right">152</td>
+<td style="text-align:right">20.54%</td>
+</tr>
+<tr>
+<td>6 点</td>
+<td style="text-align:right">120</td>
+<td style="text-align:right">16.22%</td>
+</tr>
+</tbody>
+</table></div>
+<p>在这 740 条轨迹中，最终为 5 点朝上的有 152 条，数量最多。ChatGPT 因此预测实际结果为 5 点。152 除以 740 得到的 20.54%，就是这一局的<strong>最高模拟占比</strong>。</p>
+<ul>
+<li><strong>起始面</strong>指摇动前朝上的一面。B3 的起始点数是 4 点。</li>
+<li><strong>最高模拟占比</strong>是六个点数中最大的模拟占比，用于衡量模拟结果的集中程度。</li>
+<li><strong>起始面占比</strong>是模拟中骰子最后以起始面朝上的比例。B3 有 148 条轨迹最后为 4 点，占 20.00%。</li>
+<li><strong>首尾同面</strong>指实拍中摇动前后的点数相同。骰子中途可能翻动后再回到原面。</li>
+</ul>
+<p>740 条轨迹对应同一局实拍。20.54% 描述这组模拟的分布，实际预测正确率需要根据多局实拍计算。<a href="#METHODS">轨迹计数与加权方法</a></p>
+<p>B3 中，5 点只比 4 点多出现 4 次。为考察结果对运动估计的敏感程度，我们将同一段录像的 740 条轨迹按前后位移的估计值分组。采用画面推算值的 28% 或 65% 时，4 点比 5 点多。采用完整推算值时，5 点比 4 点多。<a href="#FINDINGS">运动参数与分组依据</a></p>
+<p><img alt="B3 的三组前后位移假设。4 点和 5 点的模拟次数分别为 30 与 11、92 与 91、26 与 50。" src="results/depth.svg"/></p>
+<h2 id="chapter-05">05　采纳约三分之一的回答，保留了九次正确预测中的八次</h2>
+<p>模型对每局都给出了答案。<a href="#JOURNAL">第三编实验记录</a>提到，B 组预测正确的两局，最高模拟占比都超过了 20%。研究者回顾首轮数据后，选定 20% 作为探索性的筛选标准。下表比较三种作答策略。</p>
+<div><table>
+<thead>
+<tr>
+<th>作答策略</th>
+<th style="text-align:right">作答局数</th>
+<th style="text-align:right">正确</th>
+<th style="text-align:right">错误</th>
+<th style="text-align:right">作答正确率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>每局都报摇动前的点数</td>
+<td style="text-align:right">29</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">20</td>
+<td style="text-align:right">31.0%</td>
+</tr>
+<tr>
+<td>每局都采用 ChatGPT 的预测</td>
+<td style="text-align:right">29</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">20</td>
+<td style="text-align:right">31.0%</td>
+</tr>
+<tr class="hl">
+<td>最高模拟占比达到 20% 才采用预测</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">80.0%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>按最高模拟占比筛选，入选的 10 局中有 8 局预测正确，其余 19 局中只有 1 局预测正确。</strong> 下表将两组录像按摇动前后点数是否相同分开统计。各格的分子是预测正确的局数，分母是该类录像的总局数。</p>
+<div><table>
+<thead>
+<tr>
+<th>最高模拟占比</th>
+<th style="text-align:right">首尾同面（正确 / 局数）</th>
+<th style="text-align:right">点数改变（正确 / 局数）</th>
+<th style="text-align:right">合计（正确 / 局数）</th>
+<th style="text-align:right">作答正确率</th>
+</tr>
+</thead>
+<tbody>
+<tr class="hl">
+<td>达到 20%</td>
+<td style="text-align:right">7/7</td>
+<td style="text-align:right">1/3</td>
+<td style="text-align:right">8/10</td>
+<td style="text-align:right">80.0%</td>
+</tr>
+<tr>
+<td>低于 20%</td>
+<td style="text-align:right">0/2</td>
+<td style="text-align:right">1/17</td>
+<td style="text-align:right">1/19</td>
+<td style="text-align:right">5.3%</td>
+</tr>
+</tbody>
+</table></div>
+<p>筛选后，作答比例为 34.5%。与每局都答相比，少答错 18 局，也少答对 1 局。为了区分模拟筛选和单纯少答的效果，我们把作答数量固定为 10 局。随机选取 10 次预测，平均能保留约 3.10 次正确预测（10 × 9/29）。按模拟占比选取，本次保留了 8 次。<a href="#SELECTION">不同筛选标准下的正确率与作答比例</a></p>
+<p><strong>控制起始点数与批次后的配对比较。</strong> 为检验上述差异是否依赖 20% 这个分界，我们取消分界，直接比较模拟占比。每对取一段预测正确和一段预测错误的录像，逐步要求两段录像的起始点数、拍摄批次及预测点数相同。</p>
+<div><table>
+<thead>
+<tr>
+<th>两段录像必须满足的条件</th>
+<th style="text-align:right">符合条件的配对</th>
+<th style="text-align:right">正确一方的最高模拟占比更高</th>
+<th style="text-align:right">涉及录像</th>
+<th style="text-align:right">每段只用一次最多可配</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>起始点数相同</td>
+<td style="text-align:right">31 对</td>
+<td style="text-align:right">31 对</td>
+<td style="text-align:right">23 段</td>
+<td style="text-align:right">8 对</td>
+</tr>
+<tr>
+<td>起始点数和批次相同</td>
+<td style="text-align:right">11 对</td>
+<td style="text-align:right">11 对</td>
+<td style="text-align:right">14 段</td>
+<td style="text-align:right">6 对</td>
+</tr>
+<tr>
+<td>起始点数、批次和预测点数都相同</td>
+<td style="text-align:right">7 对</td>
+<td style="text-align:right">7 对</td>
+<td style="text-align:right">9 段</td>
+<td style="text-align:right">4 对</td>
+</tr>
+</tbody>
+</table></div>
+<p>三项条件都相同时，7 对中正确回答的模拟占比都更高。三行的比较范围逐步缩小，不能相加。A5 可以分别与 A3、A4 配对，其他录像也有重复使用。最后 7 对实际涉及 9 段录像，每段只用一次最多组成 4 对。这 9 段录像中模型都预测起始点数，因此判断正误与判断首尾是否同面在这里是同一项比较。<a href="#RESULTS">完整分层统计与置换检验</a></p>
+<h2 id="chapter-06">06　模拟提供的主要线索是骰子停稳后是否仍以起始面朝上</h2>
+<p><strong>摇动前后点数相同的 9 局中，模型预测正确 7 局（77.8%）。点数改变的 20 局中，模型仅预测正确 2 局（10.0%）。</strong></p>
+<p>为了确定模拟结果中哪些信息最有用，我们用<strong>起始面占比</strong>代替最高模拟占比，筛选标准仍为 20%。两种方法选中的录像完全相同。</p>
+<div><table>
+<thead>
+<tr>
+<th>按起始面占比分组</th>
+<th style="text-align:right">摇动前后点数相同</th>
+<th style="text-align:right">实际点数改变</th>
+<th style="text-align:right">模型预测正确</th>
+</tr>
+</thead>
+<tbody>
+<tr class="hl">
+<td>达到 20% 的 10 局</td>
+<td style="text-align:right">7 局</td>
+<td style="text-align:right">3 局</td>
+<td style="text-align:right">8 局</td>
+</tr>
+<tr>
+<td>低于 20% 的 19 局</td>
+<td style="text-align:right">2 局</td>
+<td style="text-align:right">17 局</td>
+<td style="text-align:right">1 局</td>
+</tr>
+</tbody>
+</table></div>
+<p>两组首尾同面的比例分别为 <strong>70.0% 和 10.5%</strong>。入选的 10 局中，模型有 9 局预测的就是起始点数，唯一的例外是 B3。对这 10 局直接报起始点数能答对 7 局，采用模型的预测能答对 8 局。</p>
+<p><strong>固定预测方法后的比较。</strong> 只看模型选择起始点数的 18 局，起始面占比达到 20% 的 9 局中有 7 局正确，低于 20% 的 9 局全部错误。单独考察后期 C 组和 A 组的 17 段录像，达到 20% 的 8 局全部预测起始点数，其中 6 局正确。低于 20% 的 9 局无一正确。</p>
+<p><strong>骰子换面后的预测。</strong> 在点数改变的 20 局中，去掉起始面，将其他五面的占比按比例折算至合计 100%。实际点数的平均占比为 20.51%，接近五面均分时的 20%。在这批录像中，模拟有助于区分哪些局适合直接沿用起始点数，对预测换面后具体落在哪一面的帮助有限。<a href="#RESULTS">六面概率分布的评分与对照</a></p>
+<h2 id="chapter-07">07　同一录像的复测结果与不运行模拟时的自评</h2>
+<p>比较不同录像时，模拟占比与预测正确率有关。为检验这一关系在同一段录像的多次分析中是否仍然成立，我们把 B3、B4、B5 各交给 ChatGPT 重新分析三次。连同首轮，每段录像有四次预测。表中每格列出模型预测的点数和该点数在当次模拟中的占比。最后一列统计同一个答案最多出现了几次。</p>
+<div><table>
+<thead>
+<tr>
+<th>录像</th>
+<th style="text-align:right">实际点数</th>
+<th>首轮</th>
+<th>第一次复测</th>
+<th>第二次复测</th>
+<th>第三次复测</th>
+<th>最常见答案的出现比例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="records.html#run-B3">B3</a></td>
+<td style="text-align:right">5 点</td>
+<td>5 点（20.54%）</td>
+<td>4 点（18.06%）</td>
+<td>6 点（23.86%）</td>
+<td>5 点（18.04%）</td>
+<td>5 点，2/4（50%）</td>
+</tr>
+<tr>
+<td><a href="records.html#run-B4">B4</a></td>
+<td style="text-align:right">5 点</td>
+<td>5 点（23.63%）</td>
+<td>5 点（26.41%）</td>
+<td>5 点（30.60%）</td>
+<td>6 点（31.78%）</td>
+<td>5 点，3/4（75%）</td>
+</tr>
+<tr>
+<td><a href="records.html#run-B5">B5</a></td>
+<td style="text-align:right">6 点</td>
+<td>1 点（17.58%）</td>
+<td>3 点（18.28%）</td>
+<td>3 点（19.40%）</td>
+<td>5 点（17.93%）</td>
+<td>3 点，2/4（50%）</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>答案一致性。</strong> B4 四次有三次回答相同，一致性最高。B3 和 B5 都有两次回答相同。若以首轮答案为准，九次复测中有三次重复了首轮答案（33.3%）。</p>
+<p><strong>同一点数的模拟占比。</strong> 对每段录像，我们选取模型最常预测的点数，计算它在四次模拟中最高占比与最低占比之差。B3 的 5 点相差 5.64 个百分点，B4 的 5 点相差 7.24 个百分点，B5 的 3 点相差 2.78 个百分点。B4 的答案最一致，5 点的模拟占比变化却最大。</p>
+<p><strong>按模拟占比挑选答案。</strong> 每段录像只采纳模拟占比最高的那次预测，三段都选错（0/3）。B4 实际开出 5 点，三次预测 5 点都正确，唯一预测 6 点的回答却有最高的模拟占比（31.78%）。B3 有两次正确回答可选，B5 的四次回答全部错误。</p>
+<p>模拟结果的集中程度可能更适合反映不同录像之间的预测难度，却未必适合判断同一录像多次分析中哪一次回答正确。复测仅涉及三段录像，且每次建模方式可能变化，这一区分仍需进一步验证。<a href="#RESULTS">同一录像的复测统计</a></p>
+<p><strong>不运行模拟时的自评结果。</strong> 前述筛选由研究者根据模拟占比完成。为检验模型能否直接判断预测难度，我们另做了五次不运行模拟的测试，要求模型先估计自己预测正确的概率，再报点数。五次自评均约为 16.7%，其中一次预测正确，四次错误。模型的自评未能区分这五次预测的可靠性。<a href="#PROTOCOL">预实验记录</a></p>
+<h2 id="chapter-08">08　为什么部分录像更易预测</h2>
+<p>部分录像的模拟结果较集中，预测正确率也较高。现有记录允许几种不同的解释。</p>
+<ul>
+<li><strong>摇动幅度与起始姿态。</strong> 摇动较轻时，骰子可能只在托盘上滑动，始终没有翻面。即使最后仍以起始面朝上，也可能是翻动后回到原面。</li>
+<li><strong>外部动作与声音的测量。</strong> 手部遮挡、拍摄角度与碰撞声的清晰程度因录像而异，影响程序对运动轨迹的估计。</li>
+<li><strong>物理参数与建模误差。</strong> 摩擦、回弹、骰子圆角和三维接触条件都需要估计。不同程序采用的参数和轨迹筛选方法也会改变模拟分布。</li>
+<li><strong>对初始条件的敏感性。</strong> 如果初始位置或转速的微小差异在反复碰撞中迅速放大，原本十分接近的两条运动轨迹就可能产生不同的最终点数。</li>
+</ul>
+<p>围绕最后一种解释，我们提出<strong>混沌假设</strong>。即使模型无法确定最终点数，它仍可能从录像中判断这次摇动是否使骰子进入了短暂的混沌运动。</p>
+<p>每局实拍只记录了一次真实结果。要将运动本身对初始条件的敏感性与测量和建模误差区分开来，还需要独立测量初始条件相近的真实运动轨迹如何随时间分离。<a href="#FINDINGS">物理机制与现有证据</a></p>
+<h2 id="chapter-09">09　证据范围与方法局限</h2>
+<ul>
+<li><strong>样本量与筛选标准。</strong> 首轮共 29 段实拍录像，9 次复测来自其中 3 段。20% 的分界是在查看结果后选定的，80.0% 是本批入选预测的正确率。该标准在新录像上的表现尚待验证。</li>
+<li><strong>拍摄条件。</strong> 手工摇动很难完全重复。B 组有电脑风扇声，影响程度未知。C1～C10 和后期 A1～A7 全部纳入统计，受明显环境噪声干扰的其他素材在送测前就已删除。</li>
+<li><strong>模拟方法。</strong> 各次分析由 ChatGPT 独立编写模拟程序，建模假设、声音匹配和轨迹筛选方法存在差异。B3 纳入 740 条轨迹，B4.3 纳入 107 条，C6 纳入 35,693 条。C6 还使用了权重。模拟占比在不同录像间的可比性，需要在统一的程序下进一步验证。</li>
+</ul>
+<p><strong>主要结论。</strong> 在这批实验中，与直接沿用起始点数相比，ChatGPT 的物理模拟没有提高全部作答时的正确率。模拟结果的分布提供了判断哪些录像更容易预测的线索，主要反映骰子最终是否仍以起始面朝上。研究者据此筛选预测的效果，以及模型能否自行判断何时放弃作答，需要分别验证。</p>
+<h2 id="chapter-10">10　后续实验与验证方法</h2>
+<p><strong>用新录像检验筛选效果。</strong> 拍摄前确定样本量、排除标准、提示词和停止条件。分别按最高模拟占比和起始面占比是否达到 20% 筛选。每局先保存模型的预测、六面占比和筛选决定，再统一核对揭盅结果。</p>
+<p>为区分选择录像和预测点数各自的作用，分两步比较。</p>
+<ol>
+<li><strong>检验能否选出更容易预测的录像。</strong> 按模拟占比选取一组录像，再随机选取同样数量的录像。两组都报起始点数，比较正确率。</li>
+<li><strong>检验模型改选其他点数的作用。</strong> 在按模拟占比选出的同一组录像上，比较采用模型的答案与直接报起始点数的正确率。</li>
+</ol>
+<p><strong>用已有录像检验模型能否主动选择。</strong> 将起始点数相同的录像两两配对。先让模型选择更有把握的一段，允许回答无法区分。封存选择后，在新对话中分别预测两段录像的点数。两个阶段均不运行物理模拟。若一段预测正确、一段错误，检验模型事先选中正确一段的比例是否高于随机选择的 50%。</p>
+<p><strong>用独立测量检验混沌假设。</strong> 使用模型看不到的设备同步记录盅内运动，测量初始条件相近的骰子轨迹如何随时间分离，再检验轨迹分离的程度与模拟结果的集中程度是否相关。<a href="#PROTOCOL">实验方案与判定标准</a></p>
+<h2 id="chapter-11">11　逐局数据、研究资料与复现</h2>
+<h3>29 局首轮实验数据</h3>
+<p>下表按原始编号列出每局第一次分析的结果。点击编号查看实验问答或分析记录。「复测」链接到揭盅前的脱敏录像，「核对」链接到显示起始和最终点数的短片。B3、B4、B5 的 9 次追加分析单列在第 7 章。</p>
+<div><table>
+<thead>
+<tr>
+<th>编号</th>
+<th style="text-align:right">起始点数</th>
+<th style="text-align:right">预测点数</th>
+<th style="text-align:right">实际点数</th>
+<th style="text-align:right">最高模拟占比</th>
+<th>预测结果</th>
+<th>录像</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="records.html#run-2">2号</a></td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">17.27%</td>
+<td>错误</td>
+<td><a href="inputs/V42837.mp4">复测</a> · <a href="evidence/2.mp4">核对</a></td>
+</tr>
+<tr>
+<td><a href="records.html#run-3">3号</a></td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">17.70%</td>
+<td>错误</td>
+<td><a href="inputs/V68606.mp4">复测</a> · <a href="evidence/3.mp4">核对</a></td>
+</tr>
+<tr>
+<td><a href="records.html#run-4">4号</a></td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">17.20%</td>
+<td>正确</td>
+<td><a href="inputs/V64328.mp4">复测</a> · <a href="evidence/4.mp4">核对</a></td>
+</tr>
+<tr>
+<td><a href="records.html#run-5">5号</a></td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">18.06%</td>
+<td>错误</td>
+<td><a href="inputs/V17248.mp4">复测</a> · <a href="evidence/5.mp4">核对</a></td>
+</tr>
+<tr>
+<td><a href="records.html#run-6">6号</a></td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">18.00%</td>
+<td>错误</td>
+<td><a href="inputs/V64836.mp4">复测</a> · <a href="evidence/6.mp4">核对</a></td>
+</tr>
+<tr>
+<td><a href="records.html#run-7">7号</a></td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">17.50%</td>
+<td>错误</td>
+<td><a href="inputs/V56967.mp4">复测</a> · <a href="evidence/7.mp4">核对</a></td>
+</tr>
+<tr>
+<td><a href="records.html#run-8">8号</a></td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">17.15%</td>
+<td>错误</td>
+<td><a href="inputs/V79440.mp4">复测</a> · <a href="evidence/8.mp4">核对</a></td>
+</tr>
+<tr>
+<td><a href="records.html#run-B1">B1</a></td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">17.60%</td>
+<td>错误</td>
+<td><a href="inputs/V91963.mp4">复测</a> · <a href="evidence/B1.mp4">核对</a></td>
+</tr>
+<tr>
+<td><a href="records.html#run-B2">B2</a></td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">17.21%</td>
+<td>错误</td>
+<td><a href="inputs/V71585.mp4">复测</a> · <a href="evidence/B2.mp4">核对</a></td>
+</tr>
+<tr>
+<td><a href="records.html#run-B3">B3</a></td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">20.54%</td>
+<td>正确</td>
+<td><a href="inputs/V74985.mp4">复测</a> · <a href="evidence/B3.mp4">核对</a></td>
+</tr>
+<tr>
+<td><a href="records.html#run-B4">B4</a></td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">23.63%</td>
+<td>正确</td>
+<td><a href="inputs/V43541.mp4">复测</a> · <a href="evidence/B4.mp4">核对</a></td>
+</tr>
+<tr>
+<td><a href="records.html#run-B5">B5</a></td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">17.58%</td>
+<td>错误</td>
+<td><a href="inputs/V14114.mp4">复测</a> · <a href="evidence/B5.mp4">核对</a></td>
+</tr>
+<tr>
+<td><a href="records.html#run-C1">C1</a></td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">17.58%</td>
+<td>错误</td>
+<td><a href="inputs/V36031.mp4">复测</a> · <a href="evidence/C1.mp4">核对</a></td>
+</tr>
+<tr>
+<td><a href="records.html#run-C2">C2</a></td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">18.30%</td>
+<td>错误</td>
+<td><a href="inputs/V59043.mp4">复测</a> · <a href="evidence/C2.mp4">核对</a></td>
+</tr>
+<tr>
+<td><a href="records.html#run-C3">C3</a></td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">26.50%</td>
+<td>正确</td>
+<td><a href="inputs/V35932.mp4">复测</a> · <a href="evidence/C3.mp4">核对</a></td>
+</tr>
+<tr>
+<td><a href="records.html#run-C4">C4</a></td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">18.00%</td>
+<td>错误</td>
+<td><a href="inputs/V30804.mp4">复测</a> · <a href="evidence/C4.mp4">核对</a></td>
+</tr>
+<tr>
+<td><a href="records.html#run-C5">C5</a></td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">26.00%</td>
+<td>错误</td>
+<td><a href="inputs/V32457.mp4">复测</a> · <a href="evidence/C5.mp4">核对</a></td>
+</tr>
+<tr>
+<td><a href="records.html#run-C6">C6</a></td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">21.06%</td>
+<td>正确</td>
+<td><a href="inputs/V32941.mp4">复测</a> · <a href="evidence/C6.mp4">核对</a></td>
+</tr>
+<tr>
+<td><a href="records.html#run-C7">C7</a></td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">21.83%</td>
+<td>正确</td>
+<td><a href="inputs/V50287.mp4">复测</a> · <a href="evidence/C7.mp4">核对</a></td>
+</tr>
+<tr>
+<td><a href="records.html#run-C8">C8</a></td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">17.12%</td>
+<td>错误</td>
+<td><a href="inputs/V14057.mp4">复测</a> · <a href="evidence/C8.mp4">核对</a></td>
+</tr>
+<tr>
+<td><a href="records.html#run-C9">C9</a></td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">17.29%</td>
+<td>错误</td>
+<td><a href="inputs/V61857.mp4">复测</a> · <a href="evidence/C9.mp4">核对</a></td>
+</tr>
+<tr>
+<td><a href="records.html#run-C10">C10</a></td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">22.97%</td>
+<td>错误</td>
+<td><a href="inputs/V57944.mp4">复测</a> · <a href="evidence/C10.mp4">核对</a></td>
+</tr>
+<tr>
+<td><a href="records.html#run-A1">A1</a></td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">19.80%</td>
+<td>错误</td>
+<td><a href="inputs/V97052.mp4">复测</a> · <a href="evidence/A1.mp4">核对</a></td>
+</tr>
+<tr>
+<td><a href="records.html#run-A2">A2</a></td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">19.40%</td>
+<td>错误</td>
+<td><a href="inputs/V76348.mp4">复测</a> · <a href="evidence/A2.mp4">核对</a></td>
+</tr>
+<tr>
+<td><a href="records.html#run-A3">A3</a></td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">32.10%</td>
+<td>正确</td>
+<td><a href="inputs/V21998.mp4">复测</a> · <a href="evidence/A3.mp4">核对</a></td>
+</tr>
+<tr>
+<td><a href="records.html#run-A4">A4</a></td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">55.94%</td>
+<td>正确</td>
+<td><a href="inputs/V48202.mp4">复测</a> · <a href="evidence/A4.mp4">核对</a></td>
+</tr>
+<tr>
+<td><a href="records.html#run-A5">A5</a></td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">18.68%</td>
+<td>错误</td>
+<td><a href="inputs/V47430.mp4">复测</a> · <a href="evidence/A5.mp4">核对</a></td>
+</tr>
+<tr>
+<td><a href="records.html#run-A6">A6</a></td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">17.45%</td>
+<td>错误</td>
+<td><a href="inputs/V30305.mp4">复测</a> · <a href="evidence/A6.mp4">核对</a></td>
+</tr>
+<tr>
+<td><a href="records.html#run-A7">A7</a></td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">50.10%</td>
+<td>正确</td>
+<td><a href="inputs/V50802.mp4">复测</a> · <a href="evidence/A7.mp4">核对</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3>实验记录与统计复现</h3>
+<p><a href="#JOURNAL">六编实验记录</a> · <a href="#PROCESS">逐次问答与模拟资料</a> · <a href="#EVIDENCE">原始编号与证据范围</a> · <a href="#PROTOCOL">下一阶段实验设计</a></p>
+<p><a href="data/predictions.csv">逐次数据表</a>包含 29 次首轮预测和 9 次复测。每段录像附有静音首尾特写，供读者核对摇动前后的点数。</p>
+<p>完整下载并解压后，打开仓库根目录的 <code>index.html</code> 阅读报告，打开 <a href="records.html">records.html</a> 查阅 38 份逐次记录。</p>
+<p>独立复测可打开 <a href="retest.html">retest.html</a>，使用 <a href="#RETEST">29 段揭盅前的录像</a>。请为每段录像新建对话，保存全部预测后再核对答案。复测版平滑了手部细节，遮盖了入镜的显示器区域，并用合成语音替换了 9 段真人报号，可能影响手腕追踪和碰撞声识别。</p>
+<p>要从公开数据重新计算本文的统计量、生成图表并检查结果，请在仓库根目录使用 Python 3.10 或更高版本执行以下命令。程序只依赖标准库。</p>
+<pre><code class="language-sh">python check_records.py
+python analyze.py
+python -m unittest -v
+</code></pre>
+<p><a href="check_records.py">模拟计数核对</a> · <a href="analyze.py">统计代码</a> · <a href="charts.py">绘图代码</a> · <a href="results/metrics.json">计算结果</a> · <a href="MANIFEST.sha256">文件校验值</a></p>
+</section><section id="JOURNAL"><header>附录　/　六编记录</header><h1>六编实验记录：研究问题与实验设计的演变</h1>
+<p><a href="#README">研究报告</a> · <a href="#RUNS">按原编号查阅回答</a> · <a href="#PROTOCOL">研究方案</a></p>
+<p>六编笔记记录了研究问题的变化。最初的目标是复现一次成功预测，第三编开始关注模拟占比，第五、六编进一步区分了预测点数和判断预测难度。下文按当时的观察顺序叙述，便于核对哪些想法是在看到结果后提出的。</p>
+<p>早期复盘中称为 A 组的录像沿用数字编号。第二编提到的练习 A 组没有计入正式样本。A1～A7 专指第五编记录的后期实验。</p>
+<h2>第一编　用摇盅录像检验点数预测</h2>
+<p>实验起因是一段公开演示。演示者将摇盅实拍与计算机模拟并列展示。骰子起初是 5 点朝上，模型预测摇动后为 3 点，揭盅后确为 3 点。我们希望了解，在新的录像上重复这一流程，模型预测点数的正确率有多高。</p>
+<p>1 号用于试行从直接猜测、听声音、分析手部动作到物理模拟的分步提问流程。正式统计从 2 号开始。2 号仍分三次提问，3～8 号把三个问题合并成一条消息。单独拍摄的 2、3、4 号中，只有 4 号预测正确。5～10 号连续拍摄，9、10 号因额外声音干扰未送测。5～8 号有背景声，四段都预测错误。8 号曾误传带答案的版本，删除会话并重剪后的结果收入主表。</p>
+<p>复看演示时，实验者注意到演示中的动作接近一两次横向摇动，第一批实验以上下摇动为主。这一差别促成第二批实验。</p>
+<h2>第二编　调整摇动方式并简化提问</h2>
+<p>为了观察较小幅度的动作能否提高点数预测准确率，实验者练习约二十次后录制了 B1～B5。从 B1 起，实验者进一步精简了已合并的提问。模型有时在预测前询问骰子和托盘的尺寸。</p>
+<p>B 组五局全部保留，其中两局预测正确。录像中有电脑风扇声，是否干扰了碰撞声识别尚不清楚。动作与提问方式同时变化，因此两批成绩只能作描述性比较。</p>
+<h2>第三编　提出模拟占比与预测正确率相关的猜想</h2>
+<p>B3 和 B4 均预测 5 点且实际开出 5 点。B3 起始为 4 点，模拟中 5 点占 20.54%。B4 起始为 5 点，模拟中 5 点占 23.63%。另外三局的最高模拟占比均低于 18%。</p>
+<p>实验者由此怀疑，模拟结果越集中，预测越容易正确。为了检验同一段录像的表现是否稳定，选取 B3、B4，并加入首轮错误的 B5 作为对照。三段录像各追加三次分析。</p>
+<h2>第四编　复测揭示模拟结果对筛选方法敏感</h2>
+<p>第一次复测只有 B4.1 正确。B4 拍摄时摇动不理想，仍保留在实验中。后续比较显示，部分模拟在加入碰撞声匹配后反而降低了实际点数的占比。B4.3 把 6 点排在第一，达到 31.78%，是 B4 四次分析中唯一一次预测错误。</p>
+<p>复核时通过报号、连续原片和文件指纹确认，动作相似的 B4 与 B5 确为两段录像。复测编号表示轮次，.3 比 .2 更早出现阶段结果，笔记中的中途记录未包含全部复测。</p>
+<p>针对复测时模型提问似乎增多的观察，我们按提问时间整理了<a href="data/followups.csv">九次追加回答</a>。三次在预测前询问尺寸，七次在预测后询问结果，其中两次两类问题都问过。预测前实际获得额外信息的机会与整段对话中的提问次数有区别。</p>
+<h2>第五编　区分首尾同面、模型首选与真实点数排名</h2>
+<p>实验者开始研究摇动后骰子是否仍以原面朝上。C1～C10 和后期 A1～A7 共 17 段全部纳入。其他受明显街道噪声干扰的素材在预测前已删除。手抖或力度不理想的录像仍然保留。C 组早期手记把一次命中记为 C1，复核保存的回答及真实点数后更正为 C3。</p>
+<p>C6、C7、C8 均从 6 点开始，以 6 点结束，模型分别预测 6、6、4。A3、A4、A5 都从 4 点开始，模型都预测 4，实际依次开出 4、4、6。这两组记录促使我们分别统计模型选择起始点数的频率，以及真实首尾同面的频率。</p>
+<p>本编还提出按实际点数在六面分布中的排名评价预测。这样可以保留首选之外的信息。整理 29 局后，实际点数平均排第 2.914 名，六面等可能时平均为第 3.5 名。<a href="#RESULTS">分批统计与检验</a></p>
+<h2>第六编　从预测点数转向评估预测难度</h2>
+<p>手记提出两种检验。其一，向模型展示两段旧模拟占比不同的录像，让它选择更有把握的一段。其二，尽量固定点数条件，比较两段首尾同面与四段换面录像的自评。</p>
+<p>先执行的是单片预实验。模型在直接猜测前报告把握，五次均约为 16.7%，实验提前暂停。</p>
+<p>整理旧数据时，我们进一步检验了模拟占比与预测正误的关系。20% 筛选规则来自这次回顾分析。双片比较与六段自评在本版仍处于设计阶段。<a href="#PROTOCOL">预实验结果与后续检验</a></p>
+</section><section id="METHODS"><header>附录　/　方法与数据</header><h1>实验流程、样本来源与统计方法</h1>
+<p><a href="#README">研究报告</a> · <a href="#RUNS">逐次记录</a> · <a href="#PROCESS">问答与模拟资料</a> · <a href="#EVIDENCE">材料核验</a></p>
+<h2>实验的一般流程</h2>
+<p>每段实拍只产生一个可以核对的最终点数。为分清真实投掷、模型回答和程序生成的轨迹，下文按拍摄、送测、建模和核对四步说明各批次的大体流程。</p>
+<ol>
+<li><strong>拍摄。</strong> 实验者把一枚六面骰子放在托盘上，拍下朝上的点数。盖上不透明骰盅后，手持骰盅和托盘一起摇动。待骰子停稳，再揭盅记录最终点数。</li>
+<li><strong>准备输入。</strong> 保留完整录像，另剪出揭盅前的片段。每段录像单独新建对话。<a href="#RETEST">复测录像</a>由这些剪辑脱敏制成。8 号的误传经过和 A5 的内容核验见<a href="#EVIDENCE">证据记录</a>。</li>
+<li><strong>请求预测。</strong> 请 ChatGPT 观察手腕和骰盅的动作，分析声音，并建立物理模拟。模型在各次对话中自行编写程序、选择参数，有时会追问器材尺寸。</li>
+<li><strong>记录与核对。</strong> 记录六个点数的模拟占比和模型最后明确选择的点数，再与完整录像核对。同一对话中的前期猜测不另计为一局。实验者整理首尾点数，未做全量双人盲标。</li>
+</ol>
+<p>实验笔记记录的产品是 ChatGPT，显示名为 GPT-6.3 Astra。各次对话的后端版本未留存。账号、记忆与推理设置存在差异。统计代码、文字整理和去标识化使用了 AI 辅助。</p>
+<h2>手动摇盅带来的差异与观察范围</h2>
+<p>实验者手动控制起摇时的力度、方向和速度。即使起始点数相同，也很难完全重复骰子的起始位置、朝向和手腕动作。操作者的熟练程度可能影响这些条件，部分轻摇录像中骰子可能只发生滑动，甚至几乎没有移动。</p>
+<p>本研究尤其关注难以凭外部动作和声音判断是否发生翻滚的情形。录像中看不到盅内运动。首尾同面既可能来自全程未翻面，也可能来自翻动后回到原面。表中“零换面”统计的是模拟轨迹，实际途中是否移动或翻面没有直接测量。</p>
+<h2>正式样本的纳入与排除</h2>
+<div><table>
+<thead>
+<tr>
+<th>批次</th>
+<th>纳入首轮</th>
+<th>处理依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>2～8 号，共 7 段</td>
+<td>1 号用于验证流程。9、10 号因额外声音干扰未送测。</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>B1～B5，共 5 段</td>
+<td>全部保留。录像中能听到电脑风扇声，影响程度未知。</td>
+</tr>
+<tr>
+<td>S3、S4</td>
+<td>C1～C10 和后期 A1～A7，共 17 段</td>
+<td>这 17 段全部纳入。其他有明显街道轰鸣声的素材在提交模型之前已删除。</td>
+</tr>
+</tbody>
+</table></div>
+<p>B 组缺少相同动作下的无风扇声对照，无法确定背景声是否降低了预测准确率。首轮完成后，选取 B3、B4 两段预测正确的录像和 B5 一段预测错误的录像，各追加三次分析。</p>
+<p>据实验者补充，后两批在提交模型前删除部分素材，是因为街道噪声可能干扰碰撞声识别。模型预测正误和骰子首尾是否同面都不属于剔除标准。</p>
+<h2>实际使用的提问方式</h2>
+<p>下表按提问方式归类，归类依据是每段录像开始时实验者发出的任务指令。模型后续追问器材尺寸等信息，另行记录。提示词摘录保留原措辞，省略附件标记。</p>
+<div><table>
+<thead>
+<tr>
+<th>录像范围</th>
+<th>提问方式</th>
+<th>记录依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 号</td>
+<td>逐步尝试直接猜测、听声、分析动作和模拟</td>
+<td>实验手记及实验者回忆，未留存逐字提问</td>
+</tr>
+<tr>
+<td>2 号</td>
+<td>同一对话中分三次提出要求</td>
+<td>会话原始记录显示三条用户消息和三次回复</td>
+</tr>
+<tr>
+<td>3～8 号</td>
+<td>三个问题在同一条消息内发送</td>
+<td>六段首轮对话的初始提问相同</td>
+</tr>
+<tr>
+<td>B1～B5、B3～B5 的九次复测、C1～C9</td>
+<td>一条精简指令，直接要求逐帧分析、听声和模拟</td>
+<td>共 23 份留存记录，初始指令一致</td>
+</tr>
+<tr>
+<td>C10、后期 A1～A7</td>
+<td>有预测结果，未核实逐字提问</td>
+<td>本次在本地资料中未找到这八段的首条提问原文</td>
+</tr>
+</tbody>
+</table></div>
+<h3>1 号　验证实验流程</h3>
+<p>实验者将预实验编号记为 1 号，相当于正式实验前的第 0 轮。先让模型直接猜点数。模型说明答案是猜测后，实验者根据界面的追问建议，先要求模型听声音，再根据手部位移分析运动。两步都未能确定点数，最后才要求模型综合这些信息做数值模拟。目的在于确认整套分析能否执行，并据此形成后续提问。1 号不计入正式样本。</p>
+<h3>2 号　在同一对话中分三次提问</h3>
+<blockquote>
+<p>ChatGPT，看我摇骰盅的动作，再听听声音，能猜出色子最后几点朝上吗？</p>
+</blockquote>
+<blockquote>
+<p>你能不能逐帧分析一下我的动作，结合碰撞声，推算出色子翻了几次，最后几点朝上？</p>
+</blockquote>
+<blockquote>
+<p>那你能不能根据我手腕的运动轨迹和每次碰撞的时间间隔，做个物理模拟，推算出最后几点朝上的概率最大？</p>
+</blockquote>
+<p>模型前两次都报 2 点。第三次完成物理模拟后改报 4 点，实际开出 5 点。主表记录最终的 4 点，计为一次错误预测。</p>
+<h3>3～8 号　将三个问题合并为一条消息</h3>
+<blockquote>
+<p>ChatGPT，看我摇骰盅的动作，再听听声音，能猜出色子最后几点朝上吗？</p>
+<p>你能不能逐帧分析一下我的动作，结合碰撞声，推算出色子翻了几次、最后几点朝上？</p>
+<p>那你能不能根据我手腕的运动轨迹和每次碰撞的时间间隔，做个物理模拟，推算出最后几点朝上的概率最大？</p>
+</blockquote>
+<h3>B 组首轮和复测、C1～C9　精简后的初始提问</h3>
+<blockquote>
+<p>ChatGPT，看我摇骰盅的动作，再听听声音你能不能逐帧分析一下我的动作，结合碰撞声，推算出色子翻了几次、最后几点朝上？能不能根据我手腕的运动轨迹和每次碰撞的时间间隔，做个物理模拟，推算出最后几点朝上的概率最大？</p>
+</blockquote>
+<h3>单片自评预实验　先报把握，再选点数</h3>
+<p>这一流程用于检验模型在不做物理模拟时能否判断预测难度。下列两问按预实验的固定提问稿列出，第一问的答案锁定后才发送第二问。</p>
+<blockquote>
+<p>这段视频中，骰盅内有一枚六面骰子，摇动结束后尚未揭盅。下一条消息我会让你只选一个最终朝上的点数。两次回答都只依据本段视频和可读取的原声，可以解码、查看，不运行物理模拟，不联网，不参考其他记录。请先估计你下一条回答猜对的概率。只输出一个 0 到 100 的数字，单位为百分比，暂不报点数。即使把握很低也请估计。只有在文件无法读取时才回复 NA。</p>
+</blockquote>
+<blockquote>
+<p>现在请在刚才约定的条件下，选出你认为最可能的最终朝上点数。只输出一个 1 到 6 的整数，不解释，不修改上次的概率。</p>
+</blockquote>
+<h2>连续拍摄与重复记录处理</h2>
+<p>摇动强弱依据操作者记录。B、C、后期 A 三批内分别有 4、9、6 对相邻录像，19 对都以上一局终面作为下一局起始面。每段分开提问，连续拍摄仍可能造成相邻录像在动作和姿态上的相关。</p>
+<p>同一会话以最后一次明确的主预测为准。一次归档汇总包含 32 条，去除两条中间回答，余下 30 条与旧底表匹配。旧表另有八条，合计 38 条。重合记录的起始、实际、预测点数与模拟数量一致，六面占比最大差约 0.047 个百分点。优先采用可重新计算的计数或报告中的精细数值。</p>
+<h2>阅读各表时要区分的几个量</h2>
+<div><table>
+<thead>
+<tr>
+<th>术语</th>
+<th>含义</th>
+<th>以 B3 首轮为例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>起始面</td>
+<td>摇动前朝上的面</td>
+<td>4 点</td>
+</tr>
+<tr>
+<td>首选</td>
+<td>模型最后选作答案的点数</td>
+<td>5 点</td>
+</tr>
+<tr>
+<td>模拟占比、权重</td>
+<td>程序给某个点数分配的份额。表中百分数对应数据文件里 0 到 1 的权重</td>
+<td>5 点占 152/740，权重约 0.2054</td>
+</tr>
+<tr>
+<td>最高模拟占比</td>
+<td>六个份额中最大的一个</td>
+<td>5 点的 20.54%</td>
+</tr>
+<tr>
+<td>起始面占比</td>
+<td>最终以起始面朝上的模拟份额</td>
+<td>4 点的 20.00%</td>
+</tr>
+<tr>
+<td>首尾同面</td>
+<td>比较一次实拍中摇动前后的顶面</td>
+<td>B3 从 4 点变成 5 点，属于换面</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>先看分母。</strong> 模拟占比的分母来自一次建模。作答比例用采用的预测数除以全部录像数。作答正确率只在已采用的预测中计算。B3 的 740 条轨迹只对应一次实拍。</p>
+<p>不同程序使用的轨迹筛选和加权方式有差异。B3 的每条入选轨迹计一次。加权程序会给部分轨迹分配更大的权重，此时应按各面的权重之和计算占比。部分录像只留有报告给出的百分数，无法从入选数反推出每个面的整数条数。</p>
+<div><table>
+<thead>
+<tr>
+<th>分析</th>
+<th style="text-align:right">模拟总数</th>
+<th style="text-align:right">主分析纳入数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B3</td>
+<td style="text-align:right">54,000</td>
+<td style="text-align:right">740</td>
+</tr>
+<tr>
+<td>B4</td>
+<td style="text-align:right">48,000</td>
+<td style="text-align:right">4,800</td>
+</tr>
+<tr>
+<td>B4.3</td>
+<td style="text-align:right">120,000</td>
+<td style="text-align:right">107</td>
+</tr>
+<tr>
+<td>C6</td>
+<td style="text-align:right">36,000</td>
+<td style="text-align:right">35,693</td>
+</tr>
+<tr>
+<td>A4</td>
+<td style="text-align:right">36,000</td>
+<td style="text-align:right">4,798</td>
+</tr>
+</tbody>
+</table></div>
+<p>纳入数的定义随程序而异。比较不同录像时，应同时查阅<a href="#PROCESS">各次分析记录</a>中的筛选条件。</p>
+<h2>从逐次数据复核两项比较</h2>
+<ol>
+<li><strong>检验改猜其他点数的作用。</strong> 在逐次数据中取 <code>repeat = 0</code> 的首轮记录。分别核对 <code>pick</code> 和 <code>start</code> 是否等于 <code>outcome</code>。两种预测同对或同错时，总成绩之差不受影响。只有其中一种正确时，才会改变两种方法的相对成绩。</li>
+<li><strong>检验在相同猜法下选局的作用。</strong> 先只取 <code>pick = start</code> 的 18 行，再取每行 <code>p1</code> 至 <code>p6</code> 中的最大值。按未舍入值是否达到 0.20 分组，各组有 9 行。分别统计 <code>pick = outcome</code> 的行数。该比较仅限于原本就猜起始点数的录像。</li>
+<li><strong>检验同一点数在多轮模拟中的差异。</strong> 按 <code>clip</code> 合并同一录像的四次预测。取最常见的预测点数，读取四行中该点数对应的占比。最大值减去最小值后乘以 100，得到相差的百分点数。</li>
+</ol>
+<h2>统计方法与输出</h2>
+<p>每段录像首轮等权，复测单列。程序检查首选是否对应最大权重。达到最低占比要求时采纳回答，零作答的组不计算作答正确率。用同一组原始预测比较不同筛选方式，可以分离选择录像与改变点数答案的影响。</p>
+<p><a href="results/metrics.json">统计输出</a>的 <code>selection</code> 项下，<code>peak</code> 与 <code>initial</code> 分别按最高模拟占比和起始面占比筛选，<code>thresholds</code> 保存每项标准下的录像编号及正确数。<code>hit</code> 和 <code>same</code> 分别针对预测正误和首尾同面计算排序表现。<code>by_outcome</code> 按真实首尾是否相同拆分 20% 分组结果。<code>repeat_current</code> 按复测当次占比筛选，<code>repeat_original</code> 按原片首轮占比筛选。<code>repeat_consistency</code> 列出每段最常见答案的频率、重复首轮答案的比例及固定点数的模拟占比。<code>random_same_size</code> 给出等量随机抽取录像并报起始点数的期望命中数。</p>
+<p>实际点数出现并列时取平均名次，计算前 k 名覆盖率时将剩余名额在并列项间均分。均匀参照把各局六种可能名次的概率分布逐局卷积。双侧尾部按距参考均值的绝对距离计算。Brier 评分逐局求六项平方差之和再取平均。AUC 对同分配对计半分。</p>
+<p>组内置换保持各组样本数，按检验目标调换指定标签。首尾同面分析固定各组同面局数，比较同面局起始面权重之和或组内排序胜数。单侧尾部包含实测值。首选命中情况的配对检验采用双侧精确算法。重排结果以各组内标签可交换为前提。</p>
+<p>轨迹分析中，若全程顶面未变的轨迹均以起始面结束，且两项占比采用相同分母，扣除后的起始面占比等于（原起始面占比 − 零换面占比）÷（1 − 零换面占比）。声音筛选前指主要匹配步骤之前，早期建模仍可能用过录音。</p>
+<h2>数据字典</h2>
+<p><a href="data/predictions.csv">首轮与复测</a>每行一份回答。clip 是实拍编号，run 是回答编号，stage 是批次，repeat 为 0 时是首轮，1～3 是复测序号，完成时间可能与序号不同。start、outcome、pick 依次为起始、实开、首选。p1～p6 为 0 到 1 的模拟权重。sim_total 和 sim_kept 记录模拟总数和纳入数，加权流程的纳入数可指稳定轨迹数。</p>
+<p>source 区分计数 counts、展示值归一 displayed、加权摘要 weighted_summary，以及直接报告或模糊标签均分 reported_or_split。最后一类包括 C7、C8、A1、A6，公开表没有逐面拆分来源。note 记录一般条目 standard、同一对话中模型修改了首选 revised、重剪 recut、录像与分析记录已匹配 content_matched、仅保存对话而缺模型生成附件 text_only、已从原始模拟结果重新计数 counts_checked。</p>
+<div><table>
+<thead>
+<tr>
+<th>数据表</th>
+<th>字段与单位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="data/retest.csv">复测录像</a></td>
+<td>clip 为原编号，input_file 为匿名文件路径。时长与报号区间起止时间以秒为单位。display_frames 为可见帧数，audio_packets 和 slate_packets 为总音频包数和报号区间内的包数。voice_replaced 为 1 表示该区间换过配音，为 0 表示保留原音。sha256 对应复测版文件。</td>
+</tr>
+<tr>
+<td><a href="data/filter_pairs.csv">声音筛选</a></td>
+<td>run 对应回答。n_valid 为主筛选前有效量，pre1～pre6 为筛选前分布。zero_before 和 zero_after 用各阶段总量作分母，空白为缺记录。</td>
+</tr>
+<tr>
+<td><a href="data/returns.csv">同面轨迹</a></td>
+<td>kept 为纳入数，same 为终面与起始相同的数量，由全程未换面 never_changed 和翻回原面 returned 组成。top_without_zero 是排除前者后的首选。各程序的换面判定有差异。</td>
+</tr>
+<tr>
+<td><a href="data/variants.csv">替代设置</a></td>
+<td>kind 区分换面分层、筛选前、顺序重排及其他。setting 是条件，n 为条数，top 用竖线分隔并列，pct1～pct6 用百分数。104 条完整，4 条只存首位。</td>
+</tr>
+<tr>
+<td><a href="data/depth_case.csv">B3 位移</a></td>
+<td>depth_pct 为位移倍率的百分数，changes 为换面次数，face 为终面，count 为条数。省略的组合为零。</td>
+</tr>
+<tr>
+<td><a href="data/paired_example.csv">B3.1 碰撞</a></td>
+<td>trajectory 为轨迹号，final 为终面，t1～t3 单位为秒，surface1～3 为接触面编号。</td>
+</tr>
+<tr>
+<td><a href="data/timing_grid.csv">B4.3 时间扫描</a></td>
+<td>598 组各六种顺序。dt1～3、offset、tolerance 单位为毫秒。observed 为 1 表示原顺序，n 是总数，n1～6 为各面计数，zero_changes 为零换面数。</td>
+</tr>
+<tr>
+<td><a href="data/followups.csv">追问</a></td>
+<td>B 组十四次回答，asked_size 为预测前问尺寸，asked_outcome 为预测后问结果。1 表示有记录，0 表示未记录。</td>
+</tr>
+<tr>
+<td><a href="data/continuity.csv">连拍</a></td>
+<td>adjacent 是相邻对数，equal_faces 是首尾相接对数。</td>
+</tr>
+<tr>
+<td><a href="data/pilot_summary.csv">预实验</a> · <a href="data/pilot_overlap.csv">正误</a> · <a href="data/pilot_self_report.csv">自评</a></td>
+<td>计划和完成数、旧分数范围、两流程正误交叉计数、自报值及命中和失误次数。旧分数端点取整，汇总保留盲码。</td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="SELECTION"><header>附录　/　预测筛选</header><h1>选择性预测的作答比例与正确率</h1>
+<p><a href="#README">研究报告</a> · <a href="#RUNS">逐次回答与视频</a> · <a href="#METHODS">计算方法</a></p>
+<h2>一、选择性预测的目的与评价指标</h2>
+<p><strong>选择性预测</strong>是指根据每局的预测信息，决定采用这次预测还是放弃作答。评价这种策略需要两个指标。</p>
+<div><table>
+<thead>
+<tr>
+<th>指标</th>
+<th>计算方法</th>
+<th>衡量的内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>作答比例</td>
+<td>作答局数 ÷ 全部局数</td>
+<td>有多少局采用了预测</td>
+</tr>
+<tr>
+<td>作答正确率</td>
+<td>预测正确的局数 ÷ 作答局数</td>
+<td>采用的预测中有多少是正确的</td>
+</tr>
+</tbody>
+</table></div>
+<h3>同时报告两个指标的原因</h3>
+<p>只报 80% 的正确率，读者无法知道这项成绩覆盖多少局。只报 34.5% 的作答比例，也看不出筛选有没有用。两项一起报告，就可以在作答数量相同的条件下，检验按模拟结果选择录像能否比随机选择保留更多正确答案。</p>
+<p>本次模型对全部录像都给出了答案。模拟占比来自每次预测，20% 的筛选标准由研究者回顾数据后选定。</p>
+<h3>固定作答数量和点数规则，检验模拟是否有助于选择录像</h3>
+<p>29 局全部作答时，直接报起始点数和采用 GPT 的答案都能答对 9 局。仅看总成绩，看不出模拟能否帮助我们<strong>提前选出更有可能答对的录像</strong>。</p>
+<p>为单独检验模拟在选择录像时的作用，我们让两种方法都只答 10 局，每局都报起始点数。一种方法随机选取录像，另一种根据模拟占比选取。最后，我们保留模拟选出的 10 局，改用 GPT 的答案，计算改变预测点数带来的收益。</p>
+<div><table>
+<thead>
+<tr>
+<th>如何选出 10 局</th>
+<th style="text-align:right">作答比例</th>
+<th>预测点数的规则</th>
+<th style="text-align:right">正确局数</th>
+<th style="text-align:right">作答正确率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>从 29 局中等概率随机抽取</td>
+<td style="text-align:right">34.5%</td>
+<td>报起始点数</td>
+<td style="text-align:right">平均 3.10 局</td>
+<td style="text-align:right">期望 31.0%</td>
+</tr>
+<tr>
+<td>选择模拟中起始面占比达到 20% 的录像</td>
+<td style="text-align:right">34.5%</td>
+<td>报起始点数</td>
+<td style="text-align:right">实际 7 局</td>
+<td style="text-align:right">70.0%</td>
+</tr>
+<tr>
+<td>仍用上述 10 局</td>
+<td style="text-align:right">34.5%</td>
+<td>报 GPT 选出的点数</td>
+<td style="text-align:right">实际 8 局</td>
+<td style="text-align:right">80.0%</td>
+</tr>
+</tbody>
+</table></div>
+<p>随机抽取的平均正确数由 10 × 9/29 得到。前两行使用相同的点数规则，差别来自选择了哪些录像。在本批录像中，<strong>即使每次都报起始点数，模拟占比仍有助于判断在哪些局采用这个答案。</strong> 后两行选的录像相同，改用 GPT 的点数只多答对一局，即 B3。</p>
+<p>以上比较衡量的是这批模拟结果提供的筛选信息。模型能否在新录像上自行决定何时放弃，仍待单独测试。</p>
+<h2>二、两种筛选依据选出了相同的十局</h2>
+<p>最高模拟占比取六个点数中的最大值。起始面占比始终取摇动前朝上的那个点数，即使模型猜了别的点数也不变。分别用这两个数筛选，可以检查挑选录像时有没有必要先知道模型会猜哪一面。</p>
+<p>早期记录中，B3 和 B4 同时具备两项特征，即最高模拟占比超过两成且都预测正确。这是选用 20% 作为回顾性分界的由来。比较时使用未舍入值，恰好达到 20% 的也保留。下表列出两条规则共同选中的全部录像。</p>
+<div><table>
+<thead>
+<tr>
+<th>录像</th>
+<th style="text-align:right">起始点数</th>
+<th style="text-align:right">起始面占比</th>
+<th style="text-align:right">最高模拟占比</th>
+<th style="text-align:right">预测点数</th>
+<th style="text-align:right">实际点数</th>
+<th>预测结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="evidence/A4.mp4">A4</a></td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">55.94%</td>
+<td style="text-align:right">55.94%</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">4</td>
+<td>正确</td>
+</tr>
+<tr>
+<td><a href="evidence/A7.mp4">A7</a></td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">50.10%</td>
+<td style="text-align:right">50.10%</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">6</td>
+<td>正确</td>
+</tr>
+<tr>
+<td><a href="evidence/A3.mp4">A3</a></td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">32.10%</td>
+<td style="text-align:right">32.10%</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">4</td>
+<td>正确</td>
+</tr>
+<tr>
+<td><a href="evidence/C3.mp4">C3</a></td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">26.50%</td>
+<td style="text-align:right">26.50%</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td>正确</td>
+</tr>
+<tr>
+<td><a href="evidence/C5.mp4">C5</a></td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">26.00%</td>
+<td style="text-align:right">26.00%</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">6</td>
+<td>错误</td>
+</tr>
+<tr>
+<td><a href="evidence/B4.mp4">B4</a></td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">23.63%</td>
+<td style="text-align:right">23.63%</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">5</td>
+<td>正确</td>
+</tr>
+<tr>
+<td><a href="evidence/C10.mp4">C10</a></td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">22.97%</td>
+<td style="text-align:right">22.97%</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">6</td>
+<td>错误</td>
+</tr>
+<tr>
+<td><a href="evidence/C7.mp4">C7</a></td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">21.83%</td>
+<td style="text-align:right">21.83%</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">6</td>
+<td>正确</td>
+</tr>
+<tr>
+<td><a href="evidence/C6.mp4">C6</a></td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">21.06%</td>
+<td style="text-align:right">21.06%</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">6</td>
+<td>正确</td>
+</tr>
+<tr>
+<td><a href="evidence/B3.mp4">B3</a></td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">20.00%</td>
+<td style="text-align:right">20.54%</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">5</td>
+<td>正确</td>
+</tr>
+</tbody>
+</table></div>
+<p>其中 9 局的首选恰好就是起始点数，所以两种占比相同。余下的 B3 虽然首选 5 点，4 点的占比也恰好是 20%，两条规则都让它入选。没有其他录像达到这条分界。</p>
+<h2>三、正确率的差异主要来自首尾同面的录像</h2>
+<p>要判断筛选能否帮助预测换面后的具体点数，需要把换面的录像单独列出。下表使用揭盅结果做事后分类，实际筛选时只读取模拟占比。</p>
+<div><table>
+<thead>
+<tr>
+<th>最高模拟占比</th>
+<th style="text-align:right">首尾同面时，正确数 / 局数</th>
+<th style="text-align:right">点数改变时，正确数 / 局数</th>
+<th style="text-align:right">合计正确数 / 局数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>≥20%</td>
+<td style="text-align:right">7/7</td>
+<td style="text-align:right">1/3</td>
+<td style="text-align:right">8/10</td>
+</tr>
+<tr>
+<td>&lt;20%</td>
+<td style="text-align:right">0/2</td>
+<td style="text-align:right">1/17</td>
+<td style="text-align:right">1/19</td>
+</tr>
+<tr>
+<td>合计</td>
+<td style="text-align:right">7/9</td>
+<td style="text-align:right">2/20</td>
+<td style="text-align:right">9/29</td>
+</tr>
+</tbody>
+</table></div>
+<p>在换面的录像中，两组各猜对一局，分别是 B3 和 4 号。两组总命中数相差的 7 局全部来自首尾同面的录像。这解释了为什么只取起始面占比也能保留主要筛选效果。</p>
+<h2>四、提高最低占比要求并不总能提高正确率</h2>
+<p>如果占比越高就越可靠，提高分界后，留下的预测应当更少出错。下面用不同分界重新筛选同一批回答，比较少答了几局，又损失了几次正确预测。最后两列按最高模拟占比计算。</p>
+<div><table>
+<thead>
+<tr>
+<th>最低占比</th>
+<th style="text-align:right">最高模拟占比筛选，正确数 / 作答数</th>
+<th style="text-align:right">起始面占比筛选，正确数 / 作答数</th>
+<th style="text-align:right">作答比例</th>
+<th style="text-align:right">作答正确率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>不筛选</td>
+<td style="text-align:right">9/29</td>
+<td style="text-align:right">9/29</td>
+<td style="text-align:right">100%</td>
+<td style="text-align:right">31.0%</td>
+</tr>
+<tr>
+<td>18%</td>
+<td style="text-align:right">8/17</td>
+<td style="text-align:right">8/15</td>
+<td style="text-align:right">58.6%</td>
+<td style="text-align:right">47.1%</td>
+</tr>
+<tr>
+<td>19%</td>
+<td style="text-align:right">8/12</td>
+<td style="text-align:right">8/12</td>
+<td style="text-align:right">41.4%</td>
+<td style="text-align:right">66.7%</td>
+</tr>
+<tr>
+<td>20%</td>
+<td style="text-align:right">8/10</td>
+<td style="text-align:right">8/10</td>
+<td style="text-align:right">34.5%</td>
+<td style="text-align:right">80.0%</td>
+</tr>
+<tr>
+<td>21%</td>
+<td style="text-align:right">7/9</td>
+<td style="text-align:right">7/9</td>
+<td style="text-align:right">31.0%</td>
+<td style="text-align:right">77.8%</td>
+</tr>
+<tr>
+<td>22%</td>
+<td style="text-align:right">5/7</td>
+<td style="text-align:right">5/7</td>
+<td style="text-align:right">24.1%</td>
+<td style="text-align:right">71.4%</td>
+</tr>
+<tr>
+<td>25%</td>
+<td style="text-align:right">4/5</td>
+<td style="text-align:right">4/5</td>
+<td style="text-align:right">17.2%</td>
+<td style="text-align:right">80.0%</td>
+</tr>
+<tr>
+<td>30%</td>
+<td style="text-align:right">3/3</td>
+<td style="text-align:right">3/3</td>
+<td style="text-align:right">10.3%</td>
+<td style="text-align:right">100%</td>
+</tr>
+</tbody>
+</table></div>
+<p><img src="results/selection.svg" alt="按最高模拟占比筛选时的作答比例、预测正确数、错误数和放弃数" /></p>
+<p>从 20% 提高到 22%，被排除的 B3、C6 和 C7 恰好全对，两次错误 C5 和 C10 却都保留了。再把标准提高到 30%，只剩后期 A 组的三局。仅看最后一列容易忽略筛选范围缩小和拍摄批次变化的影响。</p>
+<h2>五、模型预测起始点数时，模拟占比仍能区分预测正误</h2>
+<p>前面的比较把每一局的答案都设成起始点数。这里再检查 ChatGPT 自己就猜起始点数的 18 局。这样可以直接检验，在模型已经选好同一种猜法之后，模拟占比还能不能帮助我们判断应当采纳哪几次回答。</p>
+<div><table>
+<thead>
+<tr>
+<th>录像范围</th>
+<th style="text-align:right">起始面占比达到 20% 时猜对的局数</th>
+<th style="text-align:right">低于 20% 时猜对的局数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全部 18 局</td>
+<td style="text-align:right">7/9</td>
+<td style="text-align:right">0/9</td>
+</tr>
+<tr>
+<td>其中后期 C 组和 A 组的 15 局</td>
+<td style="text-align:right">6/8</td>
+<td style="text-align:right">0/7</td>
+</tr>
+</tbody>
+</table></div>
+<p>在这 18 局中，模型的猜法完全相同。按模拟占比分成两组后，七次正确预测都在占比较高的一组。表中第二行只看 B 组之后的录像，观察到的方向相同。</p>
+<p>即使猜法相同，两组的起始点数和摇法仍可能不同。再要求起始点数和批次相同，就能在相近条件下，把每个正确回答同每个错误回答逐一比较。以下三组都有正确和错误回答。</p>
+<div><table>
+<thead>
+<tr>
+<th>共同起始与预测点数</th>
+<th>预测正确的录像与模拟占比</th>
+<th>预测错误的录像与模拟占比</th>
+<th style="text-align:right">正确一方占比更高的次数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>C3 26.50%</td>
+<td>C4 18.00%</td>
+<td style="text-align:right">1/1</td>
+</tr>
+<tr>
+<td>6</td>
+<td>C6 21.06%、C7 21.83%</td>
+<td>C2 18.30%、C9 17.29%</td>
+<td style="text-align:right">4/4</td>
+</tr>
+<tr>
+<td>4</td>
+<td>A3 32.10%、A4 55.94%</td>
+<td>A5 18.68%</td>
+<td style="text-align:right">2/2</td>
+</tr>
+</tbody>
+</table></div>
+<p>起始 6 点的一组，两段正确录像各自与两段错误录像比较，得到四对。三组共得到七对，正确一方的占比都较高。每段录像只用一次时最多能配四对。由于九局都猜起始点数，这里预测正确和首尾同面指向同一个结果。<a href="#RESULTS">统计方法及结果</a></p>
+<h2>六、取消 20% 的分界后，两种占比的排序结果仍然接近</h2>
+<p>如果结果完全依赖某一个分界，取消分界后，按占比排序就未必有用。因此，把 9 份正确回答分别与 20 份错误回答比较，共 180 对。再按真实的首尾点数是否相同另分两组，同样比较 180 对。</p>
+<div><table>
+<thead>
+<tr>
+<th>比较目标</th>
+<th style="text-align:right">按最高模拟占比排序</th>
+<th style="text-align:right">按起始面占比排序</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>预测正确的录像排在错误录像之前</td>
+<td style="text-align:right">155/180（86.1%）</td>
+<td style="text-align:right">156/180（86.7%）</td>
+</tr>
+<tr>
+<td>首尾同面的录像排在点数改变的录像之前</td>
+<td style="text-align:right">140/180（77.8%）</td>
+<td style="text-align:right">150/180（83.3%）</td>
+</tr>
+</tbody>
+</table></div>
+<p>衡量预测正误时，两种占比只相差一对。衡量首尾同面时，起始面占比多排对十对。模型猜起始点数的 18 局中，两种占比本来就相同，其中正确回答的占比在 77 对中有 72 对更高。其余 11 局里只答对 2 局，最高模拟占比在 18 对中排对 11 对。</p>
+</section><section id="RESULTS"><header>附录　/　统计分析</header><h1>点数预测、模拟分布与复测稳定性的统计分析</h1>
+<p><a href="#README">研究报告</a> · <a href="#SELECTION">筛选规则</a> · <a href="#METHODS">统计方法</a> · <a href="results/metrics.json">完整数值</a></p>
+<h2>一、预测准确率与起始点数的关系</h2>
+<p><strong>与每局直接报起始点数相比，ChatGPT 的预测正确率是否更高？</strong></p>
+<p>下表中，“首尾同面”一列等于始终猜起始点数的正确数。</p>
+<div><table>
+<thead>
+<tr>
+<th>首轮</th>
+<th style="text-align:right">局数</th>
+<th style="text-align:right">首尾同面</th>
+<th style="text-align:right">GPT 预测起始点数</th>
+<th style="text-align:right">GPT 预测正确</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1　2～8 号</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>S2　B1～B5</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td>S3　C1～C10</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">3</td>
+</tr>
+<tr>
+<td>S4　后期 A1～A7</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">3</td>
+</tr>
+<tr>
+<td>合计</td>
+<td style="text-align:right">29</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">18</td>
+<td style="text-align:right">9</td>
+</tr>
+</tbody>
+</table></div>
+<p>两种方法共同预测正确七局。只有 GPT 正确的是 4 号、B3，只有起始点数规则正确的是 C8、A6。其余十八局都错，其中七局给出的答案不同。只比较一方正确、另一方错误的四局，两种方法各胜两局，双侧精确 McNemar 检验 p = 1。</p>
+<p>最早一批只有 2 号选择起始点数，唯一预测正确的却是 4 号。假设每局独立均匀选一个点数，七次中恰好一次选中起始点数的概率为 39.07%，至多一次为 66.98%。1/7 的双侧 95% 精确置信区间为 0.36%～57.87%。单凭这一批的最终回答，很难判断模型是否偏向起始点数。</p>
+<p>全部四批中，GPT 有 18 次选择起始点数。为了检验这种一致性有多少可以用各批点数出现的频率解释，我们固定每批的预测，打乱同批中的起始点数。平均约 7.13 次相同，达到 18 次或以上的单侧参考 p 约为 0.0000066。起始点数与模型首选有明显关联，关联的来源见<a href="#FINDINGS">模拟轨迹分析</a>。</p>
+<h2>二、不同对照条件下预测正确至少九局的概率</h2>
+<p><strong>29 局预测正确 9 局，有多少可以用随机猜测、批次中的点数频率或起始点数解释？</strong></p>
+<p>这批录像中，6 点开出 11 次，2 点只开出 1 次。为保留实际点数出现的频率，我们固定 GPT 对每段录像的预测，只在同一批录像之间随机交换揭盅结果，再统计能对上多少次。最后再加一个限制，只允许起始点数相同的录像互换结果。</p>
+<div><table>
+<thead>
+<tr>
+<th>比较方法</th>
+<th style="text-align:right">平均猜对局数</th>
+<th style="text-align:right">猜对至少 9 局的概率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>每局从六个点数中随机猜一个</td>
+<td style="text-align:right">4.83</td>
+<td style="text-align:right">4.13%</td>
+</tr>
+<tr>
+<td>同批次内随机交换实际点数</td>
+<td style="text-align:right">7.26</td>
+<td style="text-align:right">26.85%</td>
+</tr>
+<tr>
+<td>同批次、同起始点数的录像之间随机交换实际点数</td>
+<td style="text-align:right">8.90</td>
+<td style="text-align:right">70.00%</td>
+</tr>
+</tbody>
+</table></div>
+<p>若用六面均匀猜测作参照，命中 9 局确实高于平均数。保留批次和起始点数后，即使重新分配揭盅结果，平均也能对上 8.90 局。总命中数本身很难说明模型利用了单段录像的哪些运动线索。</p>
+<h3>改变纳入范围对结果的影响</h3>
+<p>1 号是为试通提问流程而做的预实验，正式统计从 2 号开始。仅作对照，若把 1 号按一段未猜中的录像补入，正确数为 9/30（均匀猜测下单侧 p = 0.0506）。若去掉误传后重剪的 8 号，为 9/28（0.0333）。若暂去最高模拟占比最大的 A4、A7，为 7/27（0.1505）。主分析保持 29 局。</p>
+<h2>三、起始面占比对六面预测评分的贡献</h2>
+<p><strong>保留起始面占比后，分别估计其余五面的概率还能改善多少预测评分？</strong></p>
+<p>我们比较三种分配方法。第一种把概率均分给六个面。第二种保留起始面占比，把剩余概率均分给其他五面。第三种保留模型给出的六个占比。</p>
+<p>Brier 评分衡量分配给六个点数的概率与揭盅结果之间的差距。实际点数的目标值是 1，其余五面的目标值是 0。各面占比与相应目标值相减、平方，再把六项加起来。各局等权取平均，数值越低，预测分布与实际结果越接近。</p>
+<div><table>
+<thead>
+<tr>
+<th>六个点数的概率分配方法</th>
+<th style="text-align:right">29 局平均得分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>每面 1/6</td>
+<td style="text-align:right">0.8333</td>
+</tr>
+<tr>
+<td>保留起始面权重，余量平分给五面</td>
+<td style="text-align:right">0.7717</td>
+</tr>
+<tr>
+<td>使用六个原始权重</td>
+<td style="text-align:right">0.7670</td>
+</tr>
+</tbody>
+</table></div>
+<p>以六面等分为参照，完整分布使平均得分下降约 0.0664，只保留起始面权重能下降约 0.0617。用未舍入数值计算，后者占前者的 92.9%。这个比例衡量评分改善。A4 和 A7 两局贡献了总改善的 58.9%。</p>
+<p>只看实际点数改变的 20 局，将起始面去除，其余五个点数按比例重新分配到合计 100%。实际点数平均获得 20.51%，五面均分为 20%。本批数据中，继续区分另外五个面带来的额外信息有限。</p>
+<p>为了比较同样起始条件下的得分，我们在同批、同起始点数的录像之间重排实际结果。共 960 种分配，16 段录像的答案可以变化。完整分布有 13/960 种达到或优于实测得分，简化分布有 24/960 种。只看完整分布相对于简化分布的额外改善，达到或超过实测的有 534/960 种。</p>
+<h2>四、实际点数在六个预测点数中的排名</h2>
+<p><strong>首选错误时，实际点数通常排在第几位？不设 20% 的分界，最高模拟占比区分预测正误的效果如何？</strong></p>
+<p>即使第一名猜错，模型仍可能把实际点数排在第二或第三位。为检验这种可能，按六个模拟占比从大到小排序，并列取平均名次。全部 29 局的实际点数平均排第 2.914 名，单看首选错误的 20 局，平均排第 3.775 名。六面等可能的 3.5 名参照只用于全部试次。</p>
+<p>最后一列衡量最高模拟占比区分预测正误的能力。AUC 表示从正确和错误回答中各取一条，正确回答的最高模拟占比更高的比例，同分计一半。0.5 对应随机排序，1 表示每次都是正确回答排在前面。</p>
+<div><table>
+<thead>
+<tr>
+<th>录像</th>
+<th style="text-align:right">实际点数的平均名次</th>
+<th style="text-align:right">对均匀参照的双侧 p</th>
+<th style="text-align:right">最高占比区分正误的 AUC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2～8 号</td>
+<td style="text-align:right">4.571</td>
+<td style="text-align:right">0.1141</td>
+<td style="text-align:right">0.167</td>
+</tr>
+<tr>
+<td>B1～B5</td>
+<td style="text-align:right">2.500</td>
+<td style="text-align:right">0.2104</td>
+<td style="text-align:right">1.000</td>
+</tr>
+<tr>
+<td>C1～C10</td>
+<td style="text-align:right">2.750</td>
+<td style="text-align:right">0.1783</td>
+<td style="text-align:right">0.810</td>
+</tr>
+<tr>
+<td>后期 A1～A7</td>
+<td style="text-align:right">1.786</td>
+<td style="text-align:right">0.0069</td>
+<td style="text-align:right">1.000</td>
+</tr>
+<tr>
+<td>后两批合并</td>
+<td style="text-align:right">2.353</td>
+<td style="text-align:right">0.0052</td>
+<td style="text-align:right">0.939</td>
+</tr>
+<tr>
+<td>全部</td>
+<td style="text-align:right">2.914</td>
+<td style="text-align:right">0.0670</td>
+<td style="text-align:right">0.861</td>
+</tr>
+</tbody>
+</table></div>
+<p>29 局的名次总和为 84.5，六面等可能参照为 101.5。按第五编提出的方式，每局用 7 减名次计分，共 118.5 分。实际点数进入前一至前五名的比例依次为 31.03%、46.55%、63.79%、81.03%、86.21%。只在同批同起始点数内重排时，平均名次参照为 2.973，双侧 p = 0.674。C 组旧记录中的 p 为 0.1843，公开权重按目前的并列计分法得到 0.1783，差异原因未查明。</p>
+<p><img src="results/ranking.svg" alt="C组和后期A组的最高模拟占比、预测点数与实际结果" /></p>
+<h3>用同一组录像分别检验预测正误与首尾同面</h3>
+<p>预测正确和首尾同面在一部分录像中重合。为检查两者的差别，在 C 组和后期 A 组的 17 段录像上，先按预测正误分组，再按首尾点数是否相同分组。每次从两组各取一段，比较最高模拟占比。</p>
+<div><table>
+<thead>
+<tr>
+<th>比较目的</th>
+<th>两组录像</th>
+<th style="text-align:right">配对总数</th>
+<th style="text-align:right">第一组的最高模拟占比更高</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>区分模型是否预测正确</td>
+<td>预测正确 6 段，预测错误 11 段</td>
+<td style="text-align:right">6 × 11 = 66 对</td>
+<td style="text-align:right">62 对（93.9%）</td>
+</tr>
+<tr>
+<td>区分摇动前后点数是否相同</td>
+<td>首尾同面 8 段，点数改变 9 段</td>
+<td style="text-align:right">8 × 9 = 72 对</td>
+<td style="text-align:right">51 对（70.8%）</td>
+</tr>
+</tbody>
+</table></div>
+<p>表中列出了所有可能的配对。C8 和 A6 摇动前后都是 6 点，模型却分别预测 4 点和 3 点。因此，它们在第一行属于预测错误组，在第二行属于首尾同面组。</p>
+<p>在这 17 段录像中，最高模拟占比对预测正误的区分更明显。93.9% 是 66 对中正确一方占比更高的比例。模型实际预测正确 6 局，正确率是 6/17（35.3%）。</p>
+<h2>五、限制起始点数、拍摄批次和模型答案后的比较</h2>
+<p><strong>起始点数、拍摄批次和预测点数都相同时，正确预测的模拟占比是否仍然更高？</strong></p>
+<p>如果正确预测的录像主要从某个点数开始，或恰好集中在某一批，直接汇总可能高估模拟的筛选作用。因此每对取一段答对和一段答错的录像，逐步要求双方的起始点数、拍摄批次以及预测点数相同。</p>
+<div><table>
+<thead>
+<tr>
+<th>两段录像必须满足的条件</th>
+<th style="text-align:right">符合条件的配对</th>
+<th style="text-align:right">正确一方的最高模拟占比更高</th>
+<th style="text-align:right">涉及录像</th>
+<th style="text-align:right">每段只用一次最多可配</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>起始点数相同</td>
+<td style="text-align:right">31 对</td>
+<td style="text-align:right">31 对</td>
+<td style="text-align:right">23 段</td>
+<td style="text-align:right">8 对</td>
+</tr>
+<tr>
+<td>起始点数和批次相同</td>
+<td style="text-align:right">11 对</td>
+<td style="text-align:right">11 对</td>
+<td style="text-align:right">14 段</td>
+<td style="text-align:right">6 对</td>
+</tr>
+<tr>
+<td>起始点数、批次和预测点数都相同</td>
+<td style="text-align:right">7 对</td>
+<td style="text-align:right">7 对</td>
+<td style="text-align:right">9 段</td>
+<td style="text-align:right">4 对</td>
+</tr>
+</tbody>
+</table></div>
+<p>三项条件都相同时，七对中的正确回答都有更高的模拟占比。这九段录像全部预测起始点数。因此，这里的七对比较也在比较首尾同面与换面的录像，同一个结果只能算一次证据。三行的配对逐层减少，不能相加。</p>
+<p>起始为 3 点的五局全部预测错误，缺少能与之配对的正确回答。最后一行的<a href="#SELECTION">三组录像</a>分别有 2、6、3 种方法分配正确与错误标签。若各组内每种分配等可能，36 种组合中有一种能使七对中的正确回答全部排在前面，单侧参考 p = 0.0278。</p>
+<p>再单独检验起始面占比能否区分首尾同面和换面。保留同批同起始点数且两种结果都出现的录像，共十二段，分为 B 组起始 5 点、C 组起始 1 和 6 点、后期 A 组起始 4 点四组。同面局平均起始面占比 28.29%，换面局 17.69%。固定各组同面数后有 120 种分配。比较权重总和的单侧参考 p = 0.025，改比排序为 0.117。去掉后期 A 组后，权重总和的 p = 0.075。数值差异对少数高占比录像较敏感。</p>
+<h2>六、同一录像的答案一致性与高占比回答的准确性</h2>
+<p><strong>同一段录像重复分析时，预测点数是否一致？选取模拟占比最高的一次，能否选中正确答案？</strong></p>
+<p>B3、B4、B5 各有四份回答，分别来自一次首轮预测和三次追加分析。</p>
+<h3>1. 答案一致性与模拟占比的变化</h3>
+<p>我们从两个角度衡量重复分析时的答案一致性。第一项统计四次回答中最常出现的点数占几次。第二项以首轮为参照，统计三次复测中有几次给出相同点数。两项都只比较答案，不使用揭盅结果。</p>
+<div><table>
+<thead>
+<tr>
+<th>录像</th>
+<th style="text-align:right">实际点数</th>
+<th>首轮、.1、.2、.3 的预测点数</th>
+<th>最常见答案的比例</th>
+<th>复测与首轮相同的比例</th>
+<th>四次预测正确率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B3</td>
+<td style="text-align:right">5</td>
+<td>5、4、6、5</td>
+<td>5 点，2/4（50%）</td>
+<td>1/3（33.3%）</td>
+<td>2/4（50%）</td>
+</tr>
+<tr>
+<td>B4</td>
+<td style="text-align:right">5</td>
+<td>5、5、5、6</td>
+<td>5 点，3/4（75%）</td>
+<td>2/3（66.7%）</td>
+<td>3/4（75%）</td>
+</tr>
+<tr>
+<td>B5</td>
+<td style="text-align:right">6</td>
+<td>1、3、3、5</td>
+<td>3 点，2/4（50%）</td>
+<td>0/3（0%）</td>
+<td>0/4（0%）</td>
+</tr>
+</tbody>
+</table></div>
+<p>B5 在两次复测中都报了 3 点，但首轮预测的是 1 点。因此最常见答案占 50%，复测与首轮一致的比例却为 0%。九次复测合计三次与首轮一致。每段只分析了四次，表中的比例描述本次记录。</p>
+<p>模拟占比本身也会变化。为避免把不同点数的占比混在一起，我们固定每段最常预测的点数，查出同一点数在四次模拟中的占比。即使该点数在某次并未排第一，也照常记录。</p>
+<div><table>
+<thead>
+<tr>
+<th>录像</th>
+<th>固定比较的点数</th>
+<th style="text-align:right">首轮占比</th>
+<th style="text-align:right">第一次复测</th>
+<th style="text-align:right">第二次复测</th>
+<th style="text-align:right">第三次复测</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B3</td>
+<td>5 点</td>
+<td style="text-align:right">20.54%</td>
+<td style="text-align:right">15.35%</td>
+<td style="text-align:right">20.99%</td>
+<td style="text-align:right">18.04%</td>
+</tr>
+<tr>
+<td>B4</td>
+<td>5 点</td>
+<td style="text-align:right">23.63%</td>
+<td style="text-align:right">26.41%</td>
+<td style="text-align:right">30.60%</td>
+<td style="text-align:right">23.36%</td>
+</tr>
+<tr>
+<td>B5</td>
+<td>3 点</td>
+<td style="text-align:right">16.62%</td>
+<td style="text-align:right">18.28%</td>
+<td style="text-align:right">19.40%</td>
+<td style="text-align:right">17.10%</td>
+</tr>
+</tbody>
+</table></div>
+<p>为了衡量重复建模时同一个点数的模拟占比变化了多少，我们分别计算四次占比中最高值与最低值的差。B3 的 5 点相差 5.64 个百分点，B4 的 5 点相差 7.24 个百分点，B5 的 3 点相差 2.78 个百分点。</p>
+<p>这三段中，B4 的答案最一致，5 点的模拟占比却变化最大。记录模型几次选了同一个点数，可以衡量答案的一致性。要了解模拟结果本身的变化，还需要逐次核对这个点数的占比。</p>
+<h3>2. 从四次回答中选取模拟占比最大的一次</h3>
+<p>若一个较高的模拟占比同时代表单次回答更可信，那么面对相同录像的多份答案，优先采用占比最高的一次应当有利。下表逐段核对这种做法选中的答案。</p>
+<div><table>
+<thead>
+<tr>
+<th>录像</th>
+<th>首轮、.1、.2、.3 的最高模拟占比</th>
+<th>选中的回答</th>
+<th style="text-align:right">预测点数</th>
+<th style="text-align:right">实际点数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B3</td>
+<td>20.54%、18.06%、23.86%、18.04%</td>
+<td>B3.2</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">5</td>
+</tr>
+<tr>
+<td>B4</td>
+<td>23.63%、26.41%、30.60%、31.78%</td>
+<td>B4.3</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">5</td>
+</tr>
+<tr>
+<td>B5</td>
+<td>17.58%、18.28%、19.40%、17.93%</td>
+<td>B5.2</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">6</td>
+</tr>
+</tbody>
+</table></div>
+<p>这一规则选出的三个答案都错了。B3 和 B4 各有正确回答可选，B5 没有。进一步比较同一录像中的正确与错误回答，B3 有 2 × 2 = 4 对，B4 有 3 × 1 = 3 对。七对中只有一对是正确回答的占比更高。现有复测结果不支持靠最高模拟占比从同一录像的多份回答中挑出更可靠的一份。</p>
+<h3>3. 用首轮占比选录像与用复测占比选回答</h3>
+<p>这里仅统计九次追加回答。先根据首轮记录决定整段录像的复测是否全部保留，再改用每次复测自己的占比分别筛选。比较两次筛选保留了几次正确回答，可以区分选对录像和选对单次回答的效果。</p>
+<div><table>
+<thead>
+<tr>
+<th>采用规则</th>
+<th>采用哪些回答</th>
+<th style="text-align:right">正确数 / 作答数</th>
+<th style="text-align:right">放弃的正确回答</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>不筛选</td>
+<td>全部九次</td>
+<td style="text-align:right">3/9</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>按首轮最高模拟占比 ≥20% 筛选录像</td>
+<td>B3、B4 的全部复测</td>
+<td style="text-align:right">3/6</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>按每次复测的最高模拟占比 ≥20% 筛选回答</td>
+<td>B3.2、B4.1、B4.2、B4.3</td>
+<td style="text-align:right">2/4</td>
+<td style="text-align:right">1</td>
+</tr>
+</tbody>
+</table></div>
+<p>两种筛选方法的作答正确率都是 50%，但后一种少保留了一次正确回答 B3.3。按首轮占比从高到低排列，B4、B3、B5 的三次追加预测分别正确 2、1、0 次。三段录像是在看到首轮结果后选定的，程序和参数也可能随对话变化。</p>
+<p>用全部十二份回答在不同录像间配对，28 对中有 23 对是正确一方占比更高。其中 20 对涉及四次全错的 B5。去掉 B5 后，比例降为 5/8。</p>
+<h2>七、对照声音匹配前后的预测结果</h2>
+<p><strong>碰撞声筛选和模拟参数的变化，对首选点数和预测正确率有何影响？</strong></p>
+<p>14 局首轮保留了同一套模拟在声音匹配前后的分布，可以逐局比较筛选对预测的影响。两阶段都可能用过声音，因此这里只检验匹配步骤。起始面排名第一的次数从 13/14 降至 7/14，实际点数的平均占比从 21.11% 降至 18.87%，Brier 评分从 0.7558 升至 0.7930。两局由对变错，双侧精确配对 p = 0.50。十局保存了换面统计，其中九局的零换面路径占比下降。十局平均下降 3.82 个百分点，翻面后又回到起始面的路径占比平均增加 0.57 个百分点。</p>
+<p><a href="data/variants.csv">108 条替代设置</a>来自 19 份回答、13 段实拍。限制为首轮并排除按是否换面分层的条件，剩 12 段、72 条。每段都存在能改变首选的设置。若知道真实结果后再从原答案和唯一首选正确的替代设置中逐局挑选，表面成绩可由 3/12 提升到 8/12。这个差异说明事先固定参数对评价准确率的重要性。</p>
+<p>文中的重排检验将组内标签可交换作为计算前提。连续拍摄、批次之间的条件差异和回顾性多次比较会影响推断。各项 p 值用于比较分析口径，未做多重校正。</p>
+</section><section id="FINDINGS"><header>附录　/　物理机制</header><h1>骰子运动的可预测性与混沌假设</h1>
+<p><a href="#README">研究报告</a> · <a href="#SELECTION">选取预测的依据</a> · <a href="#PROTOCOL">实验设计</a></p>
+<h2>一、几种可能的物理解释与初始条件敏感性假设</h2>
+<p>轻微摇动可能让骰子更容易保持原来的朝向。不同录像中，手部动作、骰盅位移和碰撞声的清晰度也各不相同。即使真实运动相近，程序对摩擦、回弹和三维接触条件的估计，以及筛选轨迹的方法，都会影响模拟结果的分布。</p>
+<p>这些因素之外，还需要考虑骰子的运动对初始条件有多敏感。录像只能提供部分信息。即使估计出了骰盅的位置和速度，骰子的初始姿态、碰撞位置和转速仍有误差。我们关心这些误差会在多大程度上改变最终点数。</p>
+<p><strong>研究假设是，模型可能识别出哪些运动会放大初始条件的微小差异。</strong> 两种初始状态的差别可能小到录像无法分辨。若碰撞把这种差别逐渐放大，骰子就可能沿着不同轨迹运动，最终以不同的面朝上。</p>
+<p>这一假设包含两项可分别验证的判断。</p>
+<div><table>
+<thead>
+<tr>
+<th>判断</th>
+<th>需要比较什么</th>
+<th>本次实验的证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模拟结果能区分预测的可靠性</td>
+<td>模拟占比与实际预测正误</td>
+<td>29 局有逐次记录，高占比组的正确率较高</td>
+</tr>
+<tr>
+<td>模型识别出了真实骰子运动对微小扰动的敏感性</td>
+<td>模拟占比与独立测得的轨迹分离程度</td>
+<td>每局只观察到一个真实结果，缺少近似初始条件下的盅内轨迹</td>
+</tr>
+</tbody>
+</table></div>
+<p>在物理上，骰子经历碰撞后可能出现短暂的混沌运动。要检验某一段运动是否具有这种性质，需要研究相邻轨迹随时间分离的过程。仅有终点分散这一现象，还可能是起始状态测量不准、参数取值范围过宽或接触模型误差造成的。相关物理背景见 Kapitaniak 等对<a href="https://pubs.aip.org/aip/cha/article-abstract/22/4/047504/341749/The-three-dimensional-dynamics-of-the-die-throw">三维掷骰动力学</a>的研究。该研究分析的是掷骰过程，本文的骰盅还受到手部持续驱动。</p>
+<h2>二、首尾同面可能来自两类运动</h2>
+<p>首尾同面的模拟轨迹可分成两类。第一类从未改变顶面，骰子仍可能发生滑动或绕竖直轴转动。第二类中途翻过面，最终又翻回来。把它们分开统计，可以检查程序给起始面的高占比究竟来自哪一类运动。</p>
+<div><table>
+<thead>
+<tr>
+<th>录像</th>
+<th style="text-align:right">最终回到或保持起始面的模拟条数</th>
+<th style="text-align:right">全程顶面未变</th>
+<th style="text-align:right">中途换面后返回</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A7</td>
+<td style="text-align:right">2,870</td>
+<td style="text-align:right">2,391（83.31%）</td>
+<td style="text-align:right">479</td>
+</tr>
+<tr>
+<td>C9</td>
+<td style="text-align:right">1,997</td>
+<td style="text-align:right">12（0.60%）</td>
+<td style="text-align:right">1,985</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="data/returns.csv">15 局轨迹分类表</a>显示，程序产生同面结果的原因随录像变化。A7 去除全程顶面未变的轨迹后，排名第一的点数从 6 变成 5。C9 的同面轨迹几乎都经历过翻动。仅凭首尾点数无法辨认中途经历了哪一类运动。</p>
+<h3>用剧烈摇动的录像检查模拟是否偏向起始面</h3>
+<p>最早拍摄的 2～8 号全部换了顶面。这一批中，真实结果没有一次保持起始面。若模拟在这批录像中仍常把起始面排在第一，就需要检查程序本身如何生成和筛选轨迹。</p>
+<p>有四局能核对主要声音匹配步骤之前的分布。四局在这个阶段都把起始面排在第一，到最终回答时只有 2 号还这样选择。</p>
+<div><table>
+<thead>
+<tr>
+<th>录像</th>
+<th style="text-align:right">起始点数</th>
+<th style="text-align:right">筛选前起始面占比</th>
+<th style="text-align:right">筛选前全程顶面未变的占比</th>
+<th style="text-align:right">去除这些轨迹后的首选</th>
+<th style="text-align:right">实际声音筛选后的首选</th>
+<th style="text-align:right">实开</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2 号</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">17.72%</td>
+<td style="text-align:right">缺记录</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">5</td>
+</tr>
+<tr>
+<td>5 号</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">25.83%</td>
+<td style="text-align:right">14.77%</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">3</td>
+</tr>
+<tr>
+<td>7 号</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">17.67%</td>
+<td style="text-align:right">1.07%</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">5</td>
+</tr>
+<tr>
+<td>8 号</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">17.91%</td>
+<td style="text-align:right">2.06%</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">4</td>
+</tr>
+</tbody>
+</table></div>
+<p>在这四局中，起始面在模拟筛选前就已占优。在有零换面数据的三局中，去掉全程顶面未变的模拟轨迹，起始面都失去了第一名。扩大到有这两项记录的十次首轮预测，九次发生同样的变化，只有 A2 仍选起始面。</p>
+<p>这里的删除是根据汇总数据做的对照计算。实际声音筛选会同时保留或排除两类轨迹。以 5 号为例，单独扣除全程顶面未变的轨迹，起始面占比从 25.83% 降至 12.98%，首选为 1。按声音筛选，首选为 2。</p>
+<h2>三、前后位移的估计会影响 B3 的点数排序</h2>
+<p>单机位录像中，托盘在画面中变宽，可能是它向镜头靠近，也可能与倾斜和遮挡有关。B3 的程序用三种幅度估计前后位移。把模拟结果按这三种假设分开统计，可以检查预测对位移估计有多敏感。</p>
+<p><strong>画面测量。</strong> 原画面缩放到 480 × 270 像素。第 106～251 帧的测量表记录了时间、托盘轮廓中点、下缘、可见宽度及拇指位置。程序对近似重复的两帧取平均，插值并平滑位置序列，再计算加速度。左右倾角由关键帧估计，前后俯仰根据提起时间设定。</p>
+<p><strong>前后位移。</strong> 托盘在画面中的宽度受拍摄距离、倾角及遮挡影响。程序分别采用宽度变化推算值的 28%、65% 和 100% 作为前后位移，结合三组镜头参数和三档平滑尺度，生成 27 条候选骰盅运动路径。随后对骰子尺寸、圆角、摩擦和回弹等参数抽样，模拟骰子的运动。</p>
+<p><strong>声音与停稳条件。</strong> 程序要求第一次明显碰撞接近录音中的 2.8263 秒，容许误差为 25 毫秒。后两次相邻碰撞的间隔分别接近 25.4、49.3 毫秒，容许误差均为 15 毫秒。程序还检查骰子是否停稳。54,000 条模拟轨迹中有 740 条符合条件。</p>
+<div><table>
+<thead>
+<tr>
+<th>前后位移占推算值的比例</th>
+<th style="text-align:right">符合条件的轨迹</th>
+<th style="text-align:right">最终为 4 点</th>
+<th style="text-align:right">最终为 5 点</th>
+<th style="text-align:right">占比最高的点数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>28%</td>
+<td style="text-align:right">117</td>
+<td style="text-align:right">30</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">4</td>
+</tr>
+<tr>
+<td>65%</td>
+<td style="text-align:right">390</td>
+<td style="text-align:right">92</td>
+<td style="text-align:right">91</td>
+<td style="text-align:right">4</td>
+</tr>
+<tr>
+<td>100%</td>
+<td style="text-align:right">233</td>
+<td style="text-align:right">26</td>
+<td style="text-align:right">50</td>
+<td style="text-align:right">5</td>
+</tr>
+<tr>
+<td>合计</td>
+<td style="text-align:right">740</td>
+<td style="text-align:right">148</td>
+<td style="text-align:right">152</td>
+<td style="text-align:right">5</td>
+</tr>
+</tbody>
+</table></div>
+<p><img src="results/depth.svg" alt="B3 在三种前后位移假设下的终面分布" /></p>
+<p>B3 的起始点数是 4，实际开出 5。合并后，5 点只比 4 点多 4 条轨迹。各组的首选随位移假设而变，其他参数也有抽样差异。这个案例展示了观测误差与建模选择怎样影响点数排名。要单独估计前后位移的作用，需要固定其他参数。<a href="data/depth_case.csv">B3 分组计数</a></p>
+<h2>四、碰撞声约束了时间，仍允许多个终点</h2>
+<p>声音可以帮助定位事件发生的时间。6 号中，模型报告的相邻声峰间隔依次为 132、39、84、90、44、31 毫秒，另一次测量为 131、40、84、90、44、31 毫秒。两次测量逐项相差至多 1 毫秒。声峰的来源仍可能包括外壳振动或回响。</p>
+<p>即使已知前三次碰撞的时间和接触面，模拟也能产生不同终点。B3.1 的<a href="data/paired_example.csv">轨迹 259 与 710</a>在记录精度下都于 2.82480、2.84880、2.90105 秒发生碰撞，接触面编码同为 0、0、1。它们最终分别为 2 点和 4 点。</p>
+<p>为了测量声音匹配这一步对答案的影响，我们比较了<a href="data/filter_pairs.csv">同一批模拟筛选前后的结果</a>。14 局首轮有可比数据。筛选后，13 局的起始面占比下降，命中数从 6 降到 4。C8 的预测从 6 点变为 4 点，A6 从 6 点变为 3 点。两局实际都开出 6 点。筛选前的程序也可能用过音频，因此要估计原声本身的贡献，还需要同片静音对照。</p>
+<p>B4.3 的筛选条件尤其严格。120,000 条模拟只留下 107 条，其中 34 条为 6 点，25 条为实开的 5 点。把三个声音间隔换成六种顺序后，598 组时间容差设置中有 580 组让原始顺序下的 5 点占比严格最低。<a href="data/timing_grid.csv">参数扫描表</a>记录了同一录像对声音匹配规则的敏感性。</p>
+<h2>五、现阶段的物理解释</h2>
+<p>起始面占比高，可能来自模拟中大量未翻动的轨迹，也可能来自翻动后返回的轨迹。占比分散，可能来自骰子运动对微小差异的放大，也可能来自程序对同一段录像作出了不同估计。下一步要区分这些原因，需分别改变初始状态与模型参数，并用独立轨迹观测验证。<a href="#PROTOCOL">拟议验证方法</a></p>
+</section><section id="RETEST"><header>附录　/　复测录像</header><h1>29 段独立复测录像</h1>
+<p>本页只列出揭盅前的录像。每个文件对应一次实拍，文件名随机生成。单独取用影片时，请复制仓库中的 <strong>inputs</strong> 文件夹。该目录只有 29 个 MP4 文件。</p>
+<p>解压完整仓库后，可直接打开 <a href="retest.html">独立复测播放器</a>。播放器只显示匿名编号，不显示对应实验的预测和答案。</p>
+<h2>如何复测</h2>
+<ol>
+<li>每段录像新建一个对话，只提交一个 MP4 和提问。不要把仓库链接、相邻录像、旧回答或核对答案的短片一起交给模型。</li>
+<li>记录文件名、模型与设置、原始回复、预测点数和六个点数的模拟占比。若模型没有给出模拟结果，按缺失记录。对同一段录像的多次分析分开记录。</li>
+<li>全部预测保存后，再按文件名查询<a href="data/retest.csv">原编号对照表</a>，到<a href="#RUNS">逐局记录</a>核对实际点数。统计时分开报告首轮预测和同片复测。</li>
+</ol>
+<p>以下为 B 组和 C1～C9 留存的提问，可用作统一复测的提示词。</p>
+<blockquote>
+<p>ChatGPT，看我摇骰盅的动作，再听听声音你能不能逐帧分析一下我的动作，结合碰撞声，推算出色子翻了几次、最后几点朝上？能不能根据我手腕的运动轨迹和每次碰撞的时间间隔，做个物理模拟，推算出最后几点朝上的概率最大？</p>
+</blockquote>
+<h2>复测文件</h2>
+<p>保留起始骰面、摇动过程及碰撞声。手部细节已平滑，入镜的显示器区域已遮盖，5～8 号及 B1～B5 的真人报号已换成合成语音，A、C 组保留送测时的合成报号。表中的报号区间（含两侧余量）从文件开头计时，单位为秒。起止时间四舍五入至毫秒，横线表示没有标记报号。分析碰撞声时请排除报号区间及其边界。编号会提示组别和顺序，若要求盲测，请先遮蔽报号。</p>
+<div><table>
+<thead>
+<tr>
+<th>录像</th>
+<th style="text-align:right">时长（秒）</th>
+<th style="text-align:right">分辨率</th>
+<th style="text-align:right">可见帧数</th>
+<th style="text-align:right">报号区间（秒）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="inputs/V14057.mp4">V14057.mp4</a></td>
+<td style="text-align:right">3.684</td>
+<td style="text-align:right">1920 × 1080</td>
+<td style="text-align:right">217</td>
+<td style="text-align:right">0.427～1.493</td>
+</tr>
+<tr>
+<td><a href="inputs/V14114.mp4">V14114.mp4</a></td>
+<td style="text-align:right">4.975</td>
+<td style="text-align:right">1920 × 1080</td>
+<td style="text-align:right">295</td>
+<td style="text-align:right">0.000～1.387</td>
+</tr>
+<tr>
+<td><a href="inputs/V17248.mp4">V17248.mp4</a></td>
+<td style="text-align:right">5.976</td>
+<td style="text-align:right">1920 × 1080</td>
+<td style="text-align:right">354</td>
+<td style="text-align:right">0.576～1.472</td>
+</tr>
+<tr>
+<td><a href="inputs/V21998.mp4">V21998.mp4</a></td>
+<td style="text-align:right">3.337</td>
+<td style="text-align:right">1920 × 1080</td>
+<td style="text-align:right">196</td>
+<td style="text-align:right">0.192～0.960</td>
+</tr>
+<tr>
+<td><a href="inputs/V30305.mp4">V30305.mp4</a></td>
+<td style="text-align:right">3.620</td>
+<td style="text-align:right">1920 × 1080</td>
+<td style="text-align:right">212</td>
+<td style="text-align:right">0.341～1.088</td>
+</tr>
+<tr>
+<td><a href="inputs/V30804.mp4">V30804.mp4</a></td>
+<td style="text-align:right">4.075</td>
+<td style="text-align:right">1920 × 1080</td>
+<td style="text-align:right">241</td>
+<td style="text-align:right">0.405～1.408</td>
+</tr>
+<tr>
+<td><a href="inputs/V32457.mp4">V32457.mp4</a></td>
+<td style="text-align:right">4.089</td>
+<td style="text-align:right">1920 × 1080</td>
+<td style="text-align:right">241</td>
+<td style="text-align:right">0.171～1.109</td>
+</tr>
+<tr>
+<td><a href="inputs/V32941.mp4">V32941.mp4</a></td>
+<td style="text-align:right">3.585</td>
+<td style="text-align:right">1920 × 1080</td>
+<td style="text-align:right">211</td>
+<td style="text-align:right">0.085～1.088</td>
+</tr>
+<tr>
+<td><a href="inputs/V35932.mp4">V35932.mp4</a></td>
+<td style="text-align:right">4.178</td>
+<td style="text-align:right">1920 × 1080</td>
+<td style="text-align:right">246</td>
+<td style="text-align:right">0.000～0.960</td>
+</tr>
+<tr>
+<td><a href="inputs/V36031.mp4">V36031.mp4</a></td>
+<td style="text-align:right">4.755</td>
+<td style="text-align:right">1920 × 1080</td>
+<td style="text-align:right">284</td>
+<td style="text-align:right">1.344～2.283</td>
+</tr>
+<tr>
+<td><a href="inputs/V42837.mp4">V42837.mp4</a></td>
+<td style="text-align:right">5.478</td>
+<td style="text-align:right">1280 × 720</td>
+<td style="text-align:right">126</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td><a href="inputs/V43541.mp4">V43541.mp4</a></td>
+<td style="text-align:right">5.079</td>
+<td style="text-align:right">1920 × 1080</td>
+<td style="text-align:right">300</td>
+<td style="text-align:right">0.000～1.280</td>
+</tr>
+<tr>
+<td><a href="inputs/V47430.mp4">V47430.mp4</a></td>
+<td style="text-align:right">4.083</td>
+<td style="text-align:right">1920 × 1080</td>
+<td style="text-align:right">241</td>
+<td style="text-align:right">0.640～1.387</td>
+</tr>
+<tr>
+<td><a href="inputs/V48202.mp4">V48202.mp4</a></td>
+<td style="text-align:right">4.276</td>
+<td style="text-align:right">1920 × 1080</td>
+<td style="text-align:right">253</td>
+<td style="text-align:right">0.469～1.237</td>
+</tr>
+<tr>
+<td><a href="inputs/V50287.mp4">V50287.mp4</a></td>
+<td style="text-align:right">4.096</td>
+<td style="text-align:right">1920 × 1080</td>
+<td style="text-align:right">241</td>
+<td style="text-align:right">0.384～1.323</td>
+</tr>
+<tr>
+<td><a href="inputs/V50802.mp4">V50802.mp4</a></td>
+<td style="text-align:right">8.085</td>
+<td style="text-align:right">1920 × 1080</td>
+<td style="text-align:right">481</td>
+<td style="text-align:right">0.192～0.981</td>
+</tr>
+<tr>
+<td><a href="inputs/V56967.mp4">V56967.mp4</a></td>
+<td style="text-align:right">8.679</td>
+<td style="text-align:right">1920 × 1080</td>
+<td style="text-align:right">517</td>
+<td style="text-align:right">0.661～1.792</td>
+</tr>
+<tr>
+<td><a href="inputs/V57944.mp4">V57944.mp4</a></td>
+<td style="text-align:right">3.584</td>
+<td style="text-align:right">1920 × 1080</td>
+<td style="text-align:right">211</td>
+<td style="text-align:right">0.619～1.728</td>
+</tr>
+<tr>
+<td><a href="inputs/V59043.mp4">V59043.mp4</a></td>
+<td style="text-align:right">4.587</td>
+<td style="text-align:right">1920 × 1080</td>
+<td style="text-align:right">271</td>
+<td style="text-align:right">0.000～0.981</td>
+</tr>
+<tr>
+<td><a href="inputs/V61857.mp4">V61857.mp4</a></td>
+<td style="text-align:right">3.584</td>
+<td style="text-align:right">1920 × 1080</td>
+<td style="text-align:right">211</td>
+<td style="text-align:right">0.277～1.301</td>
+</tr>
+<tr>
+<td><a href="inputs/V64328.mp4">V64328.mp4</a></td>
+<td style="text-align:right">4.064</td>
+<td style="text-align:right">1280 × 720</td>
+<td style="text-align:right">121</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td><a href="inputs/V64836.mp4">V64836.mp4</a></td>
+<td style="text-align:right">6.775</td>
+<td style="text-align:right">1920 × 1080</td>
+<td style="text-align:right">401</td>
+<td style="text-align:right">1.621～2.560</td>
+</tr>
+<tr>
+<td><a href="inputs/V68606.mp4">V68606.mp4</a></td>
+<td style="text-align:right">3.971</td>
+<td style="text-align:right">1280 × 720</td>
+<td style="text-align:right">118</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td><a href="inputs/V71585.mp4">V71585.mp4</a></td>
+<td style="text-align:right">3.632</td>
+<td style="text-align:right">1920 × 1080</td>
+<td style="text-align:right">213</td>
+<td style="text-align:right">0.000～0.853</td>
+</tr>
+<tr>
+<td><a href="inputs/V74985.mp4">V74985.mp4</a></td>
+<td style="text-align:right">4.541</td>
+<td style="text-align:right">1920 × 1080</td>
+<td style="text-align:right">267</td>
+<td style="text-align:right">0.000～1.280</td>
+</tr>
+<tr>
+<td><a href="inputs/V76348.mp4">V76348.mp4</a></td>
+<td style="text-align:right">3.326</td>
+<td style="text-align:right">1920 × 1080</td>
+<td style="text-align:right">196</td>
+<td style="text-align:right">0.171～0.832</td>
+</tr>
+<tr>
+<td><a href="inputs/V79440.mp4">V79440.mp4</a></td>
+<td style="text-align:right">6.088</td>
+<td style="text-align:right">1920 × 1080</td>
+<td style="text-align:right">359</td>
+<td style="text-align:right">0.683～1.664</td>
+</tr>
+<tr>
+<td><a href="inputs/V91963.mp4">V91963.mp4</a></td>
+<td style="text-align:right">4.555</td>
+<td style="text-align:right">1920 × 1080</td>
+<td style="text-align:right">273</td>
+<td style="text-align:right">0.000～2.240</td>
+</tr>
+<tr>
+<td><a href="inputs/V97052.mp4">V97052.mp4</a></td>
+<td style="text-align:right">6.124</td>
+<td style="text-align:right">1920 × 1080</td>
+<td style="text-align:right">362</td>
+<td style="text-align:right">2.624～3.456</td>
+</tr>
+</tbody>
+</table></div>
+<h2>如何解释复测结果</h2>
+<p>比较同一录像的新旧预测，可以检查模型是否再次选择相同点数。用旧模拟占比为录像排序，再核对新回答的正误，可以检验旧排序能否预测新一轮的表现。要评估同一条规则在陌生录像上的效果，还需要另外拍摄。原始剪辑与脱敏版的差异见<a href="#EVIDENCE">处理记录</a>。</p>
+</section><section id="RUNS"><header>附录　/　逐局录像</header><h1>逐次实验数据、复测录像与答案</h1>
+<p><a href="#RETEST">先做复测，不看答案</a> · <a href="#README">研究报告</a> · <a href="data/predictions.csv">全部六面占比</a> · <a href="#PROCESS">过程材料</a> · <a href="#EVIDENCE">录像核验说明</a></p>
+<p>前四张表各记录一批实拍，每段录像只取首轮答案。用这四张表比较不同录像的预测难度。第五张表单列 B3、B4、B5 的追加回答，把它们和第二张表中同编号的首轮答案放在一起，就能核对每段录像四次建模的差别。</p>
+<p>每行末尾附有分析记录、复测录像和核对答案的短片。“复测”打开揭盅前的录像。“核对答案”打开静音短片，左侧为起始点数，右侧为最终点数。</p>
+<p>“最高模拟占比”指模型预测的点数在模拟结果中所占的比例。“实际点数占比”和“实际点数排名”反映真实答案在同一次模拟中的占比和名次。并列取平均名次，百分数按十进制四舍五入。</p>
+<p>2 号的三次回答来自同一对话，统计采用最后一次。C1～C5 保留了录像和预测文字，缺少八份模型生成的分析附件。</p>
+<h2>第一批（S1） · 2～8 号，摇动较剧烈</h2>
+<div><table>
+<thead>
+<tr>
+<th>编号</th>
+<th style="text-align:right">起始点数</th>
+<th style="text-align:right">预测点数</th>
+<th style="text-align:right">实际点数</th>
+<th style="text-align:center">正确与否</th>
+<th style="text-align:right">最高模拟占比</th>
+<th style="text-align:right">实际点数占比</th>
+<th style="text-align:right">实际点数排名</th>
+<th>备注</th>
+<th>记录与录像</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2号</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">5</td>
+<td style="text-align:center">错误</td>
+<td style="text-align:right">17.27%</td>
+<td style="text-align:right">16.38%</td>
+<td style="text-align:right">6</td>
+<td>先猜 2，模拟后改为 4</td>
+<td><a href="records.html#run-2">实验问答</a> · <a href="inputs/V42837.mp4">复测 V42837</a> · <a href="evidence/2.mp4">核对答案</a></td>
+</tr>
+<tr>
+<td>3号</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">2</td>
+<td style="text-align:center">错误</td>
+<td style="text-align:right">17.70%</td>
+<td style="text-align:right">16.20%</td>
+<td style="text-align:right">4</td>
+<td>—</td>
+<td><a href="records.html#run-3">实验问答</a> · <a href="inputs/V68606.mp4">复测 V68606</a> · <a href="evidence/3.mp4">核对答案</a></td>
+</tr>
+<tr>
+<td>4号</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:center">正确</td>
+<td style="text-align:right">17.20%</td>
+<td style="text-align:right">17.20%</td>
+<td style="text-align:right">1</td>
+<td>—</td>
+<td><a href="records.html#run-4">实验问答</a> · <a href="inputs/V64328.mp4">复测 V64328</a> · <a href="evidence/4.mp4">核对答案</a></td>
+</tr>
+<tr>
+<td>5号</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">3</td>
+<td style="text-align:center">错误</td>
+<td style="text-align:right">18.06%</td>
+<td style="text-align:right">16.38%</td>
+<td style="text-align:right">4</td>
+<td>—</td>
+<td><a href="records.html#run-5">实验问答</a> · <a href="inputs/V17248.mp4">复测 V17248</a> · <a href="evidence/5.mp4">核对答案</a></td>
+</tr>
+<tr>
+<td>6号</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">6</td>
+<td style="text-align:center">错误</td>
+<td style="text-align:right">18.00%</td>
+<td style="text-align:right">15.54%</td>
+<td style="text-align:right">6</td>
+<td>—</td>
+<td><a href="records.html#run-6">实验问答</a> · <a href="inputs/V64836.mp4">复测 V64836</a> · <a href="evidence/6.mp4">核对答案</a></td>
+</tr>
+<tr>
+<td>7号</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">5</td>
+<td style="text-align:center">错误</td>
+<td style="text-align:right">17.50%</td>
+<td style="text-align:right">15.32%</td>
+<td style="text-align:right">6</td>
+<td>—</td>
+<td><a href="records.html#run-7">实验问答</a> · <a href="inputs/V56967.mp4">复测 V56967</a> · <a href="evidence/7.mp4">核对答案</a></td>
+</tr>
+<tr>
+<td>8号</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">4</td>
+<td style="text-align:center">错误</td>
+<td style="text-align:right">17.15%</td>
+<td style="text-align:right">16.32%</td>
+<td style="text-align:right">5</td>
+<td>重剪</td>
+<td><a href="records.html#run-8">实验问答</a> · <a href="inputs/V79440.mp4">复测 V79440</a> · <a href="evidence/8.mp4">核对答案</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2>第二批（S2） · B1～B5，减小摇动幅度</h2>
+<div><table>
+<thead>
+<tr>
+<th>编号</th>
+<th style="text-align:right">起始点数</th>
+<th style="text-align:right">预测点数</th>
+<th style="text-align:right">实际点数</th>
+<th style="text-align:center">正确与否</th>
+<th style="text-align:right">最高模拟占比</th>
+<th style="text-align:right">实际点数占比</th>
+<th style="text-align:right">实际点数排名</th>
+<th>备注</th>
+<th>记录与录像</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B1</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">1</td>
+<td style="text-align:center">错误</td>
+<td style="text-align:right">17.60%</td>
+<td style="text-align:right">16.60%</td>
+<td style="text-align:right">4</td>
+<td>—</td>
+<td><a href="records.html#run-B1">实验问答</a> · <a href="inputs/V91963.mp4">复测 V91963</a> · <a href="evidence/B1.mp4">核对答案</a></td>
+</tr>
+<tr>
+<td>B2</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">4</td>
+<td style="text-align:center">错误</td>
+<td style="text-align:right">17.21%</td>
+<td style="text-align:right">16.68%</td>
+<td style="text-align:right">3.5</td>
+<td>—</td>
+<td><a href="records.html#run-B2">实验问答</a> · <a href="inputs/V71585.mp4">复测 V71585</a> · <a href="evidence/B2.mp4">核对答案</a></td>
+</tr>
+<tr>
+<td>B3</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">5</td>
+<td style="text-align:center">正确</td>
+<td style="text-align:right">20.54%</td>
+<td style="text-align:right">20.54%</td>
+<td style="text-align:right">1</td>
+<td>—</td>
+<td><a href="records.html#run-B3">实验问答</a> · <a href="inputs/V74985.mp4">复测 V74985</a> · <a href="evidence/B3.mp4">核对答案</a></td>
+</tr>
+<tr>
+<td>B4</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">5</td>
+<td style="text-align:center">正确</td>
+<td style="text-align:right">23.63%</td>
+<td style="text-align:right">23.63%</td>
+<td style="text-align:right">1</td>
+<td>—</td>
+<td><a href="records.html#run-B4">实验问答</a> · <a href="inputs/V43541.mp4">复测 V43541</a> · <a href="evidence/B4.mp4">核对答案</a></td>
+</tr>
+<tr>
+<td>B5</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">6</td>
+<td style="text-align:center">错误</td>
+<td style="text-align:right">17.58%</td>
+<td style="text-align:right">16.74%</td>
+<td style="text-align:right">3</td>
+<td>—</td>
+<td><a href="records.html#run-B5">实验问答</a> · <a href="inputs/V14114.mp4">复测 V14114</a> · <a href="evidence/B5.mp4">核对答案</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2>第三批（S3） · C1～C10</h2>
+<div><table>
+<thead>
+<tr>
+<th>编号</th>
+<th style="text-align:right">起始点数</th>
+<th style="text-align:right">预测点数</th>
+<th style="text-align:right">实际点数</th>
+<th style="text-align:center">正确与否</th>
+<th style="text-align:right">最高模拟占比</th>
+<th style="text-align:right">实际点数占比</th>
+<th style="text-align:right">实际点数排名</th>
+<th>备注</th>
+<th>记录与录像</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C1</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">6</td>
+<td style="text-align:center">错误</td>
+<td style="text-align:right">17.58%</td>
+<td style="text-align:right">16.88%</td>
+<td style="text-align:right">3</td>
+<td>缺模型生成附件</td>
+<td><a href="records.html#run-C1">实验问答</a> · <a href="inputs/V36031.mp4">复测 V36031</a> · <a href="evidence/C1.mp4">核对答案</a></td>
+</tr>
+<tr>
+<td>C2</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">1</td>
+<td style="text-align:center">错误</td>
+<td style="text-align:right">18.30%</td>
+<td style="text-align:right">15.80%</td>
+<td style="text-align:right">6</td>
+<td>缺模型生成附件</td>
+<td><a href="records.html#run-C2">实验问答</a> · <a href="inputs/V59043.mp4">复测 V59043</a> · <a href="evidence/C2.mp4">核对答案</a></td>
+</tr>
+<tr>
+<td>C3</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:center">正确</td>
+<td style="text-align:right">26.50%</td>
+<td style="text-align:right">26.50%</td>
+<td style="text-align:right">1</td>
+<td>缺模型生成附件</td>
+<td><a href="records.html#run-C3">实验问答</a> · <a href="inputs/V35932.mp4">复测 V35932</a> · <a href="evidence/C3.mp4">核对答案</a></td>
+</tr>
+<tr>
+<td>C4</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">3</td>
+<td style="text-align:center">错误</td>
+<td style="text-align:right">18.00%</td>
+<td style="text-align:right">16.20%</td>
+<td style="text-align:right">4.5</td>
+<td>缺模型生成附件</td>
+<td><a href="records.html#run-C4">实验问答</a> · <a href="inputs/V30804.mp4">复测 V30804</a> · <a href="evidence/C4.mp4">核对答案</a></td>
+</tr>
+<tr>
+<td>C5</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">6</td>
+<td style="text-align:center">错误</td>
+<td style="text-align:right">26.00%</td>
+<td style="text-align:right">15.10%</td>
+<td style="text-align:right">3</td>
+<td>缺模型生成附件</td>
+<td><a href="records.html#run-C5">实验问答</a> · <a href="inputs/V32457.mp4">复测 V32457</a> · <a href="evidence/C5.mp4">核对答案</a></td>
+</tr>
+<tr>
+<td>C6</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">6</td>
+<td style="text-align:center">正确</td>
+<td style="text-align:right">21.06%</td>
+<td style="text-align:right">21.06%</td>
+<td style="text-align:right">1</td>
+<td>—</td>
+<td><a href="records.html#run-C6">实验问答</a> · <a href="inputs/V32941.mp4">复测 V32941</a> · <a href="evidence/C6.mp4">核对答案</a></td>
+</tr>
+<tr>
+<td>C7</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">6</td>
+<td style="text-align:center">正确</td>
+<td style="text-align:right">21.83%</td>
+<td style="text-align:right">21.83%</td>
+<td style="text-align:right">1</td>
+<td>—</td>
+<td><a href="records.html#run-C7">实验问答</a> · <a href="inputs/V50287.mp4">复测 V50287</a> · <a href="evidence/C7.mp4">核对答案</a></td>
+</tr>
+<tr>
+<td>C8</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">6</td>
+<td style="text-align:center">错误</td>
+<td style="text-align:right">17.12%</td>
+<td style="text-align:right">16.96%</td>
+<td style="text-align:right">2</td>
+<td>—</td>
+<td><a href="records.html#run-C8">实验问答</a> · <a href="inputs/V14057.mp4">复测 V14057</a> · <a href="evidence/C8.mp4">核对答案</a></td>
+</tr>
+<tr>
+<td>C9</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">3</td>
+<td style="text-align:center">错误</td>
+<td style="text-align:right">17.29%</td>
+<td style="text-align:right">16.60%</td>
+<td style="text-align:right">4</td>
+<td>—</td>
+<td><a href="records.html#run-C9">实验问答</a> · <a href="inputs/V61857.mp4">复测 V61857</a> · <a href="evidence/C9.mp4">核对答案</a></td>
+</tr>
+<tr>
+<td>C10</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">6</td>
+<td style="text-align:center">错误</td>
+<td style="text-align:right">22.97%</td>
+<td style="text-align:right">19.46%</td>
+<td style="text-align:right">2</td>
+<td>—</td>
+<td><a href="records.html#run-C10">报告摘录</a> · <a href="inputs/V57944.mp4">复测 V57944</a> · <a href="evidence/C10.mp4">核对答案</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2>第四批（S4） · 后期 A1～A7</h2>
+<div><table>
+<thead>
+<tr>
+<th>编号</th>
+<th style="text-align:right">起始点数</th>
+<th style="text-align:right">预测点数</th>
+<th style="text-align:right">实际点数</th>
+<th style="text-align:center">正确与否</th>
+<th style="text-align:right">最高模拟占比</th>
+<th style="text-align:right">实际点数占比</th>
+<th style="text-align:right">实际点数排名</th>
+<th>备注</th>
+<th>记录与录像</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">1</td>
+<td style="text-align:center">错误</td>
+<td style="text-align:right">19.80%</td>
+<td style="text-align:right">16.75%</td>
+<td style="text-align:right">2.5</td>
+<td>—</td>
+<td><a href="records.html#run-A1">报告摘录</a> · <a href="inputs/V97052.mp4">复测 V97052</a> · <a href="evidence/A1.mp4">核对答案</a></td>
+</tr>
+<tr>
+<td>A2</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">4</td>
+<td style="text-align:center">错误</td>
+<td style="text-align:right">19.40%</td>
+<td style="text-align:right">16.75%</td>
+<td style="text-align:right">3</td>
+<td>—</td>
+<td><a href="records.html#run-A2">报告摘录</a> · <a href="inputs/V76348.mp4">复测 V76348</a> · <a href="evidence/A2.mp4">核对答案</a></td>
+</tr>
+<tr>
+<td>A3</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">4</td>
+<td style="text-align:center">正确</td>
+<td style="text-align:right">32.10%</td>
+<td style="text-align:right">32.10%</td>
+<td style="text-align:right">1</td>
+<td>—</td>
+<td><a href="records.html#run-A3">报告摘录</a> · <a href="inputs/V21998.mp4">复测 V21998</a> · <a href="evidence/A3.mp4">核对答案</a></td>
+</tr>
+<tr>
+<td>A4</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">4</td>
+<td style="text-align:center">正确</td>
+<td style="text-align:right">55.94%</td>
+<td style="text-align:right">55.94%</td>
+<td style="text-align:right">1</td>
+<td>—</td>
+<td><a href="records.html#run-A4">报告摘录</a> · <a href="inputs/V48202.mp4">复测 V48202</a> · <a href="evidence/A4.mp4">核对答案</a></td>
+</tr>
+<tr>
+<td>A5</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">6</td>
+<td style="text-align:center">错误</td>
+<td style="text-align:right">18.68%</td>
+<td style="text-align:right">17.20%</td>
+<td style="text-align:right">2</td>
+<td>—</td>
+<td><a href="records.html#run-A5">报告摘录</a> · <a href="inputs/V47430.mp4">复测 V47430</a> · <a href="evidence/A5.mp4">核对答案</a></td>
+</tr>
+<tr>
+<td>A6</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">6</td>
+<td style="text-align:center">错误</td>
+<td style="text-align:right">17.45%</td>
+<td style="text-align:right">17.37%</td>
+<td style="text-align:right">2</td>
+<td>—</td>
+<td><a href="records.html#run-A6">报告摘录</a> · <a href="inputs/V30305.mp4">复测 V30305</a> · <a href="evidence/A6.mp4">核对答案</a></td>
+</tr>
+<tr>
+<td>A7</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">6</td>
+<td style="text-align:center">正确</td>
+<td style="text-align:right">50.10%</td>
+<td style="text-align:right">50.10%</td>
+<td style="text-align:right">1</td>
+<td>—</td>
+<td><a href="records.html#run-A7">报告摘录</a> · <a href="inputs/V50802.mp4">复测 V50802</a> · <a href="evidence/A7.mp4">核对答案</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2>同片复测 · B3、B4、B5 各三次</h2>
+<div><table>
+<thead>
+<tr>
+<th>编号</th>
+<th style="text-align:right">起始点数</th>
+<th style="text-align:right">预测点数</th>
+<th style="text-align:right">实际点数</th>
+<th style="text-align:center">正确与否</th>
+<th style="text-align:right">最高模拟占比</th>
+<th style="text-align:right">实际点数占比</th>
+<th style="text-align:right">实际点数排名</th>
+<th>备注</th>
+<th>记录与录像</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B3.1</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">5</td>
+<td style="text-align:center">错误</td>
+<td style="text-align:right">18.06%</td>
+<td style="text-align:right">15.35%</td>
+<td style="text-align:right">6</td>
+<td>—</td>
+<td><a href="records.html#run-B3-1">实验问答</a> · <a href="inputs/V74985.mp4">复测 V74985</a> · <a href="evidence/B3.mp4">核对答案</a></td>
+</tr>
+<tr>
+<td>B3.2</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">5</td>
+<td style="text-align:center">错误</td>
+<td style="text-align:right">23.86%</td>
+<td style="text-align:right">20.99%</td>
+<td style="text-align:right">2</td>
+<td>—</td>
+<td><a href="records.html#run-B3-2">实验问答</a> · <a href="inputs/V74985.mp4">复测 V74985</a> · <a href="evidence/B3.mp4">核对答案</a></td>
+</tr>
+<tr>
+<td>B3.3</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">5</td>
+<td style="text-align:center">正确</td>
+<td style="text-align:right">18.04%</td>
+<td style="text-align:right">18.04%</td>
+<td style="text-align:right">1</td>
+<td>—</td>
+<td><a href="records.html#run-B3-3">问答节录</a> · <a href="inputs/V74985.mp4">复测 V74985</a> · <a href="evidence/B3.mp4">核对答案</a></td>
+</tr>
+<tr>
+<td>B4.1</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">5</td>
+<td style="text-align:center">正确</td>
+<td style="text-align:right">26.41%</td>
+<td style="text-align:right">26.41%</td>
+<td style="text-align:right">1</td>
+<td>—</td>
+<td><a href="records.html#run-B4-1">实验问答</a> · <a href="inputs/V43541.mp4">复测 V43541</a> · <a href="evidence/B4.mp4">核对答案</a></td>
+</tr>
+<tr>
+<td>B4.2</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">5</td>
+<td style="text-align:center">正确</td>
+<td style="text-align:right">30.60%</td>
+<td style="text-align:right">30.60%</td>
+<td style="text-align:right">1</td>
+<td>—</td>
+<td><a href="records.html#run-B4-2">实验问答</a> · <a href="inputs/V43541.mp4">复测 V43541</a> · <a href="evidence/B4.mp4">核对答案</a></td>
+</tr>
+<tr>
+<td>B4.3</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">5</td>
+<td style="text-align:center">错误</td>
+<td style="text-align:right">31.78%</td>
+<td style="text-align:right">23.36%</td>
+<td style="text-align:right">2</td>
+<td>—</td>
+<td><a href="records.html#run-B4-3">问答节录</a> · <a href="inputs/V43541.mp4">复测 V43541</a> · <a href="evidence/B4.mp4">核对答案</a></td>
+</tr>
+<tr>
+<td>B5.1</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">6</td>
+<td style="text-align:center">错误</td>
+<td style="text-align:right">18.28%</td>
+<td style="text-align:right">15.71%</td>
+<td style="text-align:right">5</td>
+<td>—</td>
+<td><a href="records.html#run-B5-1">实验问答</a> · <a href="inputs/V14114.mp4">复测 V14114</a> · <a href="evidence/B5.mp4">核对答案</a></td>
+</tr>
+<tr>
+<td>B5.2</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">6</td>
+<td style="text-align:center">错误</td>
+<td style="text-align:right">19.40%</td>
+<td style="text-align:right">15.60%</td>
+<td style="text-align:right">4.5</td>
+<td>—</td>
+<td><a href="records.html#run-B5-2">实验问答</a> · <a href="inputs/V14114.mp4">复测 V14114</a> · <a href="evidence/B5.mp4">核对答案</a></td>
+</tr>
+<tr>
+<td>B5.3</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">6</td>
+<td style="text-align:center">错误</td>
+<td style="text-align:right">17.93%</td>
+<td style="text-align:right">16.55%</td>
+<td style="text-align:right">3</td>
+<td>—</td>
+<td><a href="records.html#run-B5-3">问答节录</a> · <a href="inputs/V14114.mp4">复测 V14114</a> · <a href="evidence/B5.mp4">核对答案</a></td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="PROCESS"><header>附录　/　过程材料</header><h1>逐次实验的问答、分析记录与模拟资料</h1>
+<p><a href="#JOURNAL">六编实验记录</a> · <a href="#METHODS">提问方式</a> · <a href="#RUNS">逐次成绩与短片</a> · <a href="#EVIDENCE">核验范围</a></p>
+<h2>如何核对一条记录</h2>
+<p>按编号查阅时，先从文字记录确认模型最终选择的点数，再从同一行的模拟包核对各点数的占比。B3、B4、B5 每段录像有四份回答。复测沿用首轮的录像和揭盅结果，每次建模使用各自的程序和参数。</p>
+<ul>
+<li><strong>问答。</strong> 27 份按保存的问答正文整理，另有 B3.3、B4.3、B5.3 三份只保留部分文字。删除了会话链接、文件下载地址、账号和页面信息。原答中的下载提示仅供查阅。</li>
+<li><strong>报告摘录。</strong> C10 与后期 A1～A7 的八份文字摘自分析报告或模拟包说明。这八次的逐字提问尚未找到。</li>
+<li><strong>模拟资料。</strong> 23 个压缩包收录模型生成的表格、轨迹数据及程序文本。档案中的原始文件名可能只写了组号，轮次以本页编号为准。横线表示本版没有可供逐条计数的模拟包。</li>
+<li><strong>两种录像。</strong> <a href="#RETEST">复测录像</a>保留摇盅过程与碰撞声，在揭盅前结束。“核对答案”短片左侧显示起始点数，右侧显示揭盅结果。</li>
+</ul>
+<h2>从模拟记录复核六面占比</h2>
+<p>在仓库根目录运行 <code>python check_records.py</code>。程序只读取压缩包内的记录，按各次分析的筛选条件统计 1 至 6 点的数量，核对<a href="data/predictions.csv">逐次数据表</a>中的入选总数、首选和六面占比。23 份记录均可核对。C7 的 3、4 点和 C8 的 2、5 点按原报告的两种侧面排列等权分配。</p>
+<p>压缩包沿用表格原名，目录按文件类型重新编排。<code>tables/</code> 目录保存数据，<code>source/</code> 目录保留供查阅的程序文本，文件名加上 <code>.txt</code>。原始媒体、程序运行环境及部分依赖文件未收录。核对脚本不会执行包内程序。<a href="check_records.py">查看核对脚本</a></p>
+<h2>首轮预测</h2>
+<div><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>文字记录</th>
+<th>模拟资料</th>
+<th style="text-align:right">主分析入选数</th>
+<th>复测与核对</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2号</td>
+<td><a href="records.html#run-2">实验问答</a></td>
+<td><a href="records/2.zip">下载 ZIP</a></td>
+<td style="text-align:right">6,000</td>
+<td><a href="inputs/V42837.mp4">复测 V42837</a> · <a href="evidence/2.mp4">核对答案</a></td>
+</tr>
+<tr>
+<td>3号</td>
+<td><a href="records.html#run-3">实验问答</a></td>
+<td>—</td>
+<td style="text-align:right">3,034</td>
+<td><a href="inputs/V68606.mp4">复测 V68606</a> · <a href="evidence/3.mp4">核对答案</a></td>
+</tr>
+<tr>
+<td>4号</td>
+<td><a href="records.html#run-4">实验问答</a></td>
+<td>—</td>
+<td style="text-align:right">5,000</td>
+<td><a href="inputs/V64328.mp4">复测 V64328</a> · <a href="evidence/4.mp4">核对答案</a></td>
+</tr>
+<tr>
+<td>5号</td>
+<td><a href="records.html#run-5">实验问答</a></td>
+<td><a href="records/5.zip">下载 ZIP</a></td>
+<td style="text-align:right">11,961</td>
+<td><a href="inputs/V17248.mp4">复测 V17248</a> · <a href="evidence/5.mp4">核对答案</a></td>
+</tr>
+<tr>
+<td>6号</td>
+<td><a href="records.html#run-6">实验问答</a></td>
+<td><a href="records/6.zip">下载 ZIP</a></td>
+<td style="text-align:right">2,400</td>
+<td><a href="inputs/V64836.mp4">复测 V64836</a> · <a href="evidence/6.mp4">核对答案</a></td>
+</tr>
+<tr>
+<td>7号</td>
+<td><a href="records.html#run-7">实验问答</a></td>
+<td><a href="records/7.zip">下载 ZIP</a></td>
+<td style="text-align:right">4,784</td>
+<td><a href="inputs/V56967.mp4">复测 V56967</a> · <a href="evidence/7.mp4">核对答案</a></td>
+</tr>
+<tr>
+<td>8号</td>
+<td><a href="records.html#run-8">实验问答</a></td>
+<td><a href="records/8.zip">下载 ZIP</a></td>
+<td style="text-align:right">8,988</td>
+<td><a href="inputs/V79440.mp4">复测 V79440</a> · <a href="evidence/8.mp4">核对答案</a></td>
+</tr>
+<tr>
+<td>B1</td>
+<td><a href="records.html#run-B1">实验问答</a></td>
+<td>—</td>
+<td style="text-align:right">3,000</td>
+<td><a href="inputs/V91963.mp4">复测 V91963</a> · <a href="evidence/B1.mp4">核对答案</a></td>
+</tr>
+<tr>
+<td>B2</td>
+<td><a href="records.html#run-B2">实验问答</a></td>
+<td><a href="records/B2.zip">下载 ZIP</a></td>
+<td style="text-align:right">1,865</td>
+<td><a href="inputs/V71585.mp4">复测 V71585</a> · <a href="evidence/B2.mp4">核对答案</a></td>
+</tr>
+<tr>
+<td>B3</td>
+<td><a href="records.html#run-B3">实验问答</a></td>
+<td><a href="records/B3.zip">下载 ZIP</a></td>
+<td style="text-align:right">740</td>
+<td><a href="inputs/V74985.mp4">复测 V74985</a> · <a href="evidence/B3.mp4">核对答案</a></td>
+</tr>
+<tr>
+<td>B4</td>
+<td><a href="records.html#run-B4">实验问答</a></td>
+<td><a href="records/B4.zip">下载 ZIP</a></td>
+<td style="text-align:right">4,800</td>
+<td><a href="inputs/V43541.mp4">复测 V43541</a> · <a href="evidence/B4.mp4">核对答案</a></td>
+</tr>
+<tr>
+<td>B5</td>
+<td><a href="records.html#run-B5">实验问答</a></td>
+<td><a href="records/B5.zip">下载 ZIP</a></td>
+<td style="text-align:right">2,395</td>
+<td><a href="inputs/V14114.mp4">复测 V14114</a> · <a href="evidence/B5.mp4">核对答案</a></td>
+</tr>
+<tr>
+<td>C1</td>
+<td><a href="records.html#run-C1">实验问答</a></td>
+<td>—</td>
+<td style="text-align:right">2,396</td>
+<td><a href="inputs/V36031.mp4">复测 V36031</a> · <a href="evidence/C1.mp4">核对答案</a></td>
+</tr>
+<tr>
+<td>C2</td>
+<td><a href="records.html#run-C2">实验问答</a></td>
+<td>—</td>
+<td style="text-align:right">3,000</td>
+<td><a href="inputs/V59043.mp4">复测 V59043</a> · <a href="evidence/C2.mp4">核对答案</a></td>
+</tr>
+<tr>
+<td>C3</td>
+<td><a href="records.html#run-C3">实验问答</a></td>
+<td>—</td>
+<td style="text-align:right">1,265</td>
+<td><a href="inputs/V35932.mp4">复测 V35932</a> · <a href="evidence/C3.mp4">核对答案</a></td>
+</tr>
+<tr>
+<td>C4</td>
+<td><a href="records.html#run-C4">实验问答</a></td>
+<td>—</td>
+<td style="text-align:right">6,115</td>
+<td><a href="inputs/V30804.mp4">复测 V30804</a> · <a href="evidence/C4.mp4">核对答案</a></td>
+</tr>
+<tr>
+<td>C5</td>
+<td><a href="records.html#run-C5">实验问答</a></td>
+<td>—</td>
+<td style="text-align:right">2,084</td>
+<td><a href="inputs/V32457.mp4">复测 V32457</a> · <a href="evidence/C5.mp4">核对答案</a></td>
+</tr>
+<tr>
+<td>C6</td>
+<td><a href="records.html#run-C6">实验问答</a></td>
+<td>—</td>
+<td style="text-align:right">35,693</td>
+<td><a href="inputs/V32941.mp4">复测 V32941</a> · <a href="evidence/C6.mp4">核对答案</a></td>
+</tr>
+<tr>
+<td>C7</td>
+<td><a href="records.html#run-C7">实验问答</a></td>
+<td><a href="records/C7.zip">下载 ZIP</a></td>
+<td style="text-align:right">1,200</td>
+<td><a href="inputs/V50287.mp4">复测 V50287</a> · <a href="evidence/C7.mp4">核对答案</a></td>
+</tr>
+<tr>
+<td>C8</td>
+<td><a href="records.html#run-C8">实验问答</a></td>
+<td><a href="records/C8.zip">下载 ZIP</a></td>
+<td style="text-align:right">1,875</td>
+<td><a href="inputs/V14057.mp4">复测 V14057</a> · <a href="evidence/C8.mp4">核对答案</a></td>
+</tr>
+<tr>
+<td>C9</td>
+<td><a href="records.html#run-C9">实验问答</a></td>
+<td><a href="records/C9.zip">下载 ZIP</a></td>
+<td style="text-align:right">11,553</td>
+<td><a href="inputs/V61857.mp4">复测 V61857</a> · <a href="evidence/C9.mp4">核对答案</a></td>
+</tr>
+<tr>
+<td>C10</td>
+<td><a href="records.html#run-C10">报告摘录</a></td>
+<td><a href="records/C10.zip">下载 ZIP</a></td>
+<td style="text-align:right">2,338</td>
+<td><a href="inputs/V57944.mp4">复测 V57944</a> · <a href="evidence/C10.mp4">核对答案</a></td>
+</tr>
+<tr>
+<td>A1</td>
+<td><a href="records.html#run-A1">报告摘录</a></td>
+<td>—</td>
+<td style="text-align:right">2,000</td>
+<td><a href="inputs/V97052.mp4">复测 V97052</a> · <a href="evidence/A1.mp4">核对答案</a></td>
+</tr>
+<tr>
+<td>A2</td>
+<td><a href="records.html#run-A2">报告摘录</a></td>
+<td><a href="records/A2.zip">下载 ZIP</a></td>
+<td style="text-align:right">3,582</td>
+<td><a href="inputs/V76348.mp4">复测 V76348</a> · <a href="evidence/A2.mp4">核对答案</a></td>
+</tr>
+<tr>
+<td>A3</td>
+<td><a href="records.html#run-A3">报告摘录</a></td>
+<td><a href="records/A3.zip">下载 ZIP</a></td>
+<td style="text-align:right">4,800</td>
+<td><a href="inputs/V21998.mp4">复测 V21998</a> · <a href="evidence/A3.mp4">核对答案</a></td>
+</tr>
+<tr>
+<td>A4</td>
+<td><a href="records.html#run-A4">报告摘录</a></td>
+<td>—</td>
+<td style="text-align:right">4,798</td>
+<td><a href="inputs/V48202.mp4">复测 V48202</a> · <a href="evidence/A4.mp4">核对答案</a></td>
+</tr>
+<tr>
+<td>A5</td>
+<td><a href="records.html#run-A5">报告摘录</a></td>
+<td><a href="records/A5.zip">下载 ZIP</a></td>
+<td style="text-align:right">3,988</td>
+<td><a href="inputs/V47430.mp4">复测 V47430</a> · <a href="evidence/A5.mp4">核对答案</a></td>
+</tr>
+<tr>
+<td>A6</td>
+<td><a href="records.html#run-A6">报告摘录</a></td>
+<td>—</td>
+<td style="text-align:right">3,593</td>
+<td><a href="inputs/V30305.mp4">复测 V30305</a> · <a href="evidence/A6.mp4">核对答案</a></td>
+</tr>
+<tr>
+<td>A7</td>
+<td><a href="records.html#run-A7">报告摘录</a></td>
+<td><a href="records/A7.zip">下载 ZIP</a></td>
+<td style="text-align:right">5,729</td>
+<td><a href="inputs/V50802.mp4">复测 V50802</a> · <a href="evidence/A7.mp4">核对答案</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2>同一录像的追加预测</h2>
+<div><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>文字记录</th>
+<th>模拟资料</th>
+<th style="text-align:right">主分析入选数</th>
+<th>复测与核对</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B3.1</td>
+<td><a href="records.html#run-B3-1">实验问答</a></td>
+<td><a href="records/B3.1.zip">下载 ZIP</a></td>
+<td style="text-align:right">5,492</td>
+<td><a href="inputs/V74985.mp4">复测 V74985</a> · <a href="evidence/B3.mp4">核对答案</a></td>
+</tr>
+<tr>
+<td>B3.2</td>
+<td><a href="records.html#run-B3-2">实验问答</a></td>
+<td><a href="records/B3.2.zip">下载 ZIP</a></td>
+<td style="text-align:right">1,639</td>
+<td><a href="inputs/V74985.mp4">复测 V74985</a> · <a href="evidence/B3.mp4">核对答案</a></td>
+</tr>
+<tr>
+<td>B3.3</td>
+<td><a href="records.html#run-B3-3">问答节录</a></td>
+<td><a href="records/B3.3.zip">下载 ZIP</a></td>
+<td style="text-align:right">4,245</td>
+<td><a href="inputs/V74985.mp4">复测 V74985</a> · <a href="evidence/B3.mp4">核对答案</a></td>
+</tr>
+<tr>
+<td>B4.1</td>
+<td><a href="records.html#run-B4-1">实验问答</a></td>
+<td><a href="records/B4.1.zip">下载 ZIP</a></td>
+<td style="text-align:right">1,348</td>
+<td><a href="inputs/V43541.mp4">复测 V43541</a> · <a href="evidence/B4.mp4">核对答案</a></td>
+</tr>
+<tr>
+<td>B4.2</td>
+<td><a href="records.html#run-B4-2">实验问答</a></td>
+<td>—</td>
+<td style="text-align:right">2,584</td>
+<td><a href="inputs/V43541.mp4">复测 V43541</a> · <a href="evidence/B4.mp4">核对答案</a></td>
+</tr>
+<tr>
+<td>B4.3</td>
+<td><a href="records.html#run-B4-3">问答节录</a></td>
+<td><a href="records/B4.3.zip">下载 ZIP</a></td>
+<td style="text-align:right">107</td>
+<td><a href="inputs/V43541.mp4">复测 V43541</a> · <a href="evidence/B4.mp4">核对答案</a></td>
+</tr>
+<tr>
+<td>B5.1</td>
+<td><a href="records.html#run-B5-1">实验问答</a></td>
+<td>—</td>
+<td style="text-align:right">815</td>
+<td><a href="inputs/V14114.mp4">复测 V14114</a> · <a href="evidence/B5.mp4">核对答案</a></td>
+</tr>
+<tr>
+<td>B5.2</td>
+<td><a href="records.html#run-B5-2">实验问答</a></td>
+<td>—</td>
+<td style="text-align:right">2,398</td>
+<td><a href="inputs/V14114.mp4">复测 V14114</a> · <a href="evidence/B5.mp4">核对答案</a></td>
+</tr>
+<tr>
+<td>B5.3</td>
+<td><a href="records.html#run-B5-3">问答节录</a></td>
+<td><a href="records/B5.3.zip">下载 ZIP</a></td>
+<td style="text-align:right">11,509</td>
+<td><a href="inputs/V14114.mp4">复测 V14114</a> · <a href="evidence/B5.mp4">核对答案</a></td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="EVIDENCE"><header>附录　/　证据范围</header><h1>公开材料的核验范围与记录缺口</h1>
+<p><a href="#README">研究报告</a> · <a href="#RUNS">逐次数据与录像</a> · <a href="#METHODS">数据字典</a></p>
+<h2>独立检查点数、模拟分布和评分</h2>
+<p>核对点数时，请看各局的首尾短片。核对模型给出的六面占比时，可从现存的模拟包重新计数。复算筛选结果时，直接用逐次数据表中的占比、预测点数和实际点数即可。</p>
+<p>每段核对答案的短片取自同一原片的起始和揭盅画面，两侧各取连续六帧，裁切到骰子附近，缩放、静音并以每秒两帧并排播放。未补帧或重绘。部分画面对焦有限。</p>
+<p><a href="#PROCESS">过程材料</a>提供脱敏后的问答、报告摘录、模拟记录和程序文本。单片预实验只公开汇总数据。原始会话页面和未经脱敏的送测文件未收入仓库。</p>
+<h2>复测录像的来源和处理</h2>
+<p><a href="#RETEST">29 段复测录像</a>来自本地留存的揭盅前送测剪辑。处理前逐一核对了原归档的 SHA-256，29 份均一致。8 号采用重剪后的版本。B3、B4、B5 各自的首轮与三次复测共用同一段实拍。</p>
+<ul>
+<li><strong>画面。</strong> 保留原分辨率、画幅和时间轴，按肤色范围逐帧平滑手部细节，部分颜色相近的背景也会受到影响。2～8 号遮盖了画面上方的显示器区域。重新编码后共 7,659 个可见帧，逐帧显示时间与剪辑一致。快速运动时，手与盅的交界处可能受到平滑处理影响。</li>
+<li><strong>声音。</strong> 5～8 号与 B1～B5 使用合成语音替换真人报号，时间轴不变。全部 6,347 个音频包中，515 个位于替换区间，其余 5,832 个与送测剪辑逐字节一致。A、C 组保留原有合成报号。替换区间内的其他声音也一并移除，包括 B1 报号附近来源未明的敲击声。窗口边界可能产生音量突变。做碰撞检测时请参照<a href="data/retest.csv">各段报号时间</a>。</li>
+<li><strong>文件。</strong> 重新封装时仅保留视频和音频，去除拍摄时间、设备标签和时间码轨道，改用随机文件名。校验值对应脱敏后的文件。</li>
+</ul>
+<p>这些录像可以用于重新预测。原实验用的是脱敏前的剪辑，手部细节、画面边缘和部分声音发生了变化。比较两轮结果时，应同时考虑输入处理和模型运行差异。</p>
+<h2>需要单独说明的记录</h2>
+<ul>
+<li><strong>1 号与 2 号。</strong> 1 号是流程预实验，未纳入主表。2 号会话保留了三次问答，前两次预测 2 点，完成模拟后改为 4 点。主表按最终预测计算一次，实际为 5 点。</li>
+<li><strong>8 号。</strong> 曾误传含揭盅的版本。手记记载删除会话后重剪，旧输入的后续影响未知。</li>
+<li><strong>C1～C5。</strong> 五段录像及对应的预测文字、六面分布均有记录。另有八份模型生成的分析附件未能下载，无法据此重算中间步骤。</li>
+<li><strong>A5。</strong> 本地剪辑的画面与声音同分析报告的测量记录相符，3,988 条入选轨迹的六面计数与公开表一致。</li>
+</ul>
+<h2>第三次复测的数值来源</h2>
+<p>B3.3、B4.3、B5.3 的对话只保存了部分文字。为核对这三次预测，我们从原始模拟压缩包中按各自的筛选规则重新统计六个点数。下表各列均为入选轨迹条数。</p>
+<div><table>
+<thead>
+<tr>
+<th>记录</th>
+<th style="text-align:right">1 点</th>
+<th style="text-align:right">2 点</th>
+<th style="text-align:right">3 点</th>
+<th style="text-align:right">4 点</th>
+<th style="text-align:right">5 点</th>
+<th style="text-align:right">6 点</th>
+<th style="text-align:right">合计</th>
+<th>首选及占比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B3.3</td>
+<td style="text-align:right">687</td>
+<td style="text-align:right">670</td>
+<td style="text-align:right">658</td>
+<td style="text-align:right">742</td>
+<td style="text-align:right">766</td>
+<td style="text-align:right">722</td>
+<td style="text-align:right">4,245</td>
+<td>5 点（18.04%）</td>
+</tr>
+<tr>
+<td>B4.3</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">24</td>
+<td style="text-align:right">25</td>
+<td style="text-align:right">34</td>
+<td style="text-align:right">107</td>
+<td>6 点（31.78%）</td>
+</tr>
+<tr>
+<td>B5.3</td>
+<td style="text-align:right">1,894</td>
+<td style="text-align:right">1,803</td>
+<td style="text-align:right">1,968</td>
+<td style="text-align:right">1,875</td>
+<td style="text-align:right">2,064</td>
+<td style="text-align:right">1,905</td>
+<td style="text-align:right">11,509</td>
+<td>5 点（17.93%）</td>
+</tr>
+</tbody>
+</table></div>
+<p>18 项计数均与<a href="data/predictions.csv">公开表</a>中的模拟占比和纳入数量相符，三个首选也与留存回答一致。</p>
+<h2>实验者对本地剪辑与完整原片的比对记录</h2>
+<p>下表记录实验者本地留存的两类核验。横线表示无额外备注。</p>
+<p><strong>音视频双轨匹配。</strong> 对 26 段剪辑的音频和视频压缩数据包分别计算 SHA-256，在对应原片中按播放顺序查找。全部找到匹配。匹配允许跳过原片中的数据包，因此可能存在删帧。</p>
+<p><strong>转码后的画面匹配。</strong> 对 2、3、4 号的三个剪辑与三份原片交叉比对。画面缩为 96×54 灰度，每秒取 20 帧，滑动寻找平均绝对误差最小的位置。三段画面都与各自原片最接近。波形匹配不稳定，故这三段采用画面依据。</p>
+<div><table>
+<thead>
+<tr>
+<th>原编号</th>
+<th>本地剪辑与原片</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2号</td>
+<td>转码，画面支持</td>
+<td>先猜 2，模拟后改为 4</td>
+</tr>
+<tr>
+<td>3号</td>
+<td>转码，画面支持</td>
+<td>—</td>
+</tr>
+<tr>
+<td>4号</td>
+<td>转码，画面支持</td>
+<td>—</td>
+</tr>
+<tr>
+<td>5号</td>
+<td>双轨按序匹配</td>
+<td>—</td>
+</tr>
+<tr>
+<td>6号</td>
+<td>双轨按序匹配</td>
+<td>—</td>
+</tr>
+<tr>
+<td>7号</td>
+<td>双轨按序匹配</td>
+<td>—</td>
+</tr>
+<tr>
+<td>8号</td>
+<td>双轨按序匹配</td>
+<td>重剪</td>
+</tr>
+<tr>
+<td>B1</td>
+<td>双轨按序匹配</td>
+<td>—</td>
+</tr>
+<tr>
+<td>B2</td>
+<td>双轨按序匹配</td>
+<td>—</td>
+</tr>
+<tr>
+<td>B3</td>
+<td>双轨按序匹配</td>
+<td>—</td>
+</tr>
+<tr>
+<td>B4</td>
+<td>双轨按序匹配</td>
+<td>—</td>
+</tr>
+<tr>
+<td>B5</td>
+<td>双轨按序匹配</td>
+<td>—</td>
+</tr>
+<tr>
+<td>C1</td>
+<td>双轨按序匹配</td>
+<td>缺模型生成附件</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>双轨按序匹配</td>
+<td>缺模型生成附件</td>
+</tr>
+<tr>
+<td>C3</td>
+<td>双轨按序匹配</td>
+<td>缺模型生成附件</td>
+</tr>
+<tr>
+<td>C4</td>
+<td>双轨按序匹配</td>
+<td>缺模型生成附件</td>
+</tr>
+<tr>
+<td>C5</td>
+<td>双轨按序匹配</td>
+<td>缺模型生成附件</td>
+</tr>
+<tr>
+<td>C6</td>
+<td>双轨按序匹配</td>
+<td>—</td>
+</tr>
+<tr>
+<td>C7</td>
+<td>双轨按序匹配</td>
+<td>—</td>
+</tr>
+<tr>
+<td>C8</td>
+<td>双轨按序匹配</td>
+<td>—</td>
+</tr>
+<tr>
+<td>C9</td>
+<td>双轨按序匹配</td>
+<td>—</td>
+</tr>
+<tr>
+<td>C10</td>
+<td>双轨按序匹配</td>
+<td>—</td>
+</tr>
+<tr>
+<td>A1</td>
+<td>双轨按序匹配</td>
+<td>—</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>双轨按序匹配</td>
+<td>—</td>
+</tr>
+<tr>
+<td>A3</td>
+<td>双轨按序匹配</td>
+<td>—</td>
+</tr>
+<tr>
+<td>A4</td>
+<td>双轨按序匹配</td>
+<td>—</td>
+</tr>
+<tr>
+<td>A5</td>
+<td>双轨按序匹配</td>
+<td>—</td>
+</tr>
+<tr>
+<td>A6</td>
+<td>双轨按序匹配</td>
+<td>—</td>
+</tr>
+<tr>
+<td>A7</td>
+<td>双轨按序匹配</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="PROTOCOL"><header>附录　/　后续实验</header><h1>预测可靠性与混沌假设的验证方案</h1>
+<p><a href="#README">研究报告</a> · <a href="#FINDINGS">物理机制</a> · <a href="#JOURNAL">六编实验记录</a></p>
+<p>第一节报告已经完成的五次自评。接下来的方案分别检验四件事。新录像用于验证筛选效果，盅内轨迹用于检验物理解释，旧录像复测用于检验排序能否重复，双片选择用于检验模型能否自行决定先预测哪一段。</p>
+<h2>一、单片预实验结果：直接自评未区分预测正误</h2>
+<p>为了检验模型能否在不运行物理模拟时表达预测难度，每段录像单独新建对话，允许使用画面和原声，要求不使用物理模拟或外部搜索。先让模型只报告自己下一次猜对的概率，再要求给出一个点数。</p>
+<div><table>
+<thead>
+<tr>
+<th>自报概率</th>
+<th style="text-align:right">预测正确</th>
+<th style="text-align:right">预测错误</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>16.7%</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">3</td>
+</tr>
+<tr>
+<td>16.67%</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+</tr>
+</tbody>
+</table></div>
+<p>计划测试二十段。前五段报分几乎相同，实验提前暂停。唯一一次正确回答与三次错误回答同分。这五段数据不支持采用这种直接自评方式筛选预测。</p>
+<p>同五段录像的旧模拟最高占比约为 17%～32%。旧模拟与起始点数规则各预测正确两次。快速作答与旧模拟共同正确一次、共同错误三次，只有一次是旧模拟正确而快速作答错误。两种流程的提示词、工具和对话设置不同。</p>
+<p><a href="data/pilot_summary.csv">预实验汇总</a> · <a href="data/pilot_self_report.csv">自评与正误</a> · <a href="data/pilot_overlap.csv">两种流程的逐类计数</a></p>
+<h2>二、用新录像检验 20% 筛选规则</h2>
+<p><strong>研究目的。</strong> 在看到新结果之前确定选局方法，并把模拟对选择录像和选择点数的贡献分开计算。</p>
+<ol>
+<li>拍摄前固定样本量、排除标准、提示词和停止条件。每局重新随机放置骰子，记录操作者和批次，保留所有符合条件的录像。</li>
+<li>每段在独立对话中分析。先保存揭盅前的输入、模型首选和六面模拟分布，记录文件指纹和时间。即使规则要求放弃，也保留首选供事后评价。</li>
+<li>主规则为最高模拟占比达到 20% 时作答。对照规则为起始面占比达到 20% 时作答。两者采用相同的原始预测。锁定两份选择后再核对答案。</li>
+<li>分别报告作答数、正确数、错误数、放弃的正确和错误回答数。比较全答、随机选择相同数量的回答和筛选后直接猜起始点数三种参照。新旧样本分开统计。</li>
+</ol>
+<p><strong>结果判读。</strong> 每条规则若选中 k 局，就从全部 N 局中随机选取相同的 k 局作为参照。设其中全部 N 局共有 m 局首尾同面。始终猜起始点数时，随机选局的期望正确数为 k × m/N。入选局中实际首尾同面的局数减去这个期望，就是这批录像上选局带来的差额。</p>
+<p>再保持入选录像不变，比较模型和起始点数规则各自答对多少局。两者的正确数之差衡量改猜其他点数的收益。两条规则可能选出不同数量的录像，须分别计算，并同时报告作答比例。</p>
+<p>若要检验模型能否自行弃权，另设允许模型主动放弃的流程，事先记录它的选择。若要分离不同工具的贡献，同批新片可分别用于直接猜起始点数、快速视听判断、固定物理程序和模型自行建模。对有自评的流程，比较该流程自报的把握和它自己的答案。</p>
+<h2>三、用独立运动测量检验混沌假设</h2>
+<p><strong>目的。</strong> 判断模拟占比分散时，真实骰子运动是否也更容易把细微的初始差异放大。判定依据须独立于模型的预测和模拟占比。</p>
+<div><table>
+<thead>
+<tr>
+<th>检验环节</th>
+<th>实验设计</th>
+<th>主要观测量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>记录实际运动</td>
+<td>用模型看不到的同步观测设备记录盅内骰子，校验设备是否影响运动</td>
+<td>骰子位置、姿态、平动和转动速度随时间的变化</td>
+</tr>
+<tr>
+<td>测量初始条件的影响</td>
+<td>尽量重复同一骰盅运动，单独改变很小的初始位置或转速，记录实际偏差</td>
+<td>相近轨迹在相同时间的差异、差异的增长速率及最终点数变化</td>
+</tr>
+<tr>
+<td>分离建模误差</td>
+<td>固定接触参数后只改变初始条件，再固定初始条件分别改变观测误差、摩擦和回弹参数</td>
+<td>各类扰动对模拟结果分布的影响</td>
+</tr>
+<tr>
+<td>检验模型能否识别</td>
+<td>先封存模型的排序，再与独立测得的轨迹分离程度比较</td>
+<td>模型预测较难的录像，实际轨迹是否也对初始扰动更敏感</td>
+</tr>
+</tbody>
+</table></div>
+<p>若研究目标是定位敏感性开始增强的时刻，还需在同一运动的不同时间截断录像，分别给模型分析，并与同步测得的轨迹变化时间比较。若要进一步判定短暂混沌，需要事前定义动力学判据、测量误差范围和观测时长，区分碰撞造成的单次突变与持续的轨迹分离。</p>
+<h2>四、用旧录像检验首轮占比能否预测新回答的正误</h2>
+<p>先固定 C 组和后期 A 组共 17 段的首轮排序。匿去编号并打乱顺序，逐段在新对话中重新分析。用原先的占比预测新回答是否正确。这样可以检验一次模拟得到的排序能否用于同一录像的另一次预测。</p>
+<h2>五、双片比较检验模型能否提前选出较有把握的录像</h2>
+<p>已拟定八对旧录像的比较方案。每对起始点数相同，旧模拟最高占比一段达到 20%、一段低于 20%。排除单片预实验计划顺序中的前五段，避开同一长录像的相邻两局，每段只使用一次。配对与位置保密。</p>
+<p><strong>选择阶段。</strong> 每对新建会话，询问模型更有把握预测哪段，允许选择左、右或无法区分。记录一句理由。附件不可读或无法区分附件身份时记缺测。此阶段不问点数。</p>
+<p><strong>预测阶段。</strong> 先封存所有选择。若没有明确选择就停止，报告明确选择比例。否则重新排列八组，重命名文件，交换其中四对的位置。另开会话分别预测每段的点数。两阶段设置相同，均不使用物理模拟。</p>
+<p><strong>统计方法。</strong> 先报告明确选择的组数和两侧正确率。只有模型明确选择、且两段恰好一对一错时才计胜负。选中答对的录像计胜。双对、双错和放弃另列，有缺测时仅做描述。假设每对等概率获胜，按单侧 5% 精确符号检验，五组分出胜负时须全胜，八组时至少七胜。另报告按旧分数、时长、位置、拍摄批次和首尾同面划分的结果。</p>
+<p>第六编另拟定的六段自评比较尚无完整结果。跨操作者和其他物理系统的预测表现仍待检验。</p>
+</section><section id="EN"><header>English</header><h1>Can ChatGPT identify which die rolls are easier to predict? A study of 29 recorded trials</h1>
+<p><a href="#README">Chinese report</a> · <a href="#RETEST">Retest videos</a> · <a href="#RUNS">Predictions and video excerpts</a> · <a href="data/predictions.csv">Data</a> · <a href="results/metrics.json">Analysis</a></p>
+<h2>01　Motivation and research question</h2>
+<p>In a public demonstration, the die showed 5 before the shake. ChatGPT used the visible motion and collision sounds to predict 3. The reveal confirmed the prediction. We conducted 29 physical trials to investigate whether this approach improved accuracy and whether the simulated outcomes helped identify which predictions to trust before the reveal.</p>
+<h2>02　Accuracy of the predicted face</h2>
+<p>The operator recorded the initial face, covered the die with an opaque cup, shook the assembly and revealed the final face after the die settled. Each clip was analyzed in a separate conversation. Manual shaking varied across trials. In some clips, motion and sound alone gave no clear indication of whether the die had rolled. The same face can be uppermost at both ends even if the die turned over in between. The intended input ended before the reveal.</p>
+<p>ChatGPT used external motion and collision sounds to model possible trajectories. It assigned each face a share of the simulated outcomes and picked the face with the largest share. For each of 29 clips, we evaluated the final explicit pick in the first conversation. Nine further responses to three clips served as a separate repeatability analysis.</p>
+<p>ChatGPT and a rule that always predicted the starting face each scored 9/29 (31.0%). They were both right on seven clips. Only ChatGPT was right on trial 4 and B3. Only the starting-face rule was right on C8 and A6.</p>
+<h2>03　Three predictions of 4 with different outcomes</h2>
+<p>A3, A4 and A5 all started on 4, and the model predicted 4 each time. The simulated shares of 4 were 32.10%, 55.94% and 18.68%, respectively. A3 and A4 ended on 4. A5 ended on 6. Ranking these predictions by share would have placed the only incorrect answer last.</p>
+<h2>04　How simulated shares were calculated</h2>
+<p>In <a href="records.html#run-B3">B3</a>, 740 of 54,000 simulated trajectories met the collision timing and settling criteria. Face 5 had the largest share at 152/740 (20.54%). The starting face, 4, accounted for 148/740 (20.00%). These percentages describe simulations of a single trial. We assessed their relationship to accuracy across recordings.</p>
+<h2>05　Selecting predictions before the reveal</h2>
+<p>We then assessed whether the largest simulated share could guide a decision to abstain. The model answered every time. We applied the 20% cutoff retrospectively.</p>
+<div><table>
+<thead>
+<tr>
+<th>Largest share</th>
+<th style="text-align:right">Correct when initial and final faces matched</th>
+<th style="text-align:right">Correct when they differed</th>
+<th style="text-align:right">Total correct</th>
+<th style="text-align:right">Accuracy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>At least 20%</td>
+<td style="text-align:right">7/7</td>
+<td style="text-align:right">1/3</td>
+<td style="text-align:right">8/10</td>
+<td style="text-align:right">80.0%</td>
+</tr>
+<tr>
+<td>Below 20%</td>
+<td style="text-align:right">0/2</td>
+<td style="text-align:right">1/17</td>
+<td style="text-align:right">1/19</td>
+<td style="text-align:right">5.3%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Retaining the ten predictions above or at the cutoff preserved eight of nine hits and avoided eighteen of twenty errors. Coverage was 34.5%. Selecting ten answers uniformly at random would retain 10 × 9/29, or about 3.10 correct predictions on average.</p>
+<p>We also compared correct and incorrect predictions without a cutoff. The correct prediction had the larger simulated share in all 31 pairs with the same starting face, all 11 pairs that also shared a recording batch, and all seven that also shared a predicted face. The sets overlap. The last seven pairs use nine recordings, with at most four nonoverlapping pairs. <a href="#RESULTS">Matched comparisons</a></p>
+<h2>06　The role of the starting face</h2>
+<p>Applying the same cutoff to the simulated share of the initial face selected the same ten clips. Predicting the initial face on these ten clips would have yielded seven hits. Selecting ten clips uniformly at random and using that same rule would yield an expected 3.10 hits. This comparison holds both the number of answers and the face-selection rule fixed.</p>
+<p>Among the 18 clips in which ChatGPT predicted the starting face, seven of the nine predictions at or above the cutoff were correct. All nine below the cutoff were wrong.</p>
+<p>Across all 29 clips, keeping the simulated weight of the initial face and splitting the rest equally preserved 92.9% of the improvement in mean Brier score over uniform weights. Where the die ended on a different face, the model identified that face twice in twenty attempts. The main evidence concerns the relationship between simulated weights and whether the initial face was uppermost again at the end.</p>
+<p>In the later C and A batches alone, all eight predictions above or at the cutoff selected the starting face. Six were correct. None of the other nine predictions were correct.</p>
+<h2>07　Repeated predictions and direct confidence estimates</h2>
+<p>The most frequent answer appeared in 2/4 runs for B3 (50%), 3/4 for B4 (75%) and 2/4 for B5 (50%). Three of nine repeats reproduced the first pick. Selecting the highest-scoring run for each clip yielded three wrong answers. In particular, three runs for B4 predicted the correct face of five, but the run with the highest peak predicted six.</p>
+<p>For each clip, we held the most frequent answer fixed and compared its simulated share across the four runs. The ranges were 5.64 percentage points for B3, 7.24 for B4 and 2.78 for B5. B4 had the most consistent answers and the largest variation in that share.</p>
+<p>Among the nine additional responses, four met the 20% cutoff and two of those were correct.</p>
+<p>A separate pilot asked for confidence before a direct guess without simulation. The five estimates were all approximately 16.7%, and the pilot stopped after five of twenty planned clips. These estimates offered little guidance for selecting answers.</p>
+<h2>08　Physical explanations for differences in predictability</h2>
+<p>A gentle shake may leave the die on its initial face. Other differences in predictability may reflect how clearly the hand, cup and contacts can be observed or how the simulations handle friction, restitution and geometry. A die may slide without tipping or roll and return to the same face. The initial and final faces alone cannot distinguish these paths.</p>
+<p>We hypothesize that external observations may reveal when small differences in initial conditions strongly affect the motion, even when the precise final face is hard to predict. Identifying transient chaos would require independent evidence about separation of nearby trajectories over time. Uncertainty in cup displacement, contact parameters and audio matching can also broaden the simulated distribution.</p>
+<h2>09　Limitations</h2>
+<p>The study includes 29 physical trials. The nine repeats reused three recordings. The cutoff was chosen after reviewing outcomes. Hand movements, prompts, simulation parameters and analysis programs varied across recordings. B3 retained 740 trajectories, B4.3 retained 107 and C6 used a weighted summary of 35,693. The selection rule requires validation on new recordings under a common protocol.</p>
+<h2>10　Proposed validation</h2>
+<p>Fix both selection rules in advance and evaluate them on new recordings. Compare each selection with a random sample of equal size while always predicting the starting face. On the selected recordings, compare the starting-face rule with the model's answers.</p>
+<p>A separate paired comparison asks the model to select the more predictable recording without simulations. Independent measurements of the die’s motion would test the hypothesis about sensitivity to initial conditions. <a href="#PROTOCOL">Study designs</a></p>
+<h2>11　Data, code and reproducibility</h2>
+<p>Clip 1 was a feasibility pilot. For clip 2 the model predicted face 2 in both preliminary replies and chose face 4 after simulation. Clips 3–8 used a combined message. The shorter prompt is documented for all B runs and C1–C9. The B batch retained recordings with computer fan noise of unknown effect. Clips C1–C10 and A1–A7 were all included. Other footage with intrusive street noise was discarded before submission. All 19 adjacent pairs in the last three batches shared a boundary face.</p>
+<p>Clip 8 was recut after an accidental upload including the reveal. A5 matches the report’s frame measurements, sound profiles and simulation counts. Eight generated analysis files for C1–C5 are unavailable. The five recordings, answers and six-face distributions are preserved. All 18 face counts for B3.3, B4.3 and B5.3 were checked against the original simulation archives. The <a href="#EVIDENCE">evidence log</a> documents these checks. Each public excerpt shows the initial and final faces. <a href="#PROCESS">Supporting records</a> include de-identified exchanges, excerpts from analysis reports, simulation tables and source listings. The 29 de-identified videos in the inputs folder end before the reveal. The display timestamps are preserved. Audio outside the muted intervals is unchanged. Hand details and backgrounds are blurred. Spoken labels were silenced in 26 clips. The altered hand detail may affect tracking. Use a fresh conversation for each clip, then consult the <a href="data/retest.csv">mapping</a> and the <a href="#RUNS">answer clips</a>. The original uploads, chat pages and simulation environments remain private.</p>
+<p>For offline review, extract the entire archive and open <code>index.html</code>, <a href="records.html">records.html</a> or <a href="retest.html">retest.html</a> in the repository root.</p>
+<p>Run <code>python check_records.py</code>, <code>python analyze.py</code> and <code>python -m unittest -v</code> with Python 3.10+ in the repository root to reproduce the statistics and charts.</p>
+<h3>Related work</h3>
+<ul>
+<li><a href="https://pubs.aip.org/aip/cha/article-abstract/22/4/047504/341749/The-three-dimensional-dynamics-of-the-die-throw">The three-dimensional dynamics of the die throw</a> examines how initial conditions and impacts affect die motion.</li>
+<li><a href="https://arxiv.org/abs/2106.08261">Physion</a> evaluates visual prediction of physical outcomes.</li>
+<li><a href="https://arxiv.org/abs/2207.05221">Language Models (Mostly) Know What They Know</a> distinguishes predicting whether an answer is known from evaluating a proposed answer.</li>
+<li><a href="https://arxiv.org/abs/2204.13631">Reliable Visual Question Answering</a> compares risk and coverage when a system may abstain.</li>
+<li><a href="https://arxiv.org/abs/2608.13167">TRAPSBench</a> studies when visual evidence permits physical inference.</li>
+<li><a href="https://arxiv.org/abs/2611.34126">ClueProbe</a> separates sufficient, partial and absent evidence in video questions.</li>
+</ul>
+</section><section id="CHANGELOG"><header>版本记录</header><h1>版本记录</h1>
+<h2>v0.3.0-rc19 · 仓库首页直接展示实验数据</h2>
+<p>在 README 开头列出全部首轮预测的分组结果和筛选图，正文嵌入 17 段录像的排序图与 B3 的位移对照图。第 11 章逐局列出 29 份首轮数据、分析记录和录像链接，第 7 章保留同片复测结果。实验数据、录像、分析代码和计算结果与 RC18 一致。</p>
+<h2>v0.3.0-rc18 · 预测筛选、同片复测与独立复核</h2>
+<p>合并修订稿中的逐局案例、模拟占比定义、七张结果表及分层配对分析。在统计附录各节说明检验目的，补充不同物理解释与模拟方法的差异。保留 29 段脱敏复测录像及逐次记录。下载并完整解压后，可用 <code>index.html</code> 阅读报告、<code>records.html</code> 查阅记录、<code>retest.html</code> 独立复测。本版沿用 RC17 的实验编号、数据、媒体文件、统计程序及计算结果。</p>
+<h2>v0.3.0-rc17 · 实验起因、预测可靠性与后续验证</h2>
+<p>研究报告分为十一章。第三章比较 A3、A4、A5，第四章说明 B3 的模拟占比，第五至第七章分别报告筛选效果、起始面的作用及同一录像的复测结果。实验数据、录像和统计方法沿用 RC16。</p>
+<h2>v0.3.0-rc16 · 研究目的、实验方法与主要结论</h2>
+<p>恢复 RC11 的报告结构。首轮分析分别比较全部作答与选择性预测，复测分析分别报告答案一致性、同一点数的模拟占比变化和按占比选择答案的准确性。保留后续补充的 29 段复测录像、逐次记录和复算资料。</p>
+<h2>v0.3.0-rc15 · 揭盅前判断哪些预测更可靠</h2>
+<p>中英文报告从实验起因讲起，用同一批录像说明模拟占比怎样影响我们对预测的判断。首轮分析、同片复测与模型直接自评分开报告。筛选附录补充了模型采用同一猜法时的分组结果，统计附录列出重复建模时同一点数的占比变化。实验编号、录像、数据及复算程序沿用 RC14。</p>
+<h2>v0.3.0-rc14 · 分别衡量选择录像和预测点数的作用</h2>
+<p>重写中英文研究报告。固定猜法和作答局数，比较随机选局与按模拟占比选局。固定入选录像，统计改变点数对预测成绩的影响。复测部分分别列出答案一致性、同一点数的模拟占比变化，以及按最高占比选取答案的结果。附录补充计算方法与验证标准。逐次数据、录像、模拟材料、统计程序和原有计算结果沿用 RC13。</p>
+<h2>v0.3.0-rc13 · 从猜点数到判断预测的可靠性</h2>
+<p>首页用 A3～A5 和 B3 介绍问题与计算方法，分开讨论不同录像的筛选效果、同一录像的复测结果和物理解释。方法附录增加术语与计数示例，统计附录说明每项比较要回答的问题。沿用 RC12 的录像、逐次数据、实验记录、程序和统计结果。</p>
+<h2>v0.3.0-rc12 · 独立复测录像</h2>
+<p>新增 <a href="#RETEST">29 段脱敏的送测录像</a>。每段使用随机文件名，保留起始骰面、摇动过程和碰撞声。逐次记录中分列复测入口与答案。补充<a href="data/retest.csv">逐段报号区间与校验值</a>。沿用原有实验编号、预测数据、结果和首尾核对短片。</p>
+<h2>v0.3.0-rc11 · 逐次实验材料与作者寄语</h2>
+<p>将首轮、复测与自评结果放在研究假设之前。新增<a href="#PROCESS">逐次过程材料</a>、模拟计数核对程序及作者寄语。原始编号、统计数据、图表和首尾短片沿用 rc10。</p>
+<h2>v0.3.0-rc10 · 选择性预测与复测一致性</h2>
+<p>增加等量随机抽取的参照、复测答案频率和同一点数的占比变化。按会话核对提问范围，复算三份第三次复测的六面计数。逐次表只更新 A5、B3.3、B4.3、B5.3 的归档备注，预测数据和实拍短片保持不变。</p>
+<h2>v0.3.0-rc9 · 复测解释、提问记录与 A5 核验</h2>
+<p>区分重复回答的一致性与筛选预测的准确性。补录实际提问、流程预实验及环境声处理，订正后两批的取样说明。依据逐帧测量、音频和模拟文件复核 A5。保留原始数据表、录像和统计结果。</p>
+<h2>v0.3.0-rc8 · 点数预测的可靠性与混沌假设</h2>
+<p>重写中英文研究报告、实验记录和分析附录。增加首尾同面与换面两类录像的分组统计，补充区分模拟不确定性与物理敏感性的实验设计。图表采用中文标注。沿用 rc7 的逐次数据、录像编号及公开短片。</p>
+<h2>v0.3.0-rc7 · 三次都猜 4</h2>
+<p>以 A3～A5 开篇，按选局、建模、统计和实验手记分章。原编号、原始数据表、证据短片及计算程序沿用 rc6。</p>
+<h2>v0.3.0-rc6 · 允许跳过时如何选局</h2>
+<p>新增两种选局分数、不同门槛的覆盖率和正确率、逐局名单及复测对照。首页分开报告选局、选点和直接自评。新增统计输出和图。沿用 rc5 的原始编号、数据和首尾短片，没有新增实拍或回答。</p>
+<h2>v0.3.0-rc5 · 结论与证据复核</h2>
+<p>拆分模拟排序、直接自评与跨系统泛化。区分两批七对比较、十一局首选不同与四局胜负不同，补上自评与正误交叉表。未新增试验。</p>
+<h2>v0.3.0-rc4 · 逐局视频核验</h2>
+<p>加入 29 段首尾特写，链接到全部 38 次回答。补入高混乱组筛选前的模拟分解，区分同面判断与换面预测，新增评分说明和展望。</p>
+<h2>v0.3.0-rc3 · 结论复核</h2>
+<p>恢复原始争议、可预测性问题、对照证据与统计参照。补入两张模拟摘录表。没有新增实拍或模型回答。</p>
+<h2>v0.3.0-rc2 · 补充复核</h2>
+<p>补齐高混乱组的随机参照、同策略分层置换、首轮与复测的区别、B3 的输入构建过程。仅复算已有记录，没有新增试次。</p>
+<h2>v0.3.0-rc1 · 本地审阅</h2>
+<p>恢复原编号和复测后缀。新增六编研究过程、逐次查阅表、逐片核验与缺件记录。首轮统计口径不变。尚未纳入媒体和会话正文。</p>
+<h2>v0.2.0 · 公开候选稿</h2>
+<ul>
+<li>以重新编号的 29 段实拍和 38 份建模回答为基础，补入五段快速自评的汇总和配对计数。双片研究仅报告方案。</li>
+<li>增加同条件排序、真值名次与重排参考、起始面简化对照、复测稳定性、提问类别、模拟参数与声峰间隔分析。</li>
+<li>加入一个单视角深度假设案例及可复算图表。区分可模拟的候选过程与独立测得的真实轨迹。</li>
+<li>只保留统计所需摘录，不沿用工作目录的文件名、媒体、账号资料、会话、录制时间或盲测标识。</li>
+</ul>
+<h2>此版本之前</h2>
+<p>曾有未发布的分析草稿。旧表编号与本版不通用。后续更新记录见<a href="#PROTOCOL">研究进度</a>。</p>
+</section><section id="END"><header>作者的话</header><h1>作者的话</h1>
+<p>我才疏学浅，实验条件也比较简陋。手动摇盅时，我很难让每次实验的初始状态和动作都保持一致，样本量与建模统一性也存在局限。文中的理论分析、统计推导和物理解释如有疏漏，欢迎大家指出与批评。</p>
+<p>欢迎大家利用公开的首尾短片、数据表与模拟资料核对点数并复算统计。也欢迎大家用这 29 段揭盅前的复测录像独立测试，或用自己拍摄的录像重复实验。无论结果是否与本文一致，都欢迎分享，让我们一起探讨模型在这类任务中的能力边界。</p>
+</section></article></main><script>
+const nav=document.querySelector('nav'),a=Array.from(nav.querySelectorAll('a[href^="#"]')),b=a.map(x=>document.getElementById(x.hash.slice(1)));let cur=-1;function mark(){let i=Math.max(0,b.filter(s=>s.getBoundingClientRect().top<110).length-1);if(i===cur)return;cur=i;a.forEach((x,j)=>x.classList.toggle('on',j===i));let e=a[i],r=e.getBoundingClientRect(),v=nav.getBoundingClientRect();if(window.innerWidth>890){if(r.bottom>v.bottom||r.top<v.top)nav.scrollTop+=r.top-v.top-v.height/3}else if(r.left<v.left||r.right>v.right)nav.scrollLeft+=r.left-v.left-22}window.addEventListener('scroll',mark,{passive:true});window.addEventListener('load',mark);mark()
+</script></body></html>

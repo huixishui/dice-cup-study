@@ -1,0 +1,1548 @@
+{
+  "aggregate_inputs": {
+    "adjacent": 19,
+    "matching": 19,
+    "pilot": {
+      "completed": 5.0,
+      "planned": 20.0,
+      "previous_hits": 2.0,
+      "previous_max_pct": 32.0,
+      "previous_min_pct": 17.0,
+      "q_max_count": 4.0,
+      "q_max_pct": 16.7,
+      "q_min_count": 1.0,
+      "q_min_pct": 16.67,
+      "quick_hits": 1.0,
+      "start_hits": 2.0
+    },
+    "pilot_discordant": 1
+  },
+  "all_runs": {
+    "both": 9,
+    "hits": 12,
+    "mean_rank": 2.894737,
+    "n": 38,
+    "picked_start": 22,
+    "start_rule": 12
+  },
+  "before_without_zero": {
+    "5号": {
+      "start_share": 0.12981127634614703,
+      "top": 1
+    },
+    "7号": {
+      "start_share": 0.16773730033830192,
+      "top": 1
+    },
+    "8号": {
+      "start_share": 0.16186284257214822,
+      "top": 1
+    },
+    "A2": {
+      "start_share": 0.19769318115020615,
+      "top": 1
+    },
+    "A3": {
+      "start_share": 0.16605542918286523,
+      "top": 1
+    },
+    "B4": {
+      "start_share": 0.13664807178281346,
+      "top": 6
+    },
+    "B5": {
+      "start_share": 0.130821220228914,
+      "top": 1
+    },
+    "C6": {
+      "start_share": 0.15409393688919146,
+      "top": 2
+    },
+    "C7": {
+      "start_share": 0.16110599076151152,
+      "top": 2
+    },
+    "C8": {
+      "start_share": 0.15563000673564611,
+      "top": 3
+    }
+  },
+  "by_threshold": {
+    "18%": {
+      "all_high": {
+        "both": 7,
+        "hits": 8,
+        "mean_rank": 2.411765,
+        "n": 17,
+        "picked_start": 14,
+        "start_rule": 7
+      },
+      "all_low": {
+        "both": 0,
+        "hits": 1,
+        "mean_rank": 3.625,
+        "n": 12,
+        "picked_start": 4,
+        "start_rule": 2
+      },
+      "later_high": {
+        "both": 6,
+        "hits": 6,
+        "mean_rank": 2.230769,
+        "n": 13,
+        "picked_start": 13,
+        "start_rule": 6
+      },
+      "later_low": {
+        "both": 0,
+        "hits": 0,
+        "mean_rank": 2.75,
+        "n": 4,
+        "picked_start": 2,
+        "start_rule": 2
+      }
+    },
+    "19%": {
+      "all_high": {
+        "both": 7,
+        "hits": 8,
+        "mean_rank": 1.541667,
+        "n": 12,
+        "picked_start": 11,
+        "start_rule": 7
+      },
+      "all_low": {
+        "both": 0,
+        "hits": 1,
+        "mean_rank": 3.882353,
+        "n": 17,
+        "picked_start": 7,
+        "start_rule": 2
+      },
+      "later_high": {
+        "both": 6,
+        "hits": 6,
+        "mean_rank": 1.65,
+        "n": 10,
+        "picked_start": 10,
+        "start_rule": 6
+      },
+      "later_low": {
+        "both": 0,
+        "hits": 0,
+        "mean_rank": 3.357143,
+        "n": 7,
+        "picked_start": 5,
+        "start_rule": 2
+      }
+    },
+    "20%": {
+      "all_high": {
+        "both": 7,
+        "hits": 8,
+        "mean_rank": 1.3,
+        "n": 10,
+        "picked_start": 9,
+        "start_rule": 7
+      },
+      "all_low": {
+        "both": 0,
+        "hits": 1,
+        "mean_rank": 3.763158,
+        "n": 19,
+        "picked_start": 9,
+        "start_rule": 2
+      },
+      "later_high": {
+        "both": 6,
+        "hits": 6,
+        "mean_rank": 1.375,
+        "n": 8,
+        "picked_start": 8,
+        "start_rule": 6
+      },
+      "later_low": {
+        "both": 0,
+        "hits": 0,
+        "mean_rank": 3.222222,
+        "n": 9,
+        "picked_start": 7,
+        "start_rule": 2
+      }
+    },
+    "21%": {
+      "all_high": {
+        "both": 7,
+        "hits": 7,
+        "mean_rank": 1.333333,
+        "n": 9,
+        "picked_start": 9,
+        "start_rule": 7
+      },
+      "all_low": {
+        "both": 0,
+        "hits": 2,
+        "mean_rank": 3.625,
+        "n": 20,
+        "picked_start": 9,
+        "start_rule": 2
+      },
+      "later_high": {
+        "both": 6,
+        "hits": 6,
+        "mean_rank": 1.375,
+        "n": 8,
+        "picked_start": 8,
+        "start_rule": 6
+      },
+      "later_low": {
+        "both": 0,
+        "hits": 0,
+        "mean_rank": 3.222222,
+        "n": 9,
+        "picked_start": 7,
+        "start_rule": 2
+      }
+    },
+    "22%": {
+      "all_high": {
+        "both": 5,
+        "hits": 5,
+        "mean_rank": 1.428571,
+        "n": 7,
+        "picked_start": 7,
+        "start_rule": 5
+      },
+      "all_low": {
+        "both": 2,
+        "hits": 4,
+        "mean_rank": 3.386364,
+        "n": 22,
+        "picked_start": 11,
+        "start_rule": 4
+      },
+      "later_high": {
+        "both": 4,
+        "hits": 4,
+        "mean_rank": 1.5,
+        "n": 6,
+        "picked_start": 6,
+        "start_rule": 4
+      },
+      "later_low": {
+        "both": 2,
+        "hits": 2,
+        "mean_rank": 2.818182,
+        "n": 11,
+        "picked_start": 9,
+        "start_rule": 4
+      }
+    },
+    "23%": {
+      "all_high": {
+        "both": 5,
+        "hits": 5,
+        "mean_rank": 1.333333,
+        "n": 6,
+        "picked_start": 6,
+        "start_rule": 5
+      },
+      "all_low": {
+        "both": 2,
+        "hits": 4,
+        "mean_rank": 3.326087,
+        "n": 23,
+        "picked_start": 12,
+        "start_rule": 4
+      },
+      "later_high": {
+        "both": 4,
+        "hits": 4,
+        "mean_rank": 1.4,
+        "n": 5,
+        "picked_start": 5,
+        "start_rule": 4
+      },
+      "later_low": {
+        "both": 2,
+        "hits": 2,
+        "mean_rank": 2.75,
+        "n": 12,
+        "picked_start": 10,
+        "start_rule": 4
+      }
+    },
+    "25%": {
+      "all_high": {
+        "both": 4,
+        "hits": 4,
+        "mean_rank": 1.4,
+        "n": 5,
+        "picked_start": 5,
+        "start_rule": 4
+      },
+      "all_low": {
+        "both": 3,
+        "hits": 5,
+        "mean_rank": 3.229167,
+        "n": 24,
+        "picked_start": 13,
+        "start_rule": 5
+      },
+      "later_high": {
+        "both": 4,
+        "hits": 4,
+        "mean_rank": 1.4,
+        "n": 5,
+        "picked_start": 5,
+        "start_rule": 4
+      },
+      "later_low": {
+        "both": 2,
+        "hits": 2,
+        "mean_rank": 2.75,
+        "n": 12,
+        "picked_start": 10,
+        "start_rule": 4
+      }
+    }
+  },
+  "changed": {
+    "both": 0,
+    "hits": 2,
+    "mean_rank": 3.675,
+    "n": 20,
+    "picked_start": 11,
+    "start_rule": 0
+  },
+  "examples": {
+    "by_depth": {
+      "100": [
+        34,
+        45,
+        40,
+        26,
+        50,
+        38
+      ],
+      "28": [
+        17,
+        17,
+        16,
+        30,
+        11,
+        26
+      ],
+      "65": [
+        52,
+        48,
+        51,
+        92,
+        91,
+        56
+      ]
+    },
+    "counts": [
+      103,
+      110,
+      107,
+      148,
+      152,
+      120
+    ],
+    "depth_run": "B3",
+    "max_changes": 16,
+    "min_changes": 0,
+    "observed_strictly_last": 580,
+    "settings": 598,
+    "timing_run": "B4.3",
+    "zero_changes": 49
+  },
+  "filters": {
+    "after_hits": 4,
+    "before_hits": 6,
+    "first": 14,
+    "gained": [],
+    "lost": [
+      "C8",
+      "A6"
+    ],
+    "lower_start": 13,
+    "lower_zero": 9,
+    "paired_hit_p": 0.5,
+    "picked_start_after": 7,
+    "picked_start_before": 13,
+    "records": 21,
+    "return_pp": 0.565429,
+    "zero_n": 10,
+    "zero_pp": -3.819604
+  },
+  "followups": {
+    "extra": 9,
+    "outcome": 7,
+    "size": 3
+  },
+  "later": {
+    "both": 6,
+    "hits": 6,
+    "mean_rank": 2.352941,
+    "n": 17,
+    "picked_start": 15,
+    "start_rule": 8
+  },
+  "ordering": {
+    "across": {
+      "auc": 0.821429,
+      "clips": 3,
+      "pairs": 28,
+      "ties": 0,
+      "wins": 23
+    },
+    "across_nonzero": {
+      "auc": 0.625,
+      "clips": 2,
+      "pairs": 8,
+      "ties": 0,
+      "wins": 5
+    },
+    "later": {
+      "auc": 0.939394,
+      "clips": 17,
+      "max_disjoint": 6,
+      "pairs": 66,
+      "ties": 0,
+      "wins": 62
+    },
+    "later_keep": {
+      "auc": 0.708333,
+      "clips": 17,
+      "max_disjoint": 8,
+      "pairs": 72,
+      "ties": 0,
+      "wins": 51
+    },
+    "stage_start": {
+      "auc": 1.0,
+      "clips": 14,
+      "max_disjoint": 6,
+      "pairs": 11,
+      "ties": 0,
+      "wins": 11
+    },
+    "stage_start_pick": {
+      "auc": 1.0,
+      "clips": 9,
+      "max_disjoint": 4,
+      "pairs": 7,
+      "ties": 0,
+      "wins": 7
+    },
+    "start": {
+      "auc": 1.0,
+      "clips": 23,
+      "max_disjoint": 8,
+      "pairs": 31,
+      "ties": 0,
+      "wins": 31
+    },
+    "within": {
+      "auc": 0.142857,
+      "clips": 2,
+      "pairs": 7,
+      "ties": 0,
+      "wins": 1
+    }
+  },
+  "outcome_counts": [
+    5,
+    1,
+    3,
+    5,
+    4,
+    11
+  ],
+  "paired_accuracy_p": 1.0,
+  "primary": {
+    "both": 7,
+    "hits": 9,
+    "mean_rank": 2.913793,
+    "n": 29,
+    "picked_start": 18,
+    "start_rule": 9
+  },
+  "probability": {
+    "changed_conditional_share": 0.205084,
+    "full": 0.766966,
+    "only_start_mass": 0.771682,
+    "uniform": 0.833333
+  },
+  "rank_reference": {
+    "stage_start": {
+      "allocations": "960",
+      "expected": 2.972989,
+      "lower_tail": 0.33125,
+      "two_sided": 0.67395833
+    },
+    "uniform": {
+      "allocations": "36845653286788892983296",
+      "expected": 3.5,
+      "lower_tail": 0.03355591,
+      "two_sided": 0.0669947
+    }
+  },
+  "recovered": {
+    "audio": [
+      [
+        0.21112695265714287,
+        0.7558005804299517
+      ],
+      [
+        0.18866051192857142,
+        0.7929742232942604
+      ]
+    ],
+    "by_stage": {
+      "S1": [
+        0.16666666666666666,
+        0.11414752
+      ],
+      "S2": [
+        1.0,
+        0.21039095
+      ],
+      "S234": [
+        0.9375,
+        0.00196325
+      ],
+      "S3": [
+        0.8095238095238095,
+        0.17830398
+      ],
+      "S34": [
+        0.9393939393939394,
+        0.00517487
+      ],
+      "S4": [
+        1.0,
+        0.00691587
+      ],
+      "all": [
+        0.8611111111111112,
+        0.0669947
+      ]
+    },
+    "conditional": [
+      0.7,
+      0.013541666666666667,
+      0.025,
+      0.55625
+    ],
+    "permutations": 960,
+    "share": 0.928931439658112,
+    "stage_hits": [
+      7.257142857142857,
+      0.26850951931036965
+    ],
+    "stage_start": [
+      7.128571428571429,
+      6.612556839314209e-06
+    ],
+    "two_share": 0.5888232599090302,
+    "uniform": [
+      0.04130777583832931,
+      0.05056555815376996,
+      0.03326308224008433,
+      0.050389681364520586,
+      0.15048576038593978
+    ]
+  },
+  "repeat_rounds": [
+    {
+      "both": 1,
+      "hits": 2,
+      "mean_rank": 1.666667,
+      "n": 3,
+      "picked_start": 1,
+      "start_rule": 1
+    },
+    {
+      "both": 1,
+      "hits": 1,
+      "mean_rank": 4.0,
+      "n": 3,
+      "picked_start": 2,
+      "start_rule": 1
+    },
+    {
+      "both": 1,
+      "hits": 1,
+      "mean_rank": 2.5,
+      "n": 3,
+      "picked_start": 1,
+      "start_rule": 1
+    },
+    {
+      "both": 0,
+      "hits": 1,
+      "mean_rank": 2.0,
+      "n": 3,
+      "picked_start": 1,
+      "start_rule": 1
+    }
+  ],
+  "retention": {
+    "allocations": 120,
+    "blocks": 4,
+    "changed_mean": 0.176851,
+    "clips": 12,
+    "mass_p": 0.025,
+    "order_p": 0.116667,
+    "same_mean": 0.282884
+  },
+  "retention_without_last": {
+    "allocations": 40,
+    "blocks": 3,
+    "changed_mean": 0.174361,
+    "clips": 9,
+    "mass_p": 0.075,
+    "order_p": 0.225,
+    "same_mean": 0.219949
+  },
+  "same": {
+    "both": 7,
+    "hits": 7,
+    "mean_rank": 1.222222,
+    "n": 9,
+    "picked_start": 7,
+    "start_rule": 9
+  },
+  "selection": {
+    "by_outcome": {
+      "initial": {
+        "at_least_20": {
+          "changed": {
+            "clips": [
+              "B3",
+              "C5",
+              "C10"
+            ],
+            "correct": 1,
+            "n": 3
+          },
+          "same": {
+            "clips": [
+              "B4",
+              "C3",
+              "C6",
+              "C7",
+              "A3",
+              "A4",
+              "A7"
+            ],
+            "correct": 7,
+            "n": 7
+          }
+        },
+        "below_20": {
+          "changed": {
+            "clips": [
+              "2号",
+              "3号",
+              "4号",
+              "5号",
+              "6号",
+              "7号",
+              "8号",
+              "B1",
+              "B2",
+              "B5",
+              "C1",
+              "C2",
+              "C4",
+              "C9",
+              "A1",
+              "A2",
+              "A5"
+            ],
+            "correct": 1,
+            "n": 17
+          },
+          "same": {
+            "clips": [
+              "C8",
+              "A6"
+            ],
+            "correct": 0,
+            "n": 2
+          }
+        }
+      },
+      "peak": {
+        "at_least_20": {
+          "changed": {
+            "clips": [
+              "B3",
+              "C5",
+              "C10"
+            ],
+            "correct": 1,
+            "n": 3
+          },
+          "same": {
+            "clips": [
+              "B4",
+              "C3",
+              "C6",
+              "C7",
+              "A3",
+              "A4",
+              "A7"
+            ],
+            "correct": 7,
+            "n": 7
+          }
+        },
+        "below_20": {
+          "changed": {
+            "clips": [
+              "2号",
+              "3号",
+              "4号",
+              "5号",
+              "6号",
+              "7号",
+              "8号",
+              "B1",
+              "B2",
+              "B5",
+              "C1",
+              "C2",
+              "C4",
+              "C9",
+              "A1",
+              "A2",
+              "A5"
+            ],
+            "correct": 1,
+            "n": 17
+          },
+          "same": {
+            "clips": [
+              "C8",
+              "A6"
+            ],
+            "correct": 0,
+            "n": 2
+          }
+        }
+      }
+    },
+    "initial": {
+      "hit": {
+        "auc": 0.8666666666666667,
+        "pairs": 180,
+        "ties": 0,
+        "wins": 156
+      },
+      "same": {
+        "auc": 0.8333333333333334,
+        "pairs": 180,
+        "ties": 0,
+        "wins": 150
+      },
+      "stages": {
+        "S1": {
+          "accuracy": null,
+          "answered": 0,
+          "clips": [],
+          "correct": 0,
+          "coverage": 0.0,
+          "skipped": 7,
+          "skipped_correct": 1,
+          "start_correct": 0
+        },
+        "S2": {
+          "accuracy": 1,
+          "answered": 2,
+          "clips": [
+            "B3",
+            "B4"
+          ],
+          "correct": 2,
+          "coverage": 0.4,
+          "skipped": 3,
+          "skipped_correct": 0,
+          "start_correct": 1
+        },
+        "S3": {
+          "accuracy": 0.6,
+          "answered": 5,
+          "clips": [
+            "C3",
+            "C5",
+            "C6",
+            "C7",
+            "C10"
+          ],
+          "correct": 3,
+          "coverage": 0.5,
+          "skipped": 5,
+          "skipped_correct": 0,
+          "start_correct": 3
+        },
+        "S4": {
+          "accuracy": 1,
+          "answered": 3,
+          "clips": [
+            "A3",
+            "A4",
+            "A7"
+          ],
+          "correct": 3,
+          "coverage": 0.42857142857142855,
+          "skipped": 4,
+          "skipped_correct": 0,
+          "start_correct": 3
+        }
+      },
+      "thresholds": {
+        "0": {
+          "accuracy": 0.3103448275862069,
+          "answered": 29,
+          "clips": [
+            "2号",
+            "3号",
+            "4号",
+            "5号",
+            "6号",
+            "7号",
+            "8号",
+            "B1",
+            "B2",
+            "B3",
+            "B4",
+            "B5",
+            "C1",
+            "C2",
+            "C3",
+            "C4",
+            "C5",
+            "C6",
+            "C7",
+            "C8",
+            "C9",
+            "C10",
+            "A1",
+            "A2",
+            "A3",
+            "A4",
+            "A5",
+            "A6",
+            "A7"
+          ],
+          "correct": 9,
+          "coverage": 1.0,
+          "skipped": 0,
+          "skipped_correct": 0,
+          "start_correct": 9
+        },
+        "18": {
+          "accuracy": 0.5333333333333333,
+          "answered": 15,
+          "clips": [
+            "B3",
+            "B4",
+            "C2",
+            "C3",
+            "C4",
+            "C5",
+            "C6",
+            "C7",
+            "C10",
+            "A1",
+            "A2",
+            "A3",
+            "A4",
+            "A5",
+            "A7"
+          ],
+          "correct": 8,
+          "coverage": 0.5172413793103449,
+          "skipped": 14,
+          "skipped_correct": 1,
+          "start_correct": 7
+        },
+        "19": {
+          "accuracy": 0.6666666666666666,
+          "answered": 12,
+          "clips": [
+            "B3",
+            "B4",
+            "C3",
+            "C5",
+            "C6",
+            "C7",
+            "C10",
+            "A1",
+            "A2",
+            "A3",
+            "A4",
+            "A7"
+          ],
+          "correct": 8,
+          "coverage": 0.41379310344827586,
+          "skipped": 17,
+          "skipped_correct": 1,
+          "start_correct": 7
+        },
+        "20": {
+          "accuracy": 0.8,
+          "answered": 10,
+          "clips": [
+            "B3",
+            "B4",
+            "C3",
+            "C5",
+            "C6",
+            "C7",
+            "C10",
+            "A3",
+            "A4",
+            "A7"
+          ],
+          "correct": 8,
+          "coverage": 0.3448275862068966,
+          "skipped": 19,
+          "skipped_correct": 1,
+          "start_correct": 7
+        },
+        "21": {
+          "accuracy": 0.7777777777777778,
+          "answered": 9,
+          "clips": [
+            "B4",
+            "C3",
+            "C5",
+            "C6",
+            "C7",
+            "C10",
+            "A3",
+            "A4",
+            "A7"
+          ],
+          "correct": 7,
+          "coverage": 0.3103448275862069,
+          "skipped": 20,
+          "skipped_correct": 2,
+          "start_correct": 7
+        },
+        "22": {
+          "accuracy": 0.7142857142857143,
+          "answered": 7,
+          "clips": [
+            "B4",
+            "C3",
+            "C5",
+            "C10",
+            "A3",
+            "A4",
+            "A7"
+          ],
+          "correct": 5,
+          "coverage": 0.2413793103448276,
+          "skipped": 22,
+          "skipped_correct": 4,
+          "start_correct": 5
+        },
+        "25": {
+          "accuracy": 0.8,
+          "answered": 5,
+          "clips": [
+            "C3",
+            "C5",
+            "A3",
+            "A4",
+            "A7"
+          ],
+          "correct": 4,
+          "coverage": 0.1724137931034483,
+          "skipped": 24,
+          "skipped_correct": 5,
+          "start_correct": 4
+        },
+        "30": {
+          "accuracy": 1,
+          "answered": 3,
+          "clips": [
+            "A3",
+            "A4",
+            "A7"
+          ],
+          "correct": 3,
+          "coverage": 0.10344827586206896,
+          "skipped": 26,
+          "skipped_correct": 6,
+          "start_correct": 3
+        }
+      }
+    },
+    "peak": {
+      "hit": {
+        "auc": 0.8611111111111112,
+        "pairs": 180,
+        "ties": 0,
+        "wins": 155
+      },
+      "same": {
+        "auc": 0.7777777777777778,
+        "pairs": 180,
+        "ties": 0,
+        "wins": 140
+      },
+      "stages": {
+        "S1": {
+          "accuracy": null,
+          "answered": 0,
+          "clips": [],
+          "correct": 0,
+          "coverage": 0.0,
+          "skipped": 7,
+          "skipped_correct": 1,
+          "start_correct": 0
+        },
+        "S2": {
+          "accuracy": 1,
+          "answered": 2,
+          "clips": [
+            "B3",
+            "B4"
+          ],
+          "correct": 2,
+          "coverage": 0.4,
+          "skipped": 3,
+          "skipped_correct": 0,
+          "start_correct": 1
+        },
+        "S3": {
+          "accuracy": 0.6,
+          "answered": 5,
+          "clips": [
+            "C3",
+            "C5",
+            "C6",
+            "C7",
+            "C10"
+          ],
+          "correct": 3,
+          "coverage": 0.5,
+          "skipped": 5,
+          "skipped_correct": 0,
+          "start_correct": 3
+        },
+        "S4": {
+          "accuracy": 1,
+          "answered": 3,
+          "clips": [
+            "A3",
+            "A4",
+            "A7"
+          ],
+          "correct": 3,
+          "coverage": 0.42857142857142855,
+          "skipped": 4,
+          "skipped_correct": 0,
+          "start_correct": 3
+        }
+      },
+      "thresholds": {
+        "0": {
+          "accuracy": 0.3103448275862069,
+          "answered": 29,
+          "clips": [
+            "2号",
+            "3号",
+            "4号",
+            "5号",
+            "6号",
+            "7号",
+            "8号",
+            "B1",
+            "B2",
+            "B3",
+            "B4",
+            "B5",
+            "C1",
+            "C2",
+            "C3",
+            "C4",
+            "C5",
+            "C6",
+            "C7",
+            "C8",
+            "C9",
+            "C10",
+            "A1",
+            "A2",
+            "A3",
+            "A4",
+            "A5",
+            "A6",
+            "A7"
+          ],
+          "correct": 9,
+          "coverage": 1.0,
+          "skipped": 0,
+          "skipped_correct": 0,
+          "start_correct": 9
+        },
+        "18": {
+          "accuracy": 0.47058823529411764,
+          "answered": 17,
+          "clips": [
+            "5号",
+            "6号",
+            "B3",
+            "B4",
+            "C2",
+            "C3",
+            "C4",
+            "C5",
+            "C6",
+            "C7",
+            "C10",
+            "A1",
+            "A2",
+            "A3",
+            "A4",
+            "A5",
+            "A7"
+          ],
+          "correct": 8,
+          "coverage": 0.5862068965517241,
+          "skipped": 12,
+          "skipped_correct": 1,
+          "start_correct": 7
+        },
+        "19": {
+          "accuracy": 0.6666666666666666,
+          "answered": 12,
+          "clips": [
+            "B3",
+            "B4",
+            "C3",
+            "C5",
+            "C6",
+            "C7",
+            "C10",
+            "A1",
+            "A2",
+            "A3",
+            "A4",
+            "A7"
+          ],
+          "correct": 8,
+          "coverage": 0.41379310344827586,
+          "skipped": 17,
+          "skipped_correct": 1,
+          "start_correct": 7
+        },
+        "20": {
+          "accuracy": 0.8,
+          "answered": 10,
+          "clips": [
+            "B3",
+            "B4",
+            "C3",
+            "C5",
+            "C6",
+            "C7",
+            "C10",
+            "A3",
+            "A4",
+            "A7"
+          ],
+          "correct": 8,
+          "coverage": 0.3448275862068966,
+          "skipped": 19,
+          "skipped_correct": 1,
+          "start_correct": 7
+        },
+        "21": {
+          "accuracy": 0.7777777777777778,
+          "answered": 9,
+          "clips": [
+            "B4",
+            "C3",
+            "C5",
+            "C6",
+            "C7",
+            "C10",
+            "A3",
+            "A4",
+            "A7"
+          ],
+          "correct": 7,
+          "coverage": 0.3103448275862069,
+          "skipped": 20,
+          "skipped_correct": 2,
+          "start_correct": 7
+        },
+        "22": {
+          "accuracy": 0.7142857142857143,
+          "answered": 7,
+          "clips": [
+            "B4",
+            "C3",
+            "C5",
+            "C10",
+            "A3",
+            "A4",
+            "A7"
+          ],
+          "correct": 5,
+          "coverage": 0.2413793103448276,
+          "skipped": 22,
+          "skipped_correct": 4,
+          "start_correct": 5
+        },
+        "25": {
+          "accuracy": 0.8,
+          "answered": 5,
+          "clips": [
+            "C3",
+            "C5",
+            "A3",
+            "A4",
+            "A7"
+          ],
+          "correct": 4,
+          "coverage": 0.1724137931034483,
+          "skipped": 24,
+          "skipped_correct": 5,
+          "start_correct": 4
+        },
+        "30": {
+          "accuracy": 1,
+          "answered": 3,
+          "clips": [
+            "A3",
+            "A4",
+            "A7"
+          ],
+          "correct": 3,
+          "coverage": 0.10344827586206896,
+          "skipped": 26,
+          "skipped_correct": 6,
+          "start_correct": 3
+        }
+      }
+    },
+    "picked_other": {
+      "at20": {
+        "accuracy": 1,
+        "answered": 1,
+        "clips": [
+          "B3"
+        ],
+        "correct": 1,
+        "coverage": 0.09090909090909091,
+        "skipped": 10,
+        "skipped_correct": 1,
+        "start_correct": 0
+      },
+      "hit": {
+        "auc": 0.6111111111111112,
+        "pairs": 18,
+        "ties": 0,
+        "wins": 11
+      }
+    },
+    "picked_start": {
+      "at20": {
+        "accuracy": 0.7777777777777778,
+        "answered": 9,
+        "clips": [
+          "B4",
+          "C3",
+          "C5",
+          "C6",
+          "C7",
+          "C10",
+          "A3",
+          "A4",
+          "A7"
+        ],
+        "correct": 7,
+        "coverage": 0.5,
+        "skipped": 9,
+        "skipped_correct": 0,
+        "start_correct": 7
+      },
+      "hit": {
+        "auc": 0.935064935064935,
+        "pairs": 77,
+        "ties": 0,
+        "wins": 72
+      }
+    },
+    "random_same_size": {
+      "expected_start_hits": 3.103448275862069,
+      "n": 10
+    },
+    "repeat_consistency": {
+      "B3": {
+        "accuracy": 0.5,
+        "matches_first": 1,
+        "modal_fraction": 0.5,
+        "modal_weights": {
+          "5": [
+            0.2054054054,
+            0.1534959942,
+            0.2098840757,
+            0.1804475854
+          ]
+        },
+        "modes": [
+          5
+        ],
+        "picks": [
+          5,
+          4,
+          6,
+          5
+        ],
+        "repeat_fraction": 0.3333333333333333
+      },
+      "B4": {
+        "accuracy": 0.75,
+        "matches_first": 2,
+        "modal_fraction": 0.75,
+        "modal_weights": {
+          "5": [
+            0.23625,
+            0.2640949555,
+            0.306,
+            0.2336448598
+          ]
+        },
+        "modes": [
+          5
+        ],
+        "picks": [
+          5,
+          5,
+          5,
+          6
+        ],
+        "repeat_fraction": 0.6666666666666666
+      },
+      "B5": {
+        "accuracy": 0,
+        "matches_first": 0,
+        "modal_fraction": 0.5,
+        "modal_weights": {
+          "3": [
+            0.1661795407,
+            0.1828220859,
+            0.194,
+            0.1709966113
+          ]
+        },
+        "modes": [
+          3
+        ],
+        "picks": [
+          1,
+          3,
+          3,
+          5
+        ],
+        "repeat_fraction": 0.0
+      }
+    },
+    "repeat_current": {
+      "accuracy": 0.5,
+      "answered": 4,
+      "clips": [
+        "B3.2",
+        "B4.1",
+        "B4.2",
+        "B4.3"
+      ],
+      "correct": 2,
+      "coverage": 0.4444444444444444,
+      "skipped": 5,
+      "skipped_correct": 1,
+      "start_correct": 3
+    },
+    "repeat_original": {
+      "accuracy": 0.5,
+      "answered": 6,
+      "clips": [
+        "B3.1",
+        "B3.2",
+        "B3.3",
+        "B4.1",
+        "B4.2",
+        "B4.3"
+      ],
+      "correct": 3,
+      "coverage": 0.6666666666666666,
+      "skipped": 3,
+      "skipped_correct": 0,
+      "start_correct": 3
+    }
+  },
+  "simulations_first": 1366160,
+  "stages": {
+    "S1": {
+      "both": 0,
+      "hits": 1,
+      "mean_rank": 4.571429,
+      "n": 7,
+      "picked_start": 1,
+      "start_rule": 0
+    },
+    "S2": {
+      "both": 1,
+      "hits": 2,
+      "mean_rank": 2.5,
+      "n": 5,
+      "picked_start": 2,
+      "start_rule": 1
+    },
+    "S3": {
+      "both": 3,
+      "hits": 3,
+      "mean_rank": 2.75,
+      "n": 10,
+      "picked_start": 9,
+      "start_rule": 4
+    },
+    "S4": {
+      "both": 3,
+      "hits": 3,
+      "mean_rank": 1.785714,
+      "n": 7,
+      "picked_start": 6,
+      "start_rule": 4
+    }
+  },
+  "supplement": {
+    "allocations": 36,
+    "early": {
+      "at_most": 0.6697959533607682,
+      "ci95": [
+        0.0036102968619005638,
+        0.5787231970431952
+      ],
+      "exactly": 0.3907143061271148,
+      "k": 1,
+      "n": 7,
+      "pre": {
+        "2号": [
+          4,
+          4,
+          4
+        ],
+        "5号": [
+          4,
+          4,
+          2
+        ],
+        "7号": [
+          6,
+          6,
+          1
+        ],
+        "8号": [
+          5,
+          5,
+          1
+        ]
+      }
+    },
+    "p": 0.027777777777777776,
+    "pairs": [
+      [
+        "C6",
+        "C2"
+      ],
+      [
+        "C6",
+        "C9"
+      ],
+      [
+        "C7",
+        "C2"
+      ],
+      [
+        "C7",
+        "C9"
+      ],
+      [
+        "C3",
+        "C4"
+      ],
+      [
+        "A3",
+        "A5"
+      ],
+      [
+        "A4",
+        "A5"
+      ]
+    ],
+    "repeat_hits": {
+      "B3": 1,
+      "B4": 2,
+      "B5": 0
+    },
+    "selected": [
+      [
+        6,
+        8
+      ],
+      [
+        0,
+        7
+      ]
+    ],
+    "wins": 7.0
+  },
+  "top_k": [
+    0.310345,
+    0.465517,
+    0.637931,
+    0.810345,
+    0.862069,
+    1.0
+  ],
+  "variants": {
+    "changed_top": 12,
+    "clips": 13,
+    "full": 104,
+    "hits": 3,
+    "oracle_hits": 8,
+    "primary_rows": 72,
+    "primary_runs": 12,
+    "rows": 108,
+    "runs": 19
+  },
+  "without_recut": {
+    "both": 7,
+    "hits": 9,
+    "mean_rank": 2.839286,
+    "n": 28,
+    "picked_start": 18,
+    "start_rule": 9
+  },
+  "without_revised": {
+    "both": 7,
+    "hits": 9,
+    "mean_rank": 2.803571,
+    "n": 28,
+    "picked_start": 17,
+    "start_rule": 9
+  }
+}
